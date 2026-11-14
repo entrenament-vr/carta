@@ -80,7 +80,7 @@
   .scores2 .hd{text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
   .scores2 input{text-align:center;font-family:Oswald;font-size:16px;padding:5px 2px}
   .scores2 input.co{font-size:14px;background:#f6f4ef}
-  @media (max-width:520px){.scores2{grid-template-columns:62px repeat(5,1fr);gap:4px}}
+  @media (max-width:520px){.scores2{--lab:58px;gap:3px}.scores2 input{font-size:14px}}
   .dates .rv{margin-top:4px;font-size:12px;padding:5px 4px}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   @media (max-width:620px){.steps{grid-template-columns:1fr}}
@@ -222,7 +222,18 @@
   @media (max-width:560px){.grules{grid-template-columns:1fr}}
   .grule{background:#fbf6e6;border-left:6px solid #d4b061;border-radius:8px;padding:9px 11px;font-size:13px}
   .grule b{font-family:Oswald;font-weight:500;font-size:15px;display:block}
+  .revinfo{background:#fbf6e6;border:1px solid #e6d9b0;border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 10px}
+  .revinfo:empty{display:none}
+  .rnum label small{font-weight:500;color:var(--muted)}
+  #printView{display:none}
+  body.pm-card header.top, body.pm-card .wrap, body.pm-card #guide{display:none!important}
+  body.pm-card #printView{display:block;background:#e9e6de;padding:8px 0 30px}
+  .pbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;margin:-8px 0 12px}
+  body.pm-card .sheet{display:block;width:210mm;height:297mm;padding:12mm 12mm 10mm;overflow:hidden;font-size:9pt;color:#222;background:#fff;margin:0 auto 14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  body.pm-card #sheetBack{height:auto;min-height:297mm;padding-top:9mm;padding-bottom:6mm}
   @media print{
+    #printView{display:block!important;zoom:1!important;background:none!important;padding:0!important}
+    body.pm-card .sheet{box-shadow:none;margin:0}
     .start,#guide,.noprint{display:none!important}
     body.pm-guide .sheet{display:none!important}
     body.pm-guide #guide{display:block!important;max-width:none;padding:0}
@@ -295,6 +306,7 @@
     <div class="panel">
       <h2><span class="n">2</span><span data-t="skills"></span></h2>
       <p class="hint" data-t="skillsHint"></p>
+      <p class="revinfo" id="revInfo"></p>
       <div id="rate"></div>
     </div>
 
@@ -307,6 +319,7 @@
     <div class="panel">
       <details id="coachTools"><summary data-t="coach"></summary>
         <p class="hint" style="margin-top:10px" data-t="datesHint"></p>
+        <div class="row" style="margin-bottom:8px"><button class="btn" id="newRev"></button></div>
         <div class="dates" id="dates"></div>
         <div class="row" style="margin-top:8px"><button class="btn" id="saveRemote" data-t="saveR"></button><button class="btn ghost" id="reloadRemote" data-t="reloadR"></button><span class="ok" id="remoteMsg"></span></div>
         <p class="hint" style="margin-top:14px" data-t="presetHint"></p>
@@ -327,8 +340,11 @@
 </div>
 
 <section id="guide" class="guide" style="display:none"></section>
-<section class="sheet" id="sheetFront"></section>
-<section class="sheet" id="sheetBack"></section>
+<div id="printView">
+  <div class="pbar noprint"><button class="btn ghost sm" id="pvBack" data-t="pvBack"></button><button class="btn sm" id="pvPrint" data-t="btnPrint"></button><span class="ok" id="pvMsg"></span><span class="hint" data-t="pvHint" style="margin:0"></span></div>
+  <section class="sheet" id="sheetFront"></section>
+  <section class="sheet" id="sheetBack"></section>
+</div>
 
 <script>
 // [nom ca, nom es, [nivells ca], [nivells es]]
@@ -507,6 +523,9 @@ ca: {
   gIdeas:"Idees d'habilitats per a", gRules:"3 regles d'or",
   gR:[["Puntua el que fas","No com et sents aquell dia. Llegeix el teu criteri i decideix."],["Si dubtes, el més baix","Entre dos números, tria el baix. Així el progrés serà real."],["Compara't amb tu","La carta és teva. L'únic rival és la teva carta d'abans."]],
   gAskT:"Tens dubtes? Pregunta'm.", gAsk:"Escriu-me per WhatsApp. Millor preguntar que deixar-ho a mitges.", gSign:"EntrenaMent · Vicenç Raluy Dorca<br>Psicòleg de l'esport",
+  pvBack:"← Tornar a la carta", pvHint:"Vista d'impressió (A4, dues cares).",
+  revInfo:c=>`<b>Revisió T${c}.</b> «Abans» és la teva puntuació de la revisió anterior (T${c-1}). Posa a «Ara» com estàs avui.`,
+  newRev:n=>`Obrir nova revisió (T${n})`, noMoreRev:"Totes les revisions fetes", revOpened:n=>`Revisió T${n} oberta. Prem «Desar els canvis» perquè l'esportista la vegi.`,
   gBack:"← Tornar a la meva carta", gPrint:"Imprimir la guia", gHabits:"Hàbits"
 },
 es: {
@@ -558,6 +577,9 @@ es: {
   gIdeas:"Ideas de habilidades para", gRules:"3 reglas de oro",
   gR:[["Puntúa lo que haces","No cómo te sientes ese día. Lee tu criterio y decide."],["Si dudas, el más bajo","Entre dos números, elige el bajo. Así el progreso será real."],["Compárate contigo","La carta es tuya. El único rival es tu carta de antes."]],
   gAskT:"¿Tienes dudas? Pregúntame.", gAsk:"Escríbeme por WhatsApp. Mejor preguntar que dejarlo a medias.", gSign:"EntrenaMent · Vicenç Raluy Dorca<br>Psicólogo del deporte",
+  pvBack:"← Volver a la carta", pvHint:"Vista de impresión (A4, dos caras).",
+  revInfo:c=>`<b>Revisión T${c}.</b> «Antes» es tu puntuación de la revisión anterior (T${c-1}). Pon en «Ahora» cómo estás hoy.`,
+  newRev:n=>`Abrir nueva revisión (T${n})`, noMoreRev:"Todas las revisiones hechas", revOpened:n=>`Revisión T${n} abierta. Pulsa «Guardar los cambios» para que el deportista la vea.`,
   gBack:"← Volver a mi carta", gPrint:"Imprimir la guía", gHabits:"Hábitos"
 }};
 const AREA_KEYS=["TEC","TAC","FIS","PSI","HAB"];
@@ -565,7 +587,7 @@ const AREA_TXT={ca:{TEC:["TÈC","Tècnica"],TAC:["TÀC","Tàctica"],FIS:["FÍS",
                 es:{TEC:["TÉC","Técnica"],TAC:["TÁC","Táctica"],FIS:["FÍS","Física"],PSI:["PSI","Psicológica"],HAB:["HÁB","Hábitos de vida"]}};
 const SPORTS={tennis:{ca:"Tennis",es:"Tenis",role:"rank",ph:"750"},patinatge:{ca:"Patinatge",es:"Patinaje",role:"cat",ph:"SOLO"},padel:{ca:"Pàdel",es:"Pádel",role:"rank",ph:"750"},futbol:{ca:"Futbol",es:"Fútbol",role:"pos",ph:"DEL"},basquet:{ca:"Bàsquet",es:"Baloncesto",role:"pos",ph:"BASE"}};
 
-const SCALE = 99, NREV = 5, KEY = "entrenament-carta-v6";
+const SCALE = 99, NREV = 6, KEY = "entrenament-carta-v6";
 // Adreça del servei de desat (Google Apps Script). Buida = enllaços llargs amb les dades dins.
 const API = "https://script.google.com/macros/s/AKfycbxUN5mGMRVDQAOXzPMb_6Vy3ie4aS40O4AAk5IoP_EKPEqBPYjb7J44SKldR7qKANP2Dg/exec";
 
@@ -592,9 +614,12 @@ function findSug(area, name){
   return null;
 }
 const newSkill = (area,name="",by="Jo") => ({area,name,by,detail:"",lv:[40,70,90],a1:"",a2:"",a3:"",evidence:"",vals:Array(NREV).fill(""),coach:Array(NREV).fill("")});
-function blankState(){ return {lang:"ca",sportKey:"",name:"",cat:"",pos:"",club:"",season:"26-27",photo:"",blank:false,showCoach:true,dates:Array(NREV).fill(""),revw:Array(NREV).fill(0),skills:[]}; }
+function blankState(){ return {lang:"ca",sportKey:"",name:"",cat:"",pos:"",club:"",season:"26-27",photo:"",thumb:"",cur:1,blank:false,showCoach:true,dates:Array(NREV).fill(""),revw:Array(NREV).fill(0),skills:[]}; }
 function seedSkills(){ S.skills = []; AREA_KEYS.forEach(a=> sugList(a).slice(0,2).forEach(s=> S.skills.push(newSkill(a, s[li(L())])))); }
 const skillsOf = k => S.skills.filter(s=>s.area===k);
+const CUR = () => Math.max(1, Math.min(NREV-1, +S.cur||1));
+function normalize(){ ["dates","revw"].forEach(f=>{ S[f]=S[f]||[]; while(S[f].length<NREV) S[f].push(f==="revw"?0:""); });
+  S.skills.forEach(k=>{ ["vals","coach"].forEach(f=>{ k[f]=k[f]||[]; while(k[f].length<NREV) k[f].push(""); }); }); }
 
 // ---------- storage ----------
 const H = location.hash||"";
@@ -643,7 +668,7 @@ function cardHTML(mode, blank){
   return `<div class="card">${shieldSVG()}
     <div class="c-ovr"><div class="num">${blank?"&nbsp;":fmt(ovr)}</div><div class="pos">${blank?"":esc(S.pos)}</div><div class="hr"></div>
       <div class="c-club">${blank?"":(esc(S.club)||`<span style="opacity:.5;letter-spacing:1px">${T("club")}</span>`)}</div><div class="c-season">${blank?"":esc(S.season)}</div></div>
-    <div class="c-photo">${S.photo && !blank? `<img src="${S.photo}" alt="">` : SIL}</div>
+    <div class="c-photo">${(S.photo||S.thumb) && !blank? `<img src="${S.photo||S.thumb}" alt="">` : SIL}</div>
     <div class="c-name">${blank?"&nbsp;":(esc(S.name)||T("yourName"))}</div>
     <div class="c-sport">${blank?"":esc(sp)}</div>
     <div class="c-stats">${stats}${prog}</div>
@@ -659,6 +684,8 @@ function renderCard(){ renderTabs(); $("cardScreen").innerHTML = cardHTML(view,f
 // ---------- skills ----------
 function phFor(k,j){ const s=findSug(k.area,k.name); return s? T("ex")+s[2+li(L())][j] : (j===0? T("phFirst") : ""); }
 function renderSkills(){
+  const c = CUR();
+  $("revInfo").innerHTML = c>1? T("revInfo", c) : "";
   const who = [["Jo",T("whoMe")],["Entrenador/a",T("whoCoach")]];
   $("rate").innerHTML = AREA_KEYS.map(a=>{
     const idx = S.skills.map((k,i)=>[k,i]).filter(([k])=>k.area===a);
@@ -669,8 +696,8 @@ function renderSkills(){
           <input class="rn" list="dl-${a}" data-k="${i}" data-f="name" value="${esc(k.name)}" placeholder="${T("skillPh")}">
           <button class="x rx" data-del="${i}">×</button>
           <input class="detail rd" data-k="${i}" data-f="detail" value="${esc(k.detail)}" placeholder="${T("detailPh")}">
-          <div class="rnum r0"><label>${T("before")}</label><input class="t0" inputmode="numeric" data-k="${i}" data-r="0" value="${esc(k.vals[0])}" placeholder="·"></div>
-          <div class="rnum r1"><label><b>${T("now")}</b></label><input class="t1" inputmode="numeric" data-k="${i}" data-r="1" value="${esc(k.vals[1])}" placeholder="?"></div>
+          <div class="rnum r0"><label>${T("before")} <small>T${c-1}</small></label><input class="t0" inputmode="numeric" data-k="${i}" data-r="${c-1}" value="${esc(k.vals[c-1])}" placeholder="·"></div>
+          <div class="rnum r1"><label><b>${T("now")}</b> <small>T${c}</small></label><input class="t1" inputmode="numeric" data-k="${i}" data-r="${c}" value="${esc(k.vals[c])}" placeholder="?"></div>
         </div>
         <div class="anch">${[0,1,2].map(j=>`
           <div><label>${T("socUn")} <input class="lvl" inputmode="numeric" data-k="${i}" data-lv="${j}" value="${esc(k.lv[j])}"> ${T("quan")}</label><textarea rows="2" data-k="${i}" data-f="a${j+1}" data-ph="${j}" placeholder="${esc(phFor(k,j))}">${esc(k["a"+(j+1)])}</textarea></div>`).join("")}
@@ -680,7 +707,7 @@ function renderSkills(){
           <div><label>${T("who")}</label><select data-k="${i}" data-f="by">${who.map(w=>`<option ${k.by===w[0]?"selected":""} value="${w[0]}">${w[1]}</option>`).join("")}</select></div>
         </div>
         <details class="revs"><summary>${T("revs")}</summary>
-        <div class="scores2"><span></span>${k.vals.map((_,r)=>`<span class="hd">T${r}${r===0?"<br><small style='font-weight:500'>"+T("tabBefore")+"</small>":r===1?"<br><small style='font-weight:500'>"+T("tabNow")+"</small>":""}</span>`).join("")}
+        <div class="scores2" style="grid-template-columns:var(--lab,92px) repeat(${NREV},minmax(0,1fr))"><span></span>${k.vals.map((_,r)=>`<span class="hd">T${r}${r===c?"<br><small style='font-weight:500'>"+T("tabNow")+"</small>":""}</span>`).join("")}
           <span class="lb">${T("mine")}</span>${k.vals.map((v,r)=>`<input inputmode="numeric" data-k="${i}" data-r="${r}" value="${esc(v)}" placeholder="·">`).join("")}
           <span class="lb">${T("coachNote")}</span>${k.coach.map((v,r)=>`<input class="co" inputmode="numeric" data-k="${i}" data-c="${r}" value="${esc(v)}" placeholder="·">`).join("")}
         </div></details>
@@ -692,6 +719,9 @@ function renderSkills(){
 function syncInputs(i,r){ document.querySelectorAll(`input[data-k="${i}"][data-r="${r}"]`).forEach(x=>{ if(x!==document.activeElement) x.value=S.skills[i].vals[r] }); }
 function updatePh(i){ const k=S.skills[i]; document.querySelectorAll(`textarea[data-k="${i}"][data-ph]`).forEach(t=>t.placeholder=phFor(k,+t.dataset.ph)); }
 function renderDates(){
+  $("dates").style.gridTemplateColumns=`repeat(${Math.min(NREV,3)},minmax(0,1fr))`;
+  $("newRev").textContent = CUR()<NREV-1? T("newRev", CUR()+1) : T("noMoreRev");
+  $("newRev").disabled = CUR()>=NREV-1;
   $("dates").innerHTML = S.dates.map((d,i)=>`<div><label style="text-align:center">T${i}</label><input type="date" data-date="${i}" value="${esc(d)}">
     <select class="rv" data-rv="${i}">${T("rev").map((w,j)=>`<option ${(+S.revw[i]||0)===j?"selected":""} value="${j}">${j===0?T("revWith"):w}</option>`).join("")}</select></div>`).join("");
 }
@@ -710,7 +740,8 @@ function applyTexts(){
   $("guideLink").value = guideURL();
 }
 function bindTopValues(){ ["name","cat","pos","club","season"].forEach(f=>{ $("f-"+f).value=S[f]||"" }); $("f-coach").checked=S.showCoach!==false; $("f-blank").checked=!!S.blank; }
-function renderAll(){ applyTexts(); bindTopValues(); renderDates(); renderSkills(); renderCard(); if(GUIDE) renderGuide(); queueCode(); }
+function renderAll(){ normalize(); if(S.photo && !S.thumb) makeThumb(S.photo, t=>{ S.thumb=t; save(); });
+  applyTexts(); bindTopValues(); renderDates(); renderSkills(); renderCard(); if(GUIDE) renderGuide(); queueCode(); }
 
 // ---------- print sheets ----------
 function fitBack(){
@@ -727,7 +758,7 @@ function renderPrint(){
     <div class="sig"><div>${T("pSig")[0]}</div><div>${T("pSig")[1]}</div></div>`;
   $("sheetBack").classList.toggle("blank", !!b);
   $("sheetBack").innerHTML = `<h1 class="sh-title" style="font-size:15pt">${T("pBack")}</h1><p class="sh-sub">${T("pBackSub")}</p>
-    <div class="pdates">${S.dates.map((d,i)=>`<div><b>T${i}</b> ${b||!d?"__/__/__":fmtD(d)}<br>${T("pWith")}: ${b||!(+S.revw[i])?"__________":esc(T("rev")[+S.revw[i]])}</div>`).join("")}</div>
+    <div class="pdates" style="grid-template-columns:repeat(${NREV},1fr)">${S.dates.map((d,i)=>`<div><b>T${i}</b> ${b||!d?"__/__/__":fmtD(d)}<br>${T("pWith")}: ${b||!(+S.revw[i])?"__________":esc(T("rev")[+S.revw[i]])}</div>`).join("")}</div>
     ${AREA_KEYS.map(a=>{
       const ks = b? [] : skillsOf(a); const boxes=[...ks, ...Array(Math.max(0,3-ks.length)).fill(null)];
       const s0=areaScore(a,"start"), s1=areaScore(a,"now");
@@ -737,7 +768,7 @@ function renderPrint(){
           <div class="dt">${k&&k.detail?esc(k.detail):`<span style="color:#ccc">${T("pDetail")}</span>`}</div>
           <div class="an">${[0,1,2].map(j=>`<b>${k?esc(k.lv[j]):""}</b><span>${k?esc(k["a"+(j+1)]):""}</span>`).join("")}</div>
           <div class="ev">${T("pCheck")}<span>${k?esc(k.evidence):""}</span></div>
-          <div class="sc"><div class="lbx">${T("pMe")}</div>${Array.from({length:NREV},(_,r)=>`<div><i>T${r}</i>${k?esc(k.vals[r]):""}</div>`).join("")}<div class="lbx r2">${T("pCo")}</div>${Array.from({length:NREV},(_,r)=>`<div class="r2">${k?esc(k.coach[r]):""}</div>`).join("")}</div>
+          <div class="sc" style="grid-template-columns:7mm repeat(${NREV},1fr)"><div class="lbx">${T("pMe")}</div>${Array.from({length:NREV},(_,r)=>`<div><i>T${r}</i>${k?esc(k.vals[r]):""}</div>`).join("")}<div class="lbx r2">${T("pCo")}</div>${Array.from({length:NREV},(_,r)=>`<div class="r2">${k?esc(k.coach[r]):""}</div>`).join("")}</div>
         </div>`).join("")}</div></div>`;
     }).join("")}`;
   fitBack();
@@ -781,18 +812,18 @@ function renderGuide(){
   $("gPrint").onclick=()=>doPrint("guide");
 }
 function showGuide(on){
-  GUIDE=on; $("guide").style.display=on?"block":"none"; $("mainWrap").style.display=on?"none":""; $("topHeader").style.display=on?"none":"";
+  GUIDE=on; document.body.classList.toggle("pm-guide", on); document.body.classList.remove("pm-card"); $("guide").style.display=on?"block":"none"; $("mainWrap").style.display=on?"none":""; $("topHeader").style.display=on?"none":"";
   if(on){ renderGuide(); window.scrollTo(0,0); }
   else if(/^#guia/.test(location.hash)){ try{ history.replaceState(null,"",CARD_ID? "#"+CARD_ID : BASE) }catch(e){} }
 }
+function framed(){ try{ return window.self!==window.top }catch(e){ return true } }
+function fitPreview(){ const z=Math.min(1,(window.innerWidth-16)/794); $("printView").style.zoom=z; }
 function doPrint(kind){
-  let framed=false; try{ framed = window.self!==window.top }catch(e){ framed=true }
-  if(framed){ $("printMsg").textContent=T("printFail"); const g=document.querySelector("#guide .gbar"); if(g && GUIDE){ let m=$("gPrintMsg"); if(!m){ m=document.createElement("span"); m.id="gPrintMsg"; m.className="ok"; g.appendChild(m);} m.textContent=T("printFail"); } return; }
-  document.body.classList.add("pm-"+kind);
-  const clear=()=>document.body.classList.remove("pm-"+kind);
-  try{ window.print(); setTimeout(clear,800); }catch(e){ clear(); $("printMsg").textContent=T("printFail"); }
+  if(kind==="guide"){ if(framed()){ gMsg(); return; } try{ window.print(); }catch(e){ gMsg(); } return; }
+  document.body.classList.add("pm-card"); renderPrint(); fitPreview(); window.scrollTo(0,0);
 }
-
+function gMsg(){ const g=document.querySelector("#guide .gbar"); if(!g) return; let m=$("gPrintMsg"); if(!m){ m=document.createElement("span"); m.id="gPrintMsg"; m.className="ok"; g.appendChild(m);} m.textContent=T("printFail"); }
+function closePreview(){ document.body.classList.remove("pm-card"); window.scrollTo(0,0); }
 // ---------- links ----------
 const b64e = u8 => { let s=""; u8.forEach(b=>s+=String.fromCharCode(b)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"") };
 const b64d = t => { t=t.replace(/[­\s]/g,"").replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; return Uint8Array.from(atob(t), c=>c.charCodeAt(0)) };
@@ -803,6 +834,7 @@ async function unpack(code){ const u8=b64d(code.slice(1));
   if(code[0]==="Z"){ const st=new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw")); return JSON.parse(await new Response(st).text()); }
   return JSON.parse(new TextDecoder().decode(u8)); }
 function remoteCard(){ const o=Object.assign({},S); delete o.photo; delete o.blank; return o; }
+function makeThumb(src, cb){ const img=new Image(); img.onload=()=>{ const c=document.createElement("canvas"), sc=Math.min(1,200/img.width); c.width=img.width*sc; c.height=img.height*sc; c.getContext("2d").drawImage(img,0,0,c.width,c.height); cb(c.toDataURL("image/jpeg",.65)); }; img.src=src; }
 const shortLink = id => BASE+"#"+id;
 async function longLink(kind, c){ return BASE+"#"+kind+"="+await pack({v:1,t:new Date().toISOString().slice(0,10),c}); }
 async function readAny(txt){
@@ -817,7 +849,7 @@ const PENDING=newId();
 function ensureId(){ if(!CARD_ID){ CARD_ID=PENDING; S.id=CARD_ID; SKEY=KEY+"-"+CARD_ID; try{ history.replaceState(null,"","#"+CARD_ID) }catch(e){} } }
 async function pushRemote(keep, force){ if(!API) return false; ensureId(); if(IS_COACH && !force) return false; return postRemote(CARD_ID, remoteCard(), keep); }
 let remT=null; function queueRemote(){ if(!API || !CARD_ID || IS_COACH || MODE==="view") return; clearTimeout(remT); remT=setTimeout(()=>pushRemote(false),2500); }
-function setCard(c){ const photo=S.photo; S=Object.assign(blankState(), c); if(photo && !S.photo) S.photo=photo; try{ localStorage.setItem(SKEY, JSON.stringify(S)) }catch(e){} renderAll(); }
+function setCard(c){ S=Object.assign(blankState(), c); S.photo=""; try{ localStorage.setItem(SKEY, JSON.stringify(S)) }catch(e){} renderAll(); }
 async function presetLink(){ markCoach(); const c=remoteCard(); c.id=newId(); c.upd=Date.now();
   if(API && await postRemote(c.id,c,false)) return shortLink(c.id);
   return longLink("p", c); }
@@ -843,9 +875,9 @@ function bind(){
   $("f-blank").addEventListener("change",e=>{S.blank=e.target.checked;save();renderPrint()});
   $("f-photo").addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
     rd.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement("canvas"), sc=Math.min(1,400/img.width);
-      c.width=img.width*sc; c.height=img.height*sc; c.getContext("2d").drawImage(img,0,0,c.width,c.height); S.photo=c.toDataURL("image/jpeg",.82); save(); renderCard(); }; img.src=rd.result; };
+      c.width=img.width*sc; c.height=img.height*sc; c.getContext("2d").drawImage(img,0,0,c.width,c.height); S.photo=c.toDataURL("image/jpeg",.82); makeThumb(S.photo, t=>{ S.thumb=t; save(); renderCard(); }); }; img.src=rd.result; };
     rd.readAsDataURL(f); });
-  $("rmPhoto").onclick=()=>{S.photo="";save();renderCard()};
+  $("rmPhoto").onclick=()=>{S.photo="";S.thumb="";save();renderCard()};
   $("dates").addEventListener("input",e=>{ const i=e.target.dataset.date; if(i===undefined) return; S.dates[i]=e.target.value; save(); renderCard(); });
   $("dates").addEventListener("change",e=>{ const i=e.target.dataset.rv; if(i===undefined) return; S.revw[i]=+e.target.value; save(); renderPrint(); });
   $("rate").addEventListener("input",e=>{ const el=e.target, i=el.dataset.k; if(i===undefined) return;
@@ -857,9 +889,9 @@ function bind(){
   $("rate").addEventListener("change",e=>{ const el=e.target, i=el.dataset.k; if(i===undefined) return;
     if(el.tagName==="SELECT"){ S.skills[i][el.dataset.f]=el.value; save(); renderCard(); return; }
     if(el.dataset.f==="name"){ updatePh(i); return; }
-    if(el.dataset.r==="1"){ const k=S.skills[i], v=num(k.vals[1]);
-      if(v!==null && String(k.vals[0]).trim()===""){ k.vals[0]=String(Math.max(1,Math.round(v*0.9))); syncInputs(i,0); }
-      if(v!==null && !S.dates[1]){ S.dates[1]=new Date().toISOString().slice(0,10); renderDates(); }
+    if(el.dataset.r!==undefined && +el.dataset.r===CUR()){ const c=CUR(), k=S.skills[i], v=num(k.vals[c]);
+      if(c===1 && v!==null && String(k.vals[0]).trim()===""){ k.vals[0]=String(Math.max(1,Math.round(v*0.9))); syncInputs(i,0); }
+      if(v!==null && !S.dates[c]){ S.dates[c]=new Date().toISOString().slice(0,10); renderDates(); }
       save(); renderCard(); } });
   $("rate").addEventListener("click",e=>{ const add=e.target.dataset.add, del=e.target.dataset.del;
     if(add){ const at=S.skills.map(k=>k.area).lastIndexOf(add), pos= at<0? S.skills.length : at+1; S.skills.splice(pos,0,newSkill(add)); save(); renderSkills(); renderCard();
@@ -874,13 +906,16 @@ function bind(){
   $("waLink").addEventListener("click",()=>{ pushRemote(true); $("sendMsg").textContent=T("sent"); });
   $("saveRemote").onclick=async()=>{ $("remoteMsg").textContent= await pushRemote(false,true)? T("saved") : T("notSaved"); };
   $("reloadRemote").onclick=async()=>{ if(CARD_ID && API){ const c=await fetchRemote(CARD_ID); if(c){ setCard(c); $("remoteMsg").textContent=T("reloaded"); } } };
+  $("newRev").onclick=()=>{ if(CUR()>=NREV-1) return; S.cur=CUR()+1; S.dates[S.cur]=S.dates[S.cur]||new Date().toISOString().slice(0,10); S.revw[S.cur]=S.revw[S.cur]||2; save(); renderAll(); $("remoteMsg").textContent=T("revOpened", S.cur); };
   $("presetBtn").onclick=async()=>{ const u=await presetLink(); const t=T("waToAthlete", S.name, u);
     $("presetMsg").innerHTML=`<a href="${esc(u)}">${esc(u.length>60?u.slice(0,60)+"…":u)}</a> · <a href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${T("openWa")}</a>`; };
   $("copyGuide").onclick=async()=>{ try{ await navigator.clipboard.writeText($("guideLink").value); $("copyGuide").textContent=T("copied"); }catch(e){ $("guideLink").select(); } };
   $("importBtn").onclick=async()=>{ try{ const d=await readAny($("importBox").value); if(d.k==="id"){ location.hash=d.id; location.reload(); return; } openData(d); $("importMsg").textContent=T("opened"); window.scrollTo(0,0); }catch(e){ $("importMsg").textContent=T("importFail"); } };
   let armed=false; $("reset").onclick=e=>{ if(!armed){armed=true;e.target.textContent=T("sure");setTimeout(()=>{armed=false;e.target.textContent=T("reset")},3000);return}
     const l=S.lang, sp=S.sportKey; S=blankState(); S.lang=l; S.sportKey=sp; if(sp) seedSkills(); armed=false; save(); renderAll(); };
-  window.addEventListener("afterprint",()=>document.body.classList.remove("pm-card","pm-guide"));
+  $("pvBack").onclick=closePreview;
+  $("pvPrint").onclick=()=>{ if(framed()){ $("pvMsg").textContent=T("printFail"); return; } try{ window.print(); }catch(e){ $("pvMsg").textContent=T("printFail"); } };
+  window.addEventListener("resize",()=>{ if(document.body.classList.contains("pm-card")) fitPreview(); });
 }
 
 // ---------- start ----------
@@ -891,7 +926,7 @@ bind();
   if(g){ if(g[1]) S.lang=g[1]; if(g[2] && SPORTS[g[2]]) S.sportKey=S.sportKey||g[2]; renderAll(); showGuide(true); return; }
   if(CARD_ID && API){
     const loc=loadLocal(SKEY); const c=await fetchRemote(CARD_ID);
-    if(c && (!loc || !loc.upd || (c.upd||0) > (loc.upd||0) || IS_COACH)) S=Object.assign(blankState(), c, {photo:(loc&&loc.photo)||""});
+    if(c && (!loc || !loc.upd || (c.upd||0) > (loc.upd||0) || IS_COACH)) S=Object.assign(blankState(), c, {photo:""});
     if(IS_COACH){ MODE="coach"; const b=$("viewBanner"); b.style.display="block"; b.innerHTML=T("bannerCoach", esc(S.name||"–"), S.upd? new Date(S.upd).toLocaleString(L()==="es"?"es-ES":"ca-ES",{dateStyle:"short",timeStyle:"short"}) : "–"); }
   }
   renderAll();
