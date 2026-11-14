@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La meva carta de progrés · EntrenaMent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2a2312;--ink2:#5b4f2e;--gold1:#f6e7b0;--gold2:#d4b061;--bg:#f4f2ed;--panel:#fff;--line:#e3ddcf;--muted:#7a7466;--accent:#1f6f4a;--down:#b04a2f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#222;font-size:14px}
+  header.top{padding:16px 18px 6px;max-width:1120px;margin:0 auto}
+  header.top h1{font-family:Oswald;font-weight:600;font-size:22px;margin:0}
+  header.top p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .wrap{max-width:1120px;margin:0 auto;padding:10px 14px 40px;display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+  @media (max-width:880px){.wrap{grid-template-columns:1fr}}
+  .wrap > div{min-width:0}
+  .dates input,.dates select{min-width:0}
+  .cardcol{position:sticky;top:10px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  @media (max-width:880px){.cardcol{position:static}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+  .panel h2{font-family:Oswald;font-weight:500;font-size:17px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+  .panel h2 .n{background:var(--ink);color:var(--gold1);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+  .hint{color:var(--muted);font-size:12.5px;margin:0 0 10px;line-height:1.45}
+  label{font-size:11.5px;color:var(--muted);display:block;margin-bottom:3px;font-weight:500}
+  input,select,textarea{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;background:#fdfcf9;color:#222}
+  textarea{resize:vertical;min-height:38px;line-height:1.35}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:transparent}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:var(--gold1);border-radius:8px;padding:7px 12px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:disabled{opacity:.35;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+  .area{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .area-h{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#f8f1dc;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .area-h .code{font-family:Oswald;font-weight:600;background:var(--ink);color:var(--gold1);border-radius:6px;padding:2px 8px;letter-spacing:1px}
+  .area-h .nm{font-family:Oswald;font-size:16px;font-weight:500}
+  .area-h .sc{margin-left:auto;font-family:Oswald;font-size:15px}
+  .area-h .cnt{font-size:11.5px;color:var(--muted)}
+  .area-b{padding:10px 12px}
+  .skill{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#fffdf8}
+  .skill .head{display:grid;grid-template-columns:1fr 150px 34px;gap:8px;margin-bottom:6px}
+  .x{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted);font-size:16px}
+  .anch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .anch label b{color:var(--ink)}
+  .scores{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+  .scores input{text-align:center;font-family:Oswald;font-size:16px;padding:5px 2px}
+  .scores label{text-align:center}
+  @media (max-width:620px){.anch{grid-template-columns:1fr}.skill .head{grid-template-columns:1fr 34px}.skill .head select{grid-column:1/-1;grid-row:2}}
+  .dates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .dates input{font-size:12px;padding:6px 4px}
+  @media (max-width:620px){.dates{grid-template-columns:repeat(3,1fr)}}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .tab{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink2)}
+  .tab.on{background:var(--ink);color:var(--gold1);border-color:var(--ink)}
+  .legend{font-size:11.5px;color:var(--muted);text-align:center;max-width:340px;line-height:1.4}
+  .legend i{display:inline-block;width:18px;height:6px;border-radius:3px;vertical-align:middle;margin:0 3px}
+  .ask{background:#fbf6e6;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:10px!important;color:#5b4f2e!important}
+  .send a,.send button{display:inline-block;text-decoration:none}
+  .wa{background:#1f7a4a!important;border-color:#1f7a4a!important;color:#fff!important}
+  .ok{color:var(--accent);font-weight:600;font-size:12.5px}
+  details summary{cursor:pointer;font-weight:600;color:var(--ink2)}
+  .detail{margin-bottom:8px}
+  .rrow{display:grid;grid-template-columns:1fr 58px 64px;grid-template-areas:"rn rn rx" "rd r0 r1";gap:6px 8px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .rrow .rn{grid-area:rn;font-weight:600} .rrow .rx{grid-area:rx;justify-self:end;width:38px} .rrow .rd{grid-area:rd;margin:0;font-size:12.5px;padding:7px 8px} .rrow .r0{grid-area:r0} .rrow .r1{grid-area:r1}
+  .rnum label{text-align:center;margin-bottom:2px}
+  .rnum input{text-align:center;font-family:Oswald;font-size:18px;padding:6px 2px}
+  .rnum input.t0{background:#f6f4ef;color:#777;font-size:15px}
+  .rnum input.t1{border-color:#d4b061;background:#fffbea}
+  .rrow .x{height:38px}
+  .chead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+  .chead .code{font-family:Oswald;font-weight:600;background:var(--ink);color:var(--gold1);border-radius:6px;padding:1px 7px;font-size:12px}
+  .chead small{color:var(--muted)}
+  .chead .cnow{margin-left:auto;font-family:Oswald;color:var(--ink2)}
+  details.revs{margin-top:8px} details.revs summary{font-size:12.5px}
+  .lvl{display:inline-block;width:46px;padding:2px 4px;font-family:Oswald;font-size:13px;text-align:center;margin:0 3px;border-radius:6px}
+  .scores2{display:grid;grid-template-columns:92px repeat(5,1fr);gap:6px;margin-top:8px;align-items:center}
+  .scores2 .lb{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.15}
+  .scores2 .hd{text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
+  .scores2 input{text-align:center;font-family:Oswald;font-size:16px;padding:5px 2px}
+  .scores2 input.co{font-size:14px;background:#f6f4ef}
+  @media (max-width:520px){.scores2{grid-template-columns:62px repeat(5,1fr);gap:4px}}
+  .dates .rv{margin-top:4px;font-size:12px;padding:5px 4px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:620px){.steps{grid-template-columns:1fr}}
+  .step{background:#fbf6e6;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.4}
+  .step b{font-family:Oswald;font-weight:500;font-size:14px;display:block;color:var(--ink)}
+
+  /* CARD */
+  .card{position:relative;width:340px;height:500px;font-family:Oswald;color:var(--ink);flex:none}
+  .card svg.bg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(80,60,10,.28))}
+  .c-ovr{position:absolute;left:38px;top:46px;width:86px;text-align:center}
+  .c-ovr .num{font-size:62px;font-weight:600;line-height:.95;min-height:59px}
+  .c-ovr .pos{font-size:20px;font-weight:500;letter-spacing:1px;margin-top:2px;text-transform:uppercase;min-height:24px}
+  .c-ovr .hr{height:1px;background:rgba(42,35,18,.35);margin:7px 8px}
+  .c-club{width:70px;height:70px;border-radius:50%;margin:8px auto 0;background:var(--ink);color:var(--gold1);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.05;padding:6px;font-weight:500;overflow:hidden;word-break:break-word}
+  .c-season{font-family:Inter;font-size:10px;font-weight:600;margin-top:6px;color:var(--ink2)}
+  .c-photo{position:absolute;left:128px;top:34px;width:182px;height:196px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .c-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+  .c-name{position:absolute;left:34px;right:34px;top:232px;text-align:center;font-size:25px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:4px 0 6px;border-bottom:1px solid rgba(42,35,18,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:42px}
+  .c-sport{position:absolute;left:34px;right:34px;top:279px;text-align:center;font-family:Inter;font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink2)}
+  .c-stats{position:absolute;left:46px;right:46px;top:297px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,auto);column-gap:26px;row-gap:7px}
+  .c-stats::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:rgba(42,35,18,.35)}
+  .st .l1{display:flex;align-items:baseline;gap:6px;font-size:24px;line-height:1}
+  .st .v{font-weight:600;min-width:36px;text-align:right}
+  .st .c{font-weight:400;letter-spacing:.5px}
+  .st .d{font-family:Inter;font-size:10px;font-weight:700;margin-left:auto}
+  .st.prog .l1{font-size:15px;letter-spacing:1px;justify-content:center;gap:5px;padding-top:4px}
+  .st.prog .v{font-size:24px;min-width:0}
+  .up{color:var(--accent)} .dn{color:var(--down)}
+  .bar{position:relative;height:5px;border-radius:3px;background:rgba(42,35,18,.14);margin-top:4px}
+  .bar .b0,.bar .b1{border-radius:3px}
+  .bar .b0{position:absolute;left:0;top:0;bottom:0;background:rgba(42,35,18,.32)}
+  .bar{overflow:visible}
+  .bar .cm{position:absolute;top:-4px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid #8a2f1a;transform:translateX(-4px)}
+  .bar .b1{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+  .bar .b1.gain{background:linear-gradient(90deg,var(--ink) 0,var(--ink) var(--split),var(--accent) var(--split))}
+  .c-foot{position:absolute;left:0;right:0;top:418px;text-align:center;font-family:Inter;font-size:10px;font-weight:600;color:var(--ink2);letter-spacing:.5px}
+  .c-brand{position:absolute;left:0;right:0;top:442px;text-align:center;font-size:10px;letter-spacing:3px;color:var(--ink2);font-weight:500}
+  .blankv{display:inline-block;min-width:34px;border-bottom:1.5px solid var(--ink);height:22px}
+
+  /* PRINT */
+  .sheet{display:none}
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    header.top,.wrap{display:none!important}
+    .sheet{display:block;width:210mm;height:297mm;padding:12mm 12mm 10mm;page-break-after:always;overflow:hidden;font-size:9pt;color:#222}
+    .sheet:last-child{page-break-after:auto}
+    #sheetBack{height:auto;overflow:visible;padding-top:9mm;padding-bottom:6mm}
+  }
+  .sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sh-title{font-family:Oswald;font-size:20pt;font-weight:600;margin:0;color:var(--ink)}
+  .sh-sub{color:#666;margin:2px 0 0;font-size:9pt}
+  .front-card{display:flex;justify-content:center;margin:6mm 0 5mm}
+  .front-card .card{transform:scale(1.4);transform-origin:top center;margin-bottom:200px}
+  .wline{border-bottom:1px solid #999;min-height:7mm;padding:1mm 1mm 0;font-size:9.5pt}
+  .boxlbl{font-family:Oswald;font-size:10.5pt;font-weight:500;color:var(--ink);margin:4mm 0 1mm}
+  .areas-legend{display:flex;justify-content:center;gap:5mm;font-size:8.5pt;color:#555;margin-top:2mm}
+  .areas-legend b{font-family:Oswald;color:var(--ink)}
+  .pstep{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:5mm}
+  .pstep div{border:1px solid #d9cca6;border-radius:2mm;padding:2mm 2.5mm;font-size:8pt;line-height:1.3;background:#fbf6e6}
+  .pstep b{font-family:Oswald;font-weight:500;font-size:9.5pt;display:block;color:var(--ink)}
+  .sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:6mm;font-size:8.5pt;color:#666}
+  .sig div{border-top:1px solid #999;padding-top:1mm}
+  .pdates{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;font-size:7.5pt;color:#555;margin:2mm 0 1mm}
+  .pdates div{border:1px solid #d9cca6;border-radius:1.5mm;padding:.6mm 1.5mm;line-height:1.25}
+  .pdates b{font-family:Oswald;color:var(--ink);font-size:9pt}
+  .pdates span{flex:1;border-bottom:1px solid #bbb;min-height:5mm;padding-top:1mm}
+  .parea{margin-top:1.2mm;break-inside:avoid}
+  .parea-h{font-family:Oswald;font-size:10.5pt;font-weight:600;color:var(--ink);display:flex;gap:2mm;align-items:baseline;border-bottom:1.5px solid #cdbf98;padding-bottom:.6mm}
+  .parea-h small{font-family:Inter;font-weight:500;font-size:7.5pt;color:#888}
+  .parea-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm;margin-top:1mm}
+  .pk{border:1px solid #d9cca6;border-radius:2mm;padding:1.1mm 2mm;font-size:7.6pt;line-height:1.2}
+  .pk .nm{font-weight:700;font-size:8.6pt;border-bottom:1px solid #bbb;min-height:4.2mm;display:flex;justify-content:space-between;gap:1mm}
+  .pk .nm small{font-weight:500;color:#888;font-size:6.8pt;white-space:nowrap}
+  .pk .an{display:grid;grid-template-columns:6.5mm 1fr;gap:0 1mm;margin-top:.8mm}
+  .pk .an b{font-family:Oswald;font-weight:500;color:var(--ink2);border-bottom:1px solid #ddd;text-align:center}
+  .pk .an span{border-bottom:1px solid #ddd;min-height:3.4mm}
+  .pk .ev{margin-top:.8mm;color:#666;font-size:7pt}
+  .pk .ev span{display:block;color:#222;font-size:7.6pt;border-bottom:1px solid #ddd;min-height:3.7mm}
+  .pk .sc{display:grid;grid-template-columns:7mm repeat(5,1fr);margin-top:1.2mm;border:1px solid #cdbf98;border-radius:1.2mm;overflow:hidden}
+  .pk .sc .lbx{font-family:Inter;font-size:6pt;color:#888;text-align:left;padding-left:.8mm;line-height:4.6mm}
+  .pk .sc .r2{border-top:1px solid #cdbf98;height:4.2mm;padding-top:.5mm;font-size:7.5pt;color:#555}
+  .pk .dt{font-size:7pt;color:#555;font-style:italic;min-height:3.4mm;border-bottom:1px dotted #ccc}
+  .pk .sc div{text-align:center;border-left:1px solid #cdbf98;font-family:Oswald;font-size:8.5pt;height:5.4mm;line-height:1;padding-top:.3mm}
+  .pk .sc div:first-child{border-left:0}
+  .pk .sc div i{display:block;font-style:normal;font-family:Inter;font-size:5.6pt;color:#999}
+  .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .topbtns{display:flex;gap:6px;align-items:center}
+  .btn.sm{padding:5px 10px;font-size:12.5px}
+  .langsw{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .langsw button{font:inherit;font-size:12px;font-weight:700;border:0;background:#fff;color:var(--ink2);padding:5px 9px;cursor:pointer}
+  .langsw button.on{background:var(--ink);color:var(--gold1)}
+  .chk{display:flex;gap:6px;align-items:center;margin:0;font-size:13px;color:#333}
+  .chk input{width:auto}
+  .start{position:fixed;inset:0;background:rgba(244,242,237,.97);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+  .start-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(60,45,10,.12)}
+  .start-box h1{font-family:Oswald;font-weight:600;font-size:24px;margin:0 0 4px}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .choice.sports{grid-template-columns:1fr 1fr}
+  .choice button{font:inherit;font-weight:600;font-size:15px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fdfcf9;cursor:pointer;color:var(--ink)}
+  .choice button.on{background:var(--ink);color:var(--gold1);border-color:var(--ink)}
+  .choice.sports button{background:#fbf6e6}
+  .guide{max-width:840px;margin:0 auto;padding:12px 12px 40px}
+  .gbar{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .gpage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:16px;position:relative;color:#2b2618;font-size:14px;line-height:1.45}
+  .gpage p{margin:0 0 8px}
+  .gh1{font-family:Oswald;font-weight:600;font-size:30px;margin:0;line-height:1.05;color:#2a2312}
+  .gh2{font-family:Oswald;font-weight:500;font-size:19px;margin:16px 0 8px;color:#2a2312}
+  .gsub{color:#7a6a3a;font-weight:600;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;margin-top:6px}
+  .gband{height:10px;background:linear-gradient(90deg,#f6e7b0,#d4b061,#b28a33);border-radius:6px;margin:14px 0 16px}
+  .gtop{display:grid;grid-template-columns:211px 1fr;gap:20px;align-items:center}
+  .gtop .gh2{margin-top:0}
+  @media (max-width:560px){.gtop{grid-template-columns:1fr}.gcard{margin:0 auto}}
+  .gcard{width:211px;height:310px}
+  .gcard .card{transform:scale(.62);transform-origin:top left}
+  .gchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+  .gchip{font-family:Oswald;font-weight:500;background:#2a2312;color:#f6e7b0;border-radius:6px;padding:2px 8px;font-size:13px}
+  .gchip span{font-family:Inter;color:#e9dcae;font-size:11.5px;font-weight:500;margin-left:4px}
+  .gsteps{display:grid;gap:8px;margin-top:16px}
+  .gst{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:#fbf6e6;border:1px solid #e6d9b0;border-radius:10px;padding:10px 12px}
+  .gn{width:36px;height:36px;border-radius:50%;background:#2a2312;color:#f6e7b0;font-family:Oswald;font-size:19px;display:flex;align-items:center;justify-content:center}
+  .gst b{font-family:Oswald;font-weight:500;font-size:16px;display:block;color:#2a2312;margin-bottom:2px}
+  .gask{background:#2a2312;color:#f6e7b0;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .gask b{font-family:Oswald;font-weight:500;font-size:17px;color:#fff}
+  .gask small{color:#e9dcae;font-size:12px}
+  .gtab{width:100%;border-collapse:separate;border-spacing:0 6px}
+  .gtab td{padding:8px 10px;vertical-align:top;font-size:13.5px}
+  .gtab td.bad{background:#f7ebe7;border-radius:8px 0 0 8px;color:#7a3a2a;width:38%}
+  .gtab td.good{background:#e8f2ec;border-radius:0 8px 8px 0;color:#1f4d36}
+  .gtab td.sp{width:70px;font-family:Oswald;color:#7a6a3a;font-size:12.5px;padding-left:0}
+  .gtab td.th{font-family:Oswald;font-size:13px;color:#7a6a3a;padding:0 10px}
+  .gideas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .gidea{border:1px solid #e6d9b0;border-radius:10px;padding:9px 12px}
+  .gidea.wide{grid-column:1/-1}
+  .gidea h3{margin:0 0 4px;font-family:Oswald;font-weight:500;font-size:15px;display:flex;gap:6px;align-items:center}
+  .gidea p{margin:0;font-size:13px;color:#4a4330}
+  @media (max-width:560px){.gideas{grid-template-columns:1fr}}
+  .grules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:560px){.grules{grid-template-columns:1fr}}
+  .grule{background:#fbf6e6;border-left:6px solid #d4b061;border-radius:8px;padding:9px 11px;font-size:13px}
+  .grule b{font-family:Oswald;font-weight:500;font-size:15px;display:block}
+  @media print{
+    .start,#guide,.noprint{display:none!important}
+    body.pm-guide .sheet{display:none!important}
+    body.pm-guide #guide{display:block!important;max-width:none;padding:0}
+    body.pm-guide .gpage{width:210mm;height:297mm;border:0;border-radius:0;margin:0;padding:14mm 15mm 12mm;page-break-after:always;overflow:hidden;font-size:10.5pt}
+    body.pm-guide .gpage:last-child{page-break-after:auto}
+    body.pm-guide .gask{position:absolute;left:15mm;right:15mm;bottom:12mm;margin:0}
+    body.pm-guide .gpage *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div id="start" class="start" style="display:none">
+  <div class="start-box">
+    <h1 data-t="startTitle"></h1>
+    <p class="hint" data-t="startHint"></p>
+    <label data-t="startLang"></label>
+    <div class="choice" id="startLang"><button data-lang="ca">Català</button><button data-lang="es">Castellano</button></div>
+    <label style="margin-top:14px" data-t="startSport"></label>
+    <div class="choice sports" id="startSport"></div>
+  </div>
+</div>
+
+<header class="top" id="topHeader">
+  <div class="toprow">
+    <h1 data-t="title"></h1>
+    <div class="topbtns">
+      <div class="langsw" id="langSw"><button data-lang="ca">CA</button><button data-lang="es">ES</button></div>
+      <button class="btn ghost sm" id="btnGuide" data-t="btnGuide"></button>
+      <button class="btn ghost sm" id="btnPrint" data-t="btnPrint"></button>
+    </div>
+  </div>
+  <p data-t="sub"></p>
+  <p class="ask" data-t="ask"></p>
+  <p class="ok" id="printMsg"></p>
+</header>
+
+<div class="wrap" id="mainWrap">
+  <div class="cardcol">
+    <div class="tabs" id="tabs"></div>
+    <div id="cardScreen"></div>
+    <div class="legend" data-t="legend"></div>
+  </div>
+
+  <div>
+    <div class="panel" id="viewBanner" style="display:none;border-color:#d4b061;background:#fbf6e6"></div>
+
+    <div class="panel">
+      <h2 data-t="how"></h2>
+      <div class="steps">
+        <div class="step"><b data-t="how1t"></b><span data-t="how1"></span></div>
+        <div class="step"><b data-t="how2t"></b><span data-t="how2"></span></div>
+        <div class="step"><b data-t="how3t"></b><span data-t="how3"></span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="n">1</span><span data-t="data"></span></h2>
+      <div class="grid2">
+        <div><label data-t="f_sport"></label><select id="f-sportKey"></select></div>
+        <div><label data-t="f_name"></label><input id="f-name"></div>
+        <div><label data-t="f_cat"></label><input id="f-cat"></div>
+        <div><label id="roleLbl"></label><input id="f-pos" maxlength="6"></div>
+        <div><label data-t="f_club"></label><input id="f-club"></div>
+        <div><label data-t="f_season"></label><input id="f-season" placeholder="26-27"></div>
+        <div style="grid-column:1/-1"><label data-t="f_photo"></label><input id="f-photo" type="file" accept="image/*"></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="rmPhoto" data-t="rmPhoto"></button></div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="n">2</span><span data-t="skills"></span></h2>
+      <p class="hint" data-t="skillsHint"></p>
+      <div id="rate"></div>
+    </div>
+
+    <div class="panel send">
+      <h2><span class="n">3</span><span data-t="send"></span></h2>
+      <p class="hint" data-t="sendHint"></p>
+      <div class="row"><a class="btn wa" id="waLink" href="#" target="_blank" rel="noopener" data-t="sendBtn"></a><span class="ok" id="sendMsg"></span></div>
+    </div>
+
+    <div class="panel">
+      <details id="coachTools"><summary data-t="coach"></summary>
+        <p class="hint" style="margin-top:10px" data-t="datesHint"></p>
+        <div class="dates" id="dates"></div>
+        <div class="row" style="margin-top:8px"><button class="btn" id="saveRemote" data-t="saveR"></button><button class="btn ghost" id="reloadRemote" data-t="reloadR"></button><span class="ok" id="remoteMsg"></span></div>
+        <p class="hint" style="margin-top:14px" data-t="presetHint"></p>
+        <div class="row"><button class="btn wa" id="presetBtn" data-t="presetBtn"></button><span class="ok" id="presetMsg"></span></div>
+        <p class="hint" style="margin-top:14px" data-t="guideLinkHint"></p>
+        <div class="row"><input id="guideLink" readonly style="flex:1;min-width:200px"><button class="btn ghost" id="copyGuide" data-t="copy"></button></div>
+        <p class="hint" style="margin-top:14px" data-t="importHint"></p>
+        <textarea id="importBox" rows="3"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="importBtn" data-t="importBtn"></button><span class="ok" id="importMsg"></span></div>
+        <div class="row" style="margin-top:14px">
+          <label class="chk"><input type="checkbox" id="f-coach"><span data-t="showCoach"></span></label>
+          <label class="chk"><input type="checkbox" id="f-blank"><span data-t="blank"></span></label>
+        </div>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" id="reset" data-t="reset"></button></div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<section id="guide" class="guide" style="display:none"></section>
+<section class="sheet" id="sheetFront"></section>
+<section class="sheet" id="sheetBack"></section>
+
+<script>
+// [nom ca, nom es, [nivells ca], [nivells es]]
+const SUG = {
+  common: {
+    PSI: [
+      ["Concentració","Concentración",["Em distrec amb el públic, l'àrbitre o el rival","Torno al joc en pocs segons quan em distrec","Mantinc el focus en el que depèn de mi tot el partit"],["Me distraigo con el público, el árbitro o el rival","Vuelvo al juego en pocos segundos cuando me distraigo","Mantengo el foco en lo que depende de mí todo el partido"]],
+      ["Confiança en competició","Confianza en competición",["Després d'un error dubto del meu joc","Mantinc el meu joc encara que falli 2-3 cops","Jugo els moments clau amb decisió, guanyi o perdi"],["Después de un error dudo de mi juego","Mantengo mi juego aunque falle 2-3 veces","Juego los momentos clave con decisión, gane o pierda"]],
+      ["Nervis abans de competir","Nervios antes de competir",["Els nervis em bloquegen a l'inici","Faig la meva rutina i començo amb el cap al joc","Faig servir els nervis per activar-me"],["Los nervios me bloquean al inicio","Hago mi rutina y empiezo con la cabeza en el juego","Uso los nervios para activarme"]],
+      ["Refer-me d'un error","Recuperarme de un error",["Després d'un error em queixo i en faig un altre","Faig el meu gest de reset i torno al següent punt o jugada","Ho faig sempre, també en moments decisius"],["Después de un error me quejo y cometo otro","Hago mi gesto de reset y vuelvo al siguiente punto o jugada","Lo hago siempre, también en momentos decisivos"]],
+      ["Comunicació","Comunicación",["No parlo amb l'equip, la parella o l'entrenador/a","Parlo quan cal la majoria de vegades","Animo i dono informació útil tot el partit"],["No hablo con el equipo, la pareja o el entrenador/a","Hablo cuando hace falta la mayoría de veces","Animo y doy información útil todo el partido"]],
+      ["Llenguatge corporal","Lenguaje corporal",["Es nota quan vaig perdent: cap cot i gestos","Mantinc una postura neutra la majoria del temps","Transmeto seguretat amb el cos, guanyi o perdi"],["Se nota cuando voy perdiendo: cabeza baja y gestos","Mantengo una postura neutra la mayor parte del tiempo","Transmito seguridad con el cuerpo, gane o pierda"]]
+    ],
+    HAB: [
+      ["Ús del mòbil","Uso del móvil",["Faig servir el mòbil fins tard i a les hores d'estudi","Deixo el mòbil fora de l'habitació 3-4 nits de 7","Deixo el mòbil fora de l'habitació a les 22:30, 6-7 nits de 7"],["Uso el móvil hasta tarde y en las horas de estudio","Dejo el móvil fuera de la habitación 3-4 noches de 7","Dejo el móvil fuera de la habitación a las 22:30, 6-7 noches de 7"]],
+      ["Descans i son","Descanso y sueño",["Dormo menys de 7 hores la majoria de nits","Dormo 8 hores 4-5 nits de 7","Dormo 8-9 hores gairebé cada nit"],["Duermo menos de 7 horas la mayoría de noches","Duermo 8 horas 4-5 noches de 7","Duermo 8-9 horas casi cada noche"]],
+      ["Hidratació","Hidratación",["Vaig a entrenar sense ampolla d'aigua","Porto l'ampolla i en bec una part","Me l'acabo a cada entrenament i partit"],["Voy a entrenar sin botella de agua","Llevo la botella y bebo una parte","Me la acabo en cada entrenamiento y partido"]],
+      ["Organització setmanal","Organización semanal",["Arribo tard o sense haver fet els deures","Planifico estudis i entrenaments la majoria de setmanes","Tinc la setmana planificada i la compleixo"],["Llego tarde o sin haber hecho los deberes","Planifico estudios y entrenamientos la mayoría de semanas","Tengo la semana planificada y la cumplo"]],
+      ["Pantalles abans de dormir","Pantallas antes de dormir",["Miro pantalles fins que m'adormo","Deixo les pantalles 30 min abans, 3-4 nits de 7","Deixo les pantalles 1 h abans gairebé cada nit"],["Miro pantallas hasta dormirme","Dejo las pantallas 30 min antes, 3-4 noches de 7","Dejo las pantallas 1 h antes casi cada noche"]],
+      ["Recuperació després d'entrenar","Recuperación después de entrenar",["No estiro ni faig recuperació","Estiro i recupero algunes vegades","Faig la meva rutina de recuperació sempre"],["No estiro ni hago recuperación","Estiro y recupero algunas veces","Hago mi rutina de recuperación siempre"]]
+    ]
+  },
+  tennis: {
+    TEC: [
+      ["Primer servei","Primer saque",["Entren menys de 4 de cada 10 primers serveis","Entren 6 de cada 10 i trio la direcció","Entren 7-8 de cada 10 també en punts importants"],["Entran menos de 4 de cada 10 primeros saques","Entran 6 de cada 10 y elijo la dirección","Entran 7-8 de cada 10 también en puntos importantes"]],
+      ["Segon servei","Segundo saque",["Faig 3 o més dobles faltes per set","Faig 1-2 dobles faltes per set i hi poso efecte","No faig dobles faltes i el poso profund"],["Hago 3 o más dobles faltas por set","Hago 1-2 dobles faltas por set y le doy efecto","No hago dobles faltas y lo pongo profundo"]],
+      ["Drive","Derecha",["Fallo molts drives a la xarxa quan em pressionen","Mantinc 8 drives creuats seguits a l'entrenament","Mantinc el drive profund també en partit i punts clau"],["Fallo muchas derechas a la red cuando me presionan","Mantengo 8 derechas cruzadas seguidas en el entrenamiento","Mantengo la derecha profunda también en partido y puntos clave"]],
+      ["Revés","Revés",["Evito el revés i el jugo curt","Mantinc 6 revessos creuats seguits","Ataco amb el revés quan la bola ve curta"],["Evito el revés y lo juego corto","Mantengo 6 reveses cruzados seguidos","Ataco con el revés cuando la bola viene corta"]],
+      ["Resta","Resto",["Resto dins menys de la meitat dels segons serveis","Resto dins 7 de cada 10 segons serveis","Ataco el segon servei amb la resta de manera habitual"],["Resto dentro menos de la mitad de los segundos saques","Resto dentro 7 de cada 10 segundos saques","Ataco el segundo saque con el resto de forma habitual"]],
+      ["Volea","Volea",["Evito pujar a la xarxa","Pujo quan toca i tanco 5 de cada 10 punts","Tanco 8 de cada 10 punts quan pujo"],["Evito subir a la red","Subo cuando toca y cierro 5 de cada 10 puntos","Cierro 8 de cada 10 puntos cuando subo"]]
+    ],
+    TAC: [
+      ["Construcció del punt","Construcción del punto",["Pego fort sense pla i fallo aviat","Obro pista i espero la bola curta en la meitat dels punts","Construeixo el punt amb un pla en la majoria de punts"],["Pego fuerte sin plan y fallo pronto","Abro pista y espero la bola corta en la mitad de los puntos","Construyo el punto con un plan en la mayoría de puntos"]],
+      ["Punts clau","Puntos clave",["En 30-30 o break jugo amb por i fallo","Jugo els punts clau amb un cop segur que tinc pensat","Als punts clau jugo el meu pla i decideixo jo"],["En 30-30 o break juego con miedo y fallo","Juego los puntos clave con un golpe seguro que tengo pensado","En los puntos clave juego mi plan y decido yo"]],
+      ["Lectura del rival","Lectura del rival",["En acabar el set no sé dir com juga el rival","A mig set identifico el seu punt feble","En 3-4 jocs ajusto el meu pla al rival"],["Al acabar el set no sé decir cómo juega el rival","A mitad de set identifico su punto débil","En 3-4 juegos ajusto mi plan al rival"]],
+      ["Mantenir el pla de joc","Mantener el plan de juego",["Canvio de pla després de 2 errors","Mantinc el pla encara que falli 2-3 punts","Mantinc el pla i el canvio quan cal, no per nervis"],["Cambio de plan después de 2 errores","Mantengo el plan aunque falle 2-3 puntos","Mantengo el plan y lo cambio cuando hace falta, no por nervios"]]
+    ],
+    FIS: [
+      ["Desplaçaments","Desplazamientos",["Arribo tard i pego desequilibrat","Arribo equilibrat a la majoria de boles","Arribo i recupero posició també en punts llargs"],["Llego tarde y golpeo desequilibrado","Llego equilibrado a la mayoría de bolas","Llego y recupero posición también en puntos largos"]],
+      ["Resistència","Resistencia",["Al tercer set baixa molt el meu nivell","Mantinc el nivell fins al final del segon set","Acabo partits llargs amb la mateixa intensitat"],["En el tercer set baja mucho mi nivel","Mantengo el nivel hasta el final del segundo set","Acabo partidos largos con la misma intensidad"]],
+      ["Velocitat de reacció","Velocidad de reacción",["Reacciono tard a les boles ràpides","Reacciono a temps a la majoria de boles","Llegeixo la bola abans i arribo sobrat"],["Reacciono tarde a las bolas rápidas","Reacciono a tiempo a la mayoría de bolas","Leo la bola antes y llego sobrado"]],
+      ["Prevenció i estiraments","Prevención y estiramientos",["No faig l'escalfament ni estiro","Faig l'escalfament i estiro 3 de cada 5 dies","Faig la rutina de prevenció cada dia"],["No hago el calentamiento ni estiro","Hago el calentamiento y estiro 3 de cada 5 días","Hago la rutina de prevención cada día"]]
+    ]
+  },
+  padel: {
+    TEC: [
+      ["Bandeja","Bandeja",["Fallo la bandeja o la deixo curta","Faig 6 de cada 10 bandeges profundes","Controlo la bandeja i mantinc la xarxa"],["Fallo la bandeja o la dejo corta","Hago 6 de cada 10 bandejas profundas","Controlo la bandeja y mantengo la red"]],
+      ["Sortida de paret","Salida de pared",["Em quedo enganxat a la paret","Surto bé de la paret de fons 6 de cada 10 cops","Surto de paret i ataco quan la bola ho permet"],["Me quedo pegado a la pared","Salgo bien de la pared de fondo 6 de cada 10 veces","Salgo de pared y ataco cuando la bola lo permite"]],
+      ["Volea","Volea",["Fallo voleas fàcils a la xarxa","Faig 7 de cada 10 voleas profundes","Volejo profund i als peus del rival"],["Fallo voleas fáciles en la red","Hago 7 de cada 10 voleas profundas","Voleo profundo y a los pies del rival"]],
+      ["Globus","Globo",["Els globus queden curts i em rematen","La meitat dels globus em deixen pujar a la xarxa","Faig globus profunds i recupero la xarxa"],["Los globos quedan cortos y me rematan","La mitad de los globos me dejan subir a la red","Hago globos profundos y recupero la red"]],
+      ["Servei","Saque",["Faig dobles faltes o el servei queda fàcil","Poso el servei a la zona que vull 6 de cada 10 cops","Serveixo amb intenció i pujo bé a la xarxa"],["Hago dobles faltas o el saque queda fácil","Pongo el saque en la zona que quiero 6 de cada 10 veces","Saco con intención y subo bien a la red"]]
+    ],
+    TAC: [
+      ["Moviment amb la parella","Movimiento con la pareja",["Ens quedem separats i obrim forats","Ens movem junts la majoria de punts","Ens movem com un bloc tot el partit"],["Nos quedamos separados y abrimos huecos","Nos movemos juntos la mayoría de puntos","Nos movemos como un bloque todo el partido"]],
+      ["Recuperar la xarxa","Recuperar la red",["Em quedo al fons quan podria pujar","Pujo a la xarxa la meitat de les vegades que toca","Recupero la xarxa sempre que la bola ho permet"],["Me quedo al fondo cuando podría subir","Subo a la red la mitad de las veces que toca","Recupero la red siempre que la bola lo permite"]],
+      ["Paciència en el punt","Paciencia en el punto",["Arrisco massa i fallo aviat","Espero la bola bona la majoria de punts","Tinc paciència fins a tenir la bola clara"],["Arriesgo demasiado y fallo pronto","Espero la bola buena la mayoría de puntos","Tengo paciencia hasta tener la bola clara"]],
+      ["Punts clau","Puntos clave",["Als punts clau jugo amb por i fallo","Jugo els punts clau amb un cop segur","Als punts clau jugo el nostre pla amb decisió"],["En los puntos clave juego con miedo y fallo","Juego los puntos clave con un golpe seguro","En los puntos clave juego nuestro plan con decisión"]]
+    ],
+    FIS: [
+      ["Desplaçaments","Desplazamientos",["Arribo tard i pego desequilibrat","Arribo equilibrat a la majoria de boles","Arribo i recupero posició també en punts llargs"],["Llego tarde y golpeo desequilibrado","Llego equilibrado a la mayoría de bolas","Llego y recupero posición también en puntos largos"]],
+      ["Explosivitat","Explosividad",["Arribo tard a les boles ràpides","Reacciono a temps a la majoria de boles","Reacciono i arribo amb temps de sobres"],["Llego tarde a las bolas rápidas","Reacciono a tiempo a la mayoría de bolas","Reacciono y llego con tiempo de sobra"]],
+      ["Resistència","Resistencia",["Al final del partit baixa molt el meu nivell","Mantinc el nivell gairebé tot el partit","Acabo el partit amb la mateixa intensitat"],["Al final del partido baja mucho mi nivel","Mantengo el nivel casi todo el partido","Acabo el partido con la misma intensidad"]],
+      ["Prevenció i estiraments","Prevención y estiramientos",["No faig l'escalfament ni estiro","Faig l'escalfament i estiro 3 de cada 5 dies","Faig la rutina de prevenció cada dia"],["No hago el calentamiento ni estiro","Hago el calentamiento y estiro 3 de cada 5 días","Hago la rutina de prevención cada día"]]
+    ]
+  },
+  patinatge: {
+    TEC: [
+      ["Salts","Saltos",["Caic o freno l'entrada en la majoria d'intents","Faig nets 6 de cada 10 intents a l'entrenament","Faig el salt net també a competició"],["Me caigo o freno la entrada en la mayoría de intentos","Hago limpios 6 de cada 10 intentos en el entrenamiento","Hago el salto limpio también en competición"]],
+      ["Piruetes","Piruetas",["Perdo la posició abans de les voltes mínimes","Mantinc la posició en 6 de cada 10 intents","Centro i mantinc la pirueta també a competició"],["Pierdo la posición antes de las vueltas mínimas","Mantengo la posición en 6 de cada 10 intentos","Centro y mantengo la pirueta también en competición"]],
+      ["Fils i girs (solo dance)","Filos y giros (solo dance)",["Perdo el fil i el temps de la música","Mantinc fils i temps en 3 de cada 4 passades del pattern","Pattern net, amb fils profunds i al temps"],["Pierdo el filo y el tiempo de la música","Mantengo filos y tiempo en 3 de cada 4 pasadas del pattern","Pattern limpio, con filos profundos y a tiempo"]],
+      ["Seqüència de passos","Secuencia de pasos",["Perdo el ritme i m'aturo","Faig la seqüència sencera al ritme","Seqüència amb velocitat, fils nets i expressió"],["Pierdo el ritmo y me paro","Hago la secuencia entera a ritmo","Secuencia con velocidad, filos limpios y expresión"]]
+    ],
+    TAC: [
+      ["Distribuir l'energia del programa","Distribuir la energía del programa",["Arribo sense forces a l'últim minut","Arribo al final amb energia per als últims elements","Gestiono l'energia i acabo amb el millor element"],["Llego sin fuerzas al último minuto","Llego al final con energía para los últimos elementos","Gestiono la energía y acabo con el mejor elemento"]],
+      ["Decidir el risc dels elements","Decidir el riesgo de los elementos",["Faig elements que no tinc segurs i caic","Trio els elements segons com vaig","Decideixo el risc amb un pla previ i el mantinc"],["Hago elementos que no tengo seguros y me caigo","Elijo los elementos según cómo voy","Decido el riesgo con un plan previo y lo mantengo"]],
+      ["Ajustar-me a la música","Ajustarme a la música",["Vaig avançada o endarrerida respecte a la música","Encaixo la majoria d'elements amb la música","Tot el programa va amb la música i els accents"],["Voy adelantada o atrasada respecto a la música","Encajo la mayoría de elementos con la música","Todo el programa va con la música y los acentos"]],
+      ["Pla de competició","Plan de competición",["Surto sense saber què prioritzar","Tinc un pla amb 2-3 punts clau","Segueixo el meu pla element a element"],["Salgo sin saber qué priorizar","Tengo un plan con 2-3 puntos clave","Sigo mi plan elemento a elemento"]]
+    ],
+    FIS: [
+      ["Potència de salt","Potencia de salto",["Els salts són baixos i curts","Salto amb alçada en la majoria d'intents","Salto alt i amb recorregut també cansada"],["Los saltos son bajos y cortos","Salto con altura en la mayoría de intentos","Salto alto y con recorrido también cansada"]],
+      ["Flexibilitat","Flexibilidad",["No arribo a les posicions de pirueta o espiral","Arribo a les posicions amb esforç","Faig les posicions amb amplitud i facilitat"],["No llego a las posiciones de pirueta o espiral","Llego a las posiciones con esfuerzo","Hago las posiciones con amplitud y facilidad"]],
+      ["Resistència del programa","Resistencia del programa",["Faig el programa sencer amb aturades","Faig el programa sencer amb bon nivell","Faig el programa a ritme de competició 2-3 cops seguits"],["Hago el programa entero con paradas","Hago el programa entero con buen nivel","Hago el programa a ritmo de competición 2-3 veces seguidas"]],
+      ["Equilibri i core","Equilibrio y core",["Perdo l'equilibri a les sortides","Faig sortides netes la majoria de cops","Sortides netes i aguantades sempre"],["Pierdo el equilibrio en las salidas","Hago salidas limpias la mayoría de veces","Salidas limpias y aguantadas siempre"]]
+    ]
+  },
+  futbol: {
+    TEC: [
+      ["Control orientat","Control orientado",["El control em queda als peus i perdo temps","Oriento el control cap a l'espai 6 de cada 10 cops","Controlo orientat i jugo ràpid també sota pressió"],["El control se me queda en los pies y pierdo tiempo","Oriento el control hacia el espacio 6 de cada 10 veces","Controlo orientado y juego rápido también bajo presión"]],
+      ["Passada amb la cama menys hàbil","Pase con la pierna menos hábil",["Evito fer servir l'altra cama","Faig bones passades curtes amb l'altra cama","Faig servir les dues cames sense pensar-hi"],["Evito usar la otra pierna","Hago buenos pases cortos con la otra pierna","Uso las dos piernas sin pensarlo"]],
+      ["Xut","Tiro",["Xuto fora o sense força","Xuto a porta 6 de cada 10 cops a l'entrenament","Xuto a porta amb intenció també en partit"],["Tiro fuera o sin fuerza","Tiro a puerta 6 de cada 10 veces en el entrenamiento","Tiro a puerta con intención también en partido"]],
+      ["Joc aeri","Juego aéreo",["Evito disputar les pilotes altes","Guanyo la meitat de les pilotes altes","Ataco la pilota alta i la dirigeixo"],["Evito disputar los balones altos","Gano la mitad de los balones altos","Ataco el balón alto y lo dirijo"]]
+    ],
+    TAC: [
+      ["Desmarcatge","Desmarque",["Em quedo amagat darrere del rival","M'ofereixo com a línia de passada la majoria de cops","M'ofereixo abans que el company m'ho demani"],["Me quedo escondido detrás del rival","Me ofrezco como línea de pase la mayoría de veces","Me ofrezco antes de que el compañero me lo pida"]],
+      ["Pressió després de pèrdua","Presión tras pérdida",["Em queixo o camino quan perdem la pilota","Pressiono 3-4 segons després de perdre-la","Pressiono sempre de seguida i coordinat amb l'equip"],["Me quejo o camino cuando perdemos el balón","Presiono 3-4 segundos después de perderlo","Presiono siempre enseguida y coordinado con el equipo"]],
+      ["Posicionament defensiu","Posicionamiento defensivo",["Perdo la posició i em sorprenen a l'esquena","Mantinc la posició la majoria de jugades","Llegeixo la jugada i tapo espais abans"],["Pierdo la posición y me sorprenden a la espalda","Mantengo la posición la mayoría de jugadas","Leo la jugada y tapo espacios antes"]],
+      ["Presa de decisions","Toma de decisiones",["Decideixo tard i perdo la pilota","Trio bé la majoria de jugades","Decideixo ràpid i bé també sota pressió"],["Decido tarde y pierdo el balón","Elijo bien la mayoría de jugadas","Decido rápido y bien también bajo presión"]]
+    ],
+    FIS: [
+      ["Sprints repetits","Sprints repetidos",["A la segona part ja no arribo als sprints","Mantinc els sprints fins al minut 70","Faig sprints fins al final del partit"],["En la segunda parte ya no llego a los sprints","Mantengo los sprints hasta el minuto 70","Hago sprints hasta el final del partido"]],
+      ["Resistència","Resistencia",["Al final del partit baixa molt el meu nivell","Mantinc el nivell gairebé tot el partit","Acabo el partit amb la mateixa intensitat"],["Al final del partido baja mucho mi nivel","Mantengo el nivel casi todo el partido","Acabo el partido con la misma intensidad"]],
+      ["Força en els contactes","Fuerza en los contactos",["Perdo els contactes i caic","Aguanto la majoria de contactes","Guanyo els contactes i protegeixo la pilota"],["Pierdo los contactos y me caigo","Aguanto la mayoría de contactos","Gano los contactos y protejo el balón"]],
+      ["Prevenció i estiraments","Prevención y estiramientos",["No faig l'escalfament ni estiro","Faig l'escalfament i estiro 3 de cada 5 dies","Faig la rutina de prevenció cada dia"],["No hago el calentamiento ni estiro","Hago el calentamiento y estiro 3 de cada 5 días","Hago la rutina de prevención cada día"]]
+    ]
+  },
+  basquet: {
+    TEC: [
+      ["Tir lliure","Tiro libre",["Encistello menys de 5 de cada 10","Encistello 6-7 de cada 10","Encistello 8 de cada 10 també en partit"],["Encesto menos de 5 de cada 10","Encesto 6-7 de cada 10","Encesto 8 de cada 10 también en partido"]],
+      ["Tir exterior","Tiro exterior",["Tiro poc i amb mala selecció","Tiro quan estic lliure i encistello 4 de cada 10","Tiro amb confiança i bona selecció"],["Tiro poco y con mala selección","Tiro cuando estoy libre y encesto 4 de cada 10","Tiro con confianza y buena selección"]],
+      ["Bot amb la mà menys hàbil","Bote con la mano menos hábil",["Evito botar amb l'altra mà","Boto amb l'altra mà sense mirar la pilota","Supero rivals botant amb les dues mans"],["Evito botar con la otra mano","Boto con la otra mano sin mirar el balón","Supero rivales botando con las dos manos"]],
+      ["Entrada","Entrada",["Fallo entrades fàcils amb oposició","Acabo bé la majoria d'entrades","Acabo amb les dues mans i amb contacte"],["Fallo entradas fáciles con oposición","Acabo bien la mayoría de entradas","Acabo con las dos manos y con contacto"]]
+    ],
+    TAC: [
+      ["Lectura del bloqueig","Lectura del bloqueo",["Faig servir el bloqueig sense mirar la defensa","Llegeixo la defensa la majoria de cops","Llegeixo i trio l'opció bona gairebé sempre"],["Uso el bloqueo sin mirar la defensa","Leo la defensa la mayoría de veces","Leo y elijo la opción buena casi siempre"]],
+      ["Defensa d'ajudes","Defensa de ayudas",["Només miro el meu jugador","Ajudo quan el company és superat","Ajudo i recupero a temps de manera constant"],["Solo miro a mi jugador","Ayudo cuando superan al compañero","Ayudo y recupero a tiempo de forma constante"]],
+      ["Transició","Transición",["Camino en el canvi de defensa a atac","Corro el contraatac la majoria de cops","Sóc dels primers a córrer i a tornar"],["Camino en el cambio de defensa a ataque","Corro el contraataque la mayoría de veces","Soy de los primeros en correr y en volver"]],
+      ["Presa de decisions","Toma de decisiones",["Decideixo tard i perdo la pilota","Trio bé la majoria de jugades","Decideixo ràpid i bé també sota pressió"],["Decido tarde y pierdo el balón","Elijo bien la mayoría de jugadas","Decido rápido y bien también bajo presión"]]
+    ],
+    FIS: [
+      ["Salt","Salto",["Salto poc i tard als rebots","Arribo a la majoria de rebots del meu costat","Guanyo rebots amb salt i bon temps"],["Salto poco y tarde en los rebotes","Llego a la mayoría de rebotes de mi lado","Gano rebotes con salto y buen tiempo"]],
+      ["Velocitat i canvis de direcció","Velocidad y cambios de dirección",["Em superen en els canvis de direcció","Aguanto la majoria de canvis de direcció","Supero i defenso canvis de direcció amb facilitat"],["Me superan en los cambios de dirección","Aguanto la mayoría de cambios de dirección","Supero y defiendo cambios de dirección con facilidad"]],
+      ["Resistència","Resistencia",["A l'últim quart baixa molt el meu nivell","Mantinc el nivell gairebé tot el partit","Acabo el partit amb la mateixa intensitat"],["En el último cuarto baja mucho mi nivel","Mantengo el nivel casi todo el partido","Acabo el partido con la misma intensidad"]],
+      ["Prevenció i estiraments","Prevención y estiramientos",["No faig l'escalfament ni estiro","Faig l'escalfament i estiro 3 de cada 5 dies","Faig la rutina de prevenció cada dia"],["No hago el calentamiento ni estiro","Hago el calentamiento y estiro 3 de cada 5 días","Hago la rutina de prevención cada día"]]
+    ]
+  }
+};
+
+const I = {
+ca: {
+  title:"La meva carta de progrés · EntrenaMent",
+  sub:"Cada àrea de la carta és la mitjana de les meves habilitats. Omple les dades i envia-ho al Vicenç.",
+  ask:"Tens dubtes? <b>Pregunta al Vicenç</b> per WhatsApp: millor preguntar que deixar-ho a mitges.",
+  btnGuide:"Guia", btnPrint:"Imprimir",
+  startTitle:"La meva carta de progrés", startLang:"Idioma", startSport:"El meu esport", startHint:"Tria l'idioma i l'esport per començar. Ho pots canviar després.",
+  how:"Com funciona",
+  how1t:"1 · Les meves dades", how1:"El meu nom, la categoria i, si vull, una foto.",
+  how2t:"2 · Les meves habilitats", how2:"Em puntuo ara i escric què faig quan sóc un 40, un 70 o un 90.",
+  how3t:"3 · Ho envio", how3:"Premo «Envia-ho al Vicenç». La carta es veu a dalt de tot, amb T0, T1, T2…",
+  data:"Les meves dades", f_sport:"Esport", f_name:"Nom a la carta", f_name_ph:"Nom o malnom", f_cat:"Categoria", f_cat_ph:"Cadet, Infantil…",
+  role_rank:"Rànquing (opcional)", role_cat:"Categoria o modalitat (opcional)", role_pos:"Posició (opcional)",
+  f_club:"Club (opcional)", f_season:"Temporada", f_photo:"Foto (opcional, només es veu en aquest dispositiu)", rmPhoto:"Treure foto",
+  skills:"Les meves habilitats",
+  skillsHint:"Per a cada habilitat: <b>1)</b> em puntuo <b>ara</b> (de 1 a 99) i <b>2)</b> escric què faig quan sóc un 40, un 70 o un 90 (ho he de poder veure o comptar). Si en escriure-ho veig que el número no encaixa, l'ajusto.<br><b>Abans (T0)</b> és una estimació de com estava fa uns mesos: si és buida s'omple sola un 10% més baixa, i la puc canviar. Puc canviar el nom de les habilitats, afegir-ne o posar-hi el detall que per a mi és important. Recomanem 2–3 per àrea.",
+  before:"Abans", now:"Ara", socUn:"Sóc un", quan:"quan…", phFirst:"Què faig / què passa", ex:"Ex.: ",
+  evidence:"Com ho comprovaré", evidencePh:"Comptatge de 10, vídeo, registre…", who:"Qui l'ha triat", whoMe:"Jo", whoCoach:"Entrenador/a",
+  revs:"Revisions i valoració de l'entrenador/a", mine:"La meva", coachNote:"Entrenador/a<br><small style='font-weight:500'>(ho anoto jo)</small>",
+  addSkill:"+ Afegir habilitat", skillPh:"Habilitat (tria o escriu)", detailPh:"Detall (opcional)",
+  send:"Envia-ho al Vicenç", sendHint:"No cal que estigui perfecta: la repassarem junts. Tot es guarda sol i ho puc continuar quan vulgui.", sendBtn:"Envia-ho al Vicenç per WhatsApp", sent:"Enviat ✓",
+  coach:"Per al Vicenç", datesHint:"<b>Dates de les revisions</b> (T2, T3… es posen a cada habilitat, a «Revisions i valoració de l'entrenador/a»).",
+  saveR:"Desar els canvis d'aquesta carta", reloadR:"Tornar a carregar", saved:"Desat ✓", notSaved:"No s'ha pogut desar", reloaded:"Actualitzat ✓",
+  presetHint:"<b>Preparar una carta nova:</b> tria esport i idioma, omple el nom i les habilitats (i el T0 si el tens) i crea l'enllaç per a l'esportista.",
+  presetBtn:"Crear enllaç per a l'esportista", copy:"Copiar", copied:"Copiat ✓", openWa:"obrir WhatsApp",
+  guideLinkHint:"<b>Enllaç de la guia</b> (en l'idioma i l'esport triats):", importHint:"<b>Obrir una carta rebuda</b> (si l'enllaç no s'obre sol): enganxa el missatge sencer.",
+  importPh:"Enganxa aquí el missatge", importBtn:"Obrir la carta", opened:"Carta oberta ✓", importFail:"No he pogut llegir el missatge",
+  showCoach:"Mostrar la valoració de l'entrenador/a a la carta (▼)", blank:"Versió en blanc per imprimir", reset:"Començar de zero", sure:"Segur? Toca de nou",
+  legend:"Barra: <i style='background:rgba(42,35,18,.32)'></i>d'on vinc · <i style='background:var(--ink)'></i>on sóc · <i style='background:var(--accent)'></i>el que he guanyat · <span style='color:#8a2f1a'>▼</span> entrenador/a",
+  tabBefore:"abans", tabNow:"ara", progress:"PROGRÉS", yourName:"EL TEU NOM", start:"PUNT DE PARTIDA (T0)", club:"CLUB",
+  rev:["—","Estimació","Psicòleg/oga","Entrenador/a","Autoavaluació"], revWith:"Revisió amb…",
+  bannerCoach:(n,d)=>`<b style="font-family:Oswald;font-size:16px">Carta de ${n}</b><p class="hint" style="margin:4px 0 0">Última actualització: ${d}. Els teus canvis no s'envien sols: fes servir «Desar els canvis» a «Per al Vicenç».</p>`,
+  bannerView:(n,d)=>`<b style="font-family:Oswald;font-size:16px">Carta rebuda de ${n}</b><p class="hint" style="margin:4px 0 0">Enviada el ${d}. El que canviïs aquí només es guarda en aquest dispositiu.</p>`,
+  waToCoach:(n,u)=>`Hola Vicenç! Ja tinc la meva carta${n?" ("+n+")":""}: ${u}`,
+  waToAthlete:(n,u)=>`Hola${n?" "+n:""}! Aquí tens la teva carta de progrés. Omple-la des del mòbil i, al final, prem «Envia-ho al Vicenç». Si tens dubtes, pregunta'm. ${u}`,
+  printFail:"Aquí dins de Claude no es pot imprimir. A la pàgina publicada (enllaç propi) sí que funciona.",
+  pTitle:"La meva carta", pSub:"Com em veig ara mateix · Escala 1–99. Cada àrea és la mitjana de les habilitats del revers.",
+  pSteps:["<b>1 · Les meves dades</b>Nom, esport i categoria.","<b>2 · Les meves habilitats</b>Em puntuo i escric què faig a cada nivell.","<b>3 · Revisió cada 4–6 setmanes</b>Amb el Vicenç o l'entrenador/a: T2, T3…"],
+  pSig:["Esportista","Entrenador/a · Psicòleg/oga"], pBack:"Com sabré que he millorat", pBackSub:"Escriu-ho abans de començar · 2–3 habilitats concretes per àrea · els nivells es poden canviar · puntua mirant els criteris.",
+  pAvg:"Mitjana", pChose:"Tria", pCheck:"Ho comprovaré amb…", pValid:"valida", pWho:"☐ Jo ☐ Entrenador/a", pSkill:"Habilitat", pDetail:"detall concret", pMe:"Jo", pCo:"Ent.", pWith:"amb",
+  // guia
+  gTitle:"Com omplir la meva<br>carta de progrés", gSub:"Guia ràpida · 10–15 minuts · des del mòbil", gWhat:"Què és?",
+  gWhat1:"Una carta com la dels videojocs, però amb <b>les teves habilitats reals</b>. Té 5 àrees:",
+  gWhat2:"Cada àrea és la <b>mitjana</b> de 2 o 3 habilitats que tries tu. La barra et mostra <b>d'on vens</b> i <b>on ets ara</b>, i en verd, el que has guanyat.",
+  gWhat3:"És teva i és privada: <b>et compares només amb tu</b>, mai amb els companys.",
+  gSteps:[["Obre l'enllaç al mòbil","Ja hi trobaràs algunes habilitats. Tot el que escrius es guarda sol."],["Revisa les habilitats","Entre 2 i 3 per àrea. Canvia-les, afegeix-ne o posa el detall que per a tu és important."],["Puntua't i explica què vol dir","Per a cada habilitat, posa com estàs <strong>ara</strong> (de 1 a 99) i escriu què fas quan ets un 40, un 70 o un 90. Els números els pots canviar (per exemple 60 · 75 · 90). <strong>Abans</strong> és una estimació de com estaves fa uns mesos: si no hi estàs d'acord, canvia-la."],["Envia-ho al Vicenç","Prem <strong>«Envia-ho al Vicenç»</strong> al final. A dalt de tot veuràs com queda la teva carta: T0, T1, T2… No cal que estigui perfecta: la repassarem junts."]],
+  gCrit:"Com escriure un bon criteri", gCritSub:"Un bon criteri <b>es veu o es pot comptar</b>. Pregunta't: <i>«Què veuria algú que em gravés en vídeo?»</i>",
+  gVague:"Massa vague", gBetter:"Millor", gV:{tec:s=>`Millorar ${s.toLowerCase()}`, conc:"Estar concentrat/da", conf:"Tenir confiança", mob:"Fer servir menys el mòbil", hid:"Beure més aigua"},
+  gIdeas:"Idees d'habilitats per a", gRules:"3 regles d'or",
+  gR:[["Puntua el que fas","No com et sents aquell dia. Llegeix el teu criteri i decideix."],["Si dubtes, el més baix","Entre dos números, tria el baix. Així el progrés serà real."],["Compara't amb tu","La carta és teva. L'únic rival és la teva carta d'abans."]],
+  gAskT:"Tens dubtes? Pregunta'm.", gAsk:"Escriu-me per WhatsApp. Millor preguntar que deixar-ho a mitges.", gSign:"EntrenaMent · Vicenç Raluy Dorca<br>Psicòleg de l'esport",
+  gBack:"← Tornar a la meva carta", gPrint:"Imprimir la guia", gHabits:"Hàbits"
+},
+es: {
+  title:"Mi carta de progreso · EntrenaMent",
+  sub:"Cada área de la carta es la media de mis habilidades. Rellena los datos y envíaselo a Vicenç.",
+  ask:"¿Tienes dudas? <b>Pregunta a Vicenç</b> por WhatsApp: mejor preguntar que dejarlo a medias.",
+  btnGuide:"Guía", btnPrint:"Imprimir",
+  startTitle:"Mi carta de progreso", startLang:"Idioma", startSport:"Mi deporte", startHint:"Elige el idioma y el deporte para empezar. Puedes cambiarlo después.",
+  how:"Cómo funciona",
+  how1t:"1 · Mis datos", how1:"Mi nombre, la categoría y, si quiero, una foto.",
+  how2t:"2 · Mis habilidades", how2:"Me puntúo ahora y escribo qué hago cuando soy un 40, un 70 o un 90.",
+  how3t:"3 · Lo envío", how3:"Pulso «Envíaselo a Vicenç». La carta se ve arriba del todo, con T0, T1, T2…",
+  data:"Mis datos", f_sport:"Deporte", f_name:"Nombre en la carta", f_name_ph:"Nombre o apodo", f_cat:"Categoría", f_cat_ph:"Cadete, Infantil…",
+  role_rank:"Ranking (opcional)", role_cat:"Categoría o modalidad (opcional)", role_pos:"Posición (opcional)",
+  f_club:"Club (opcional)", f_season:"Temporada", f_photo:"Foto (opcional, solo se ve en este dispositivo)", rmPhoto:"Quitar foto",
+  skills:"Mis habilidades",
+  skillsHint:"Para cada habilidad: <b>1)</b> me puntúo <b>ahora</b> (de 1 a 99) y <b>2)</b> escribo qué hago cuando soy un 40, un 70 o un 90 (lo tengo que poder ver o contar). Si al escribirlo veo que el número no encaja, lo ajusto.<br><b>Antes (T0)</b> es una estimación de cómo estaba hace unos meses: si está vacía se rellena sola un 10% más baja, y la puedo cambiar. Puedo cambiar el nombre de las habilidades, añadir más o poner el detalle que para mí es importante. Recomendamos 2–3 por área.",
+  before:"Antes", now:"Ahora", socUn:"Soy un", quan:"cuando…", phFirst:"Qué hago / qué pasa", ex:"Ej.: ",
+  evidence:"Cómo lo comprobaré", evidencePh:"Recuento de 10, vídeo, registro…", who:"Quién la ha elegido", whoMe:"Yo", whoCoach:"Entrenador/a",
+  revs:"Revisiones y valoración del entrenador/a", mine:"La mía", coachNote:"Entrenador/a<br><small style='font-weight:500'>(lo apunto yo)</small>",
+  addSkill:"+ Añadir habilidad", skillPh:"Habilidad (elige o escribe)", detailPh:"Detalle (opcional)",
+  send:"Envíaselo a Vicenç", sendHint:"No hace falta que esté perfecta: la repasaremos juntos. Todo se guarda solo y lo puedo continuar cuando quiera.", sendBtn:"Envíaselo a Vicenç por WhatsApp", sent:"Enviado ✓",
+  coach:"Para Vicenç", datesHint:"<b>Fechas de las revisiones</b> (T2, T3… se ponen en cada habilidad, en «Revisiones y valoración del entrenador/a»).",
+  saveR:"Guardar los cambios de esta carta", reloadR:"Volver a cargar", saved:"Guardado ✓", notSaved:"No se ha podido guardar", reloaded:"Actualizado ✓",
+  presetHint:"<b>Preparar una carta nueva:</b> elige deporte e idioma, rellena el nombre y las habilidades (y el T0 si lo tienes) y crea el enlace para el deportista.",
+  presetBtn:"Crear enlace para el deportista", copy:"Copiar", copied:"Copiado ✓", openWa:"abrir WhatsApp",
+  guideLinkHint:"<b>Enlace de la guía</b> (en el idioma y el deporte elegidos):", importHint:"<b>Abrir una carta recibida</b> (si el enlace no se abre solo): pega el mensaje entero.",
+  importPh:"Pega aquí el mensaje", importBtn:"Abrir la carta", opened:"Carta abierta ✓", importFail:"No he podido leer el mensaje",
+  showCoach:"Mostrar la valoración del entrenador/a en la carta (▼)", blank:"Versión en blanco para imprimir", reset:"Empezar de cero", sure:"¿Seguro? Toca otra vez",
+  legend:"Barra: <i style='background:rgba(42,35,18,.32)'></i>de dónde vengo · <i style='background:var(--ink)'></i>dónde estoy · <i style='background:var(--accent)'></i>lo que he ganado · <span style='color:#8a2f1a'>▼</span> entrenador/a",
+  tabBefore:"antes", tabNow:"ahora", progress:"PROGRESO", yourName:"TU NOMBRE", start:"PUNTO DE PARTIDA (T0)", club:"CLUB",
+  rev:["—","Estimación","Psicólogo/a","Entrenador/a","Autoevaluación"], revWith:"Revisión con…",
+  bannerCoach:(n,d)=>`<b style="font-family:Oswald;font-size:16px">Carta de ${n}</b><p class="hint" style="margin:4px 0 0">Última actualización: ${d}. Tus cambios no se envían solos: usa «Guardar los cambios» en «Para Vicenç».</p>`,
+  bannerView:(n,d)=>`<b style="font-family:Oswald;font-size:16px">Carta recibida de ${n}</b><p class="hint" style="margin:4px 0 0">Enviada el ${d}. Lo que cambies aquí solo se guarda en este dispositivo.</p>`,
+  waToCoach:(n,u)=>`¡Hola Vicenç! Ya tengo mi carta${n?" ("+n+")":""}: ${u}`,
+  waToAthlete:(n,u)=>`¡Hola${n?" "+n:""}! Aquí tienes tu carta de progreso. Rellénala desde el móvil y, al final, pulsa «Envíaselo a Vicenç». Si tienes dudas, pregúntame. ${u}`,
+  printFail:"Aquí dentro de Claude no se puede imprimir. En la página publicada (enlace propio) sí funciona.",
+  pTitle:"Mi carta", pSub:"Cómo me veo ahora mismo · Escala 1–99. Cada área es la media de las habilidades del reverso.",
+  pSteps:["<b>1 · Mis datos</b>Nombre, deporte y categoría.","<b>2 · Mis habilidades</b>Me puntúo y escribo qué hago en cada nivel.","<b>3 · Revisión cada 4–6 semanas</b>Con Vicenç o el entrenador/a: T2, T3…"],
+  pSig:["Deportista","Entrenador/a · Psicólogo/a"], pBack:"Cómo sabré que he mejorado", pBackSub:"Escríbelo antes de empezar · 2–3 habilidades concretas por área · los niveles se pueden cambiar · puntúa mirando los criterios.",
+  pAvg:"Media", pChose:"Elige", pCheck:"Lo comprobaré con…", pValid:"valida", pWho:"☐ Yo ☐ Entrenador/a", pSkill:"Habilidad", pDetail:"detalle concreto", pMe:"Yo", pCo:"Ent.", pWith:"con",
+  gTitle:"Cómo rellenar mi<br>carta de progreso", gSub:"Guía rápida · 10–15 minutos · desde el móvil", gWhat:"¿Qué es?",
+  gWhat1:"Una carta como la de los videojuegos, pero con <b>tus habilidades reales</b>. Tiene 5 áreas:",
+  gWhat2:"Cada área es la <b>media</b> de 2 o 3 habilidades que eliges tú. La barra te muestra <b>de dónde vienes</b> y <b>dónde estás ahora</b>, y en verde, lo que has ganado.",
+  gWhat3:"Es tuya y es privada: <b>te comparas solo contigo</b>, nunca con los compañeros.",
+  gSteps:[["Abre el enlace en el móvil","Ya encontrarás algunas habilidades. Todo lo que escribes se guarda solo."],["Revisa las habilidades","Entre 2 y 3 por área. Cámbialas, añade más o pon el detalle que para ti es importante."],["Puntúate y explica qué significa","Para cada habilidad, pon cómo estás <strong>ahora</strong> (de 1 a 99) y escribe qué haces cuando eres un 40, un 70 o un 90. Los números los puedes cambiar (por ejemplo 60 · 75 · 90). <strong>Antes</strong> es una estimación de cómo estabas hace unos meses: si no estás de acuerdo, cámbiala."],["Envíaselo a Vicenç","Pulsa <strong>«Envíaselo a Vicenç»</strong> al final. Arriba del todo verás cómo queda tu carta: T0, T1, T2… No hace falta que esté perfecta: la repasaremos juntos."]],
+  gCrit:"Cómo escribir un buen criterio", gCritSub:"Un buen criterio <b>se ve o se puede contar</b>. Pregúntate: <i>«¿Qué vería alguien que me grabara en vídeo?»</i>",
+  gVague:"Demasiado vago", gBetter:"Mejor", gV:{tec:s=>`Mejorar ${s.toLowerCase()}`, conc:"Estar concentrado/a", conf:"Tener confianza", mob:"Usar menos el móvil", hid:"Beber más agua"},
+  gIdeas:"Ideas de habilidades para", gRules:"3 reglas de oro",
+  gR:[["Puntúa lo que haces","No cómo te sientes ese día. Lee tu criterio y decide."],["Si dudas, el más bajo","Entre dos números, elige el bajo. Así el progreso será real."],["Compárate contigo","La carta es tuya. El único rival es tu carta de antes."]],
+  gAskT:"¿Tienes dudas? Pregúntame.", gAsk:"Escríbeme por WhatsApp. Mejor preguntar que dejarlo a medias.", gSign:"EntrenaMent · Vicenç Raluy Dorca<br>Psicólogo del deporte",
+  gBack:"← Volver a mi carta", gPrint:"Imprimir la guía", gHabits:"Hábitos"
+}};
+const AREA_KEYS=["TEC","TAC","FIS","PSI","HAB"];
+const AREA_TXT={ca:{TEC:["TÈC","Tècnica"],TAC:["TÀC","Tàctica"],FIS:["FÍS","Física"],PSI:["PSI","Psicològica"],HAB:["HÀB","Hàbits de vida"]},
+                es:{TEC:["TÉC","Técnica"],TAC:["TÁC","Táctica"],FIS:["FÍS","Física"],PSI:["PSI","Psicológica"],HAB:["HÁB","Hábitos de vida"]}};
+const SPORTS={tennis:{ca:"Tennis",es:"Tenis",role:"rank",ph:"750"},patinatge:{ca:"Patinatge",es:"Patinaje",role:"cat",ph:"SOLO"},padel:{ca:"Pàdel",es:"Pádel",role:"rank",ph:"750"},futbol:{ca:"Futbol",es:"Fútbol",role:"pos",ph:"DEL"},basquet:{ca:"Bàsquet",es:"Baloncesto",role:"pos",ph:"BASE"}};
+
+const SCALE = 99, NREV = 5, KEY = "entrenament-carta-v6";
+// Adreça del servei de desat (Google Apps Script). Buida = enllaços llargs amb les dades dins.
+const API = "https://script.google.com/macros/s/AKfycbxUN5mGMRVDQAOXzPMb_6Vy3ie4aS40O4AAk5IoP_EKPEqBPYjb7J44SKldR7qKANP2Dg/exec";
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtD = d => d? d.split("-").reverse().join("/") : "";
+const num = v => { const n=parseFloat(String(v).replace(",",".")); return isFinite(n)? Math.max(0,Math.min(SCALE,n)) : null };
+const mean = a => { a=a.filter(x=>x!==null); return a.length? a.reduce((p,c)=>p+c,0)/a.length : null };
+const fmt = n => n===null? "–" : Math.round(n).toString();
+const newId = () => Math.random().toString(36).slice(2,10);
+
+let S;
+const L = () => (S && S.lang==="es")? "es" : "ca";
+const T = (k, ...a) => { const v = (I[L()][k] ?? I.ca[k]); return typeof v==="function"? v(...a) : v; };
+const aCode = k => AREA_TXT[L()][k][0], aName = k => AREA_TXT[L()][k][1];
+const sportName = () => S.sportKey? SPORTS[S.sportKey][L()] : "";
+const li = L_ => L_==="es"? 1 : 0;
+
+function sugList(area){ const sp = SUG[S.sportKey||"tennis"]||SUG.tennis; return (area==="PSI"||area==="HAB")? SUG.common[area] : sp[area]; }
+function findSug(area, name){
+  const n = String(name||"").trim().toLowerCase(); if(!n) return null;
+  const pools = [sugList(area), ...Object.values(SUG).map(o=>o[area]||[])];
+  for(const p of pools) for(const s of p) if(s[0].toLowerCase()===n || s[1].toLowerCase()===n) return s;
+  return null;
+}
+const newSkill = (area,name="",by="Jo") => ({area,name,by,detail:"",lv:[40,70,90],a1:"",a2:"",a3:"",evidence:"",vals:Array(NREV).fill(""),coach:Array(NREV).fill("")});
+function blankState(){ return {lang:"ca",sportKey:"",name:"",cat:"",pos:"",club:"",season:"26-27",photo:"",blank:false,showCoach:true,dates:Array(NREV).fill(""),revw:Array(NREV).fill(0),skills:[]}; }
+function seedSkills(){ S.skills = []; AREA_KEYS.forEach(a=> sugList(a).slice(0,2).forEach(s=> S.skills.push(newSkill(a, s[li(L())])))); }
+const skillsOf = k => S.skills.filter(s=>s.area===k);
+
+// ---------- storage ----------
+const H = location.hash||"";
+let CARD_ID = /^#[a-z0-9]{6,12}$/.test(H)? H.slice(1) : "";
+let SKEY = KEY + (CARD_ID? "-"+CARD_ID : "");
+let MODE = "base";
+function loadLocal(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } }
+S = loadLocal(SKEY); if(!S || !S.skills) S = blankState();
+const IS_COACH = (()=>{ try{ return localStorage.getItem("entrenament-coach")==="1" }catch(e){ return false } })();
+const markCoach = () => { try{ localStorage.setItem("entrenament-coach","1") }catch(e){} };
+const save = () => { S.upd=Date.now(); try{ localStorage.setItem(SKEY, JSON.stringify(S)) }catch(e){} queueCode(); queueRemote(); };
+
+// ---------- card ----------
+const atR = (arr,r) => { for(let i=r;i>=0;i--){ const n=num(arr[i]); if(n!==null) return n } return null };
+const maxR = () => { let m=0; S.skills.forEach(k=>k.vals.forEach((v,r)=>{ if(num(v)!==null && r>m) m=r })); return m };
+const resR = mode => mode==="start"? 0 : (mode==="now"||mode===undefined)? maxR() : Math.min(+mode, maxR());
+function areaScore(code, mode){ const r=resR(mode); return mean(skillsOf(code).map(k=>atR(k.vals,r))) }
+let view = "now";
+const SIL = `<svg viewBox="0 0 182 196" width="182" height="196"><path fill="#1d1a12" d="M91 18c-25 0-41 19-41 45 0 18 7 33 17 42l-2 14c-30 7-52 24-62 50l-3 27h182l-3-27c-10-26-32-43-62-50l-2-14c10-9 17-24 17-42 0-26-16-45-41-45z"/></svg>`;
+let SID=0;
+function shieldSVG(){
+  const u='s'+(++SID);
+  const d="M22 44 Q22 24 42 22 L118 17 Q146 14 170 2 Q194 14 222 17 L298 22 Q318 24 318 44 L318 398 Q318 418 298 428 L192 478 Q170 490 148 478 L42 428 Q22 418 22 398 Z";
+  return `<svg class="bg" viewBox="0 0 340 500" preserveAspectRatio="none"><defs>
+    <linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8ebbb"/><stop offset=".45" stop-color="#e2c57a"/><stop offset=".7" stop-color="#cfa955"/><stop offset="1" stop-color="#ead39a"/></linearGradient>
+    <linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d}" fill="url(#${u}a)"/><path d="${d}" fill="url(#${u}b)"/>
+    <path d="${d}" fill="none" stroke="#9c7a2c" stroke-width="1.6" transform="translate(170 250) scale(.955) translate(-170 -250)" opacity=".7"/></svg>`;
+}
+const deltaTxt = d => d===null||Math.abs(d)<0.5? "" : (d>0? `<span class="up">▲${fmt(d)}</span>` : `<span class="dn">▼${fmt(-d)}</span>`);
+function cardHTML(mode, blank){
+  const R_ = resR(mode), isStart = R_===0;
+  const cur = AREA_KEYS.map(a=>areaScore(a, R_)), ini = AREA_KEYS.map(a=>areaScore(a,"start"));
+  const ovr = mean(cur), ovr0 = mean(ini), dO = (!isStart && ovr!==null && ovr0!==null)? ovr-ovr0 : null;
+  const stats = AREA_KEYS.map((a,i)=>{
+    const v=cur[i], v0=ini[i], d=(!isStart && v!==null && v0!==null)? v-v0 : null;
+    const w1=v===null?0:v/SCALE*100, w0=v0===null?0:v0/SCALE*100;
+    const cv = S.showCoach? mean(skillsOf(a).map(k=> atR(k.coach,R_))) : null;
+    return `<div class="st"><div class="l1"><span class="v">${blank?'<span class="blankv"></span>':fmt(v)}</span><span class="c">${aCode(a)}</span><span class="d">${blank?"":deltaTxt(d)}</span></div>
+      <div class="bar">${blank?"":`<div class="b0" style="width:${isStart?0:w0}%"></div><div class="b1 ${d>0?"gain":""}" style="width:${w1}%;--split:${w1?(w0/w1*100):0}%"></div>${cv!==null?`<div class="cm" style="left:${cv/SCALE*100}%"></div>`:""}`}</div></div>`;
+  }).join("");
+  const prog = `<div class="st prog"><div class="l1">${blank? '<span class="blankv"></span>' : isStart? '<span class="v" style="opacity:.45">T0</span>' : `<span class="v ${dO>0?"up":dO<0?"dn":""}">${dO===null?"–":(dO>0?"+":"")+fmt(dO)}</span>`}<span class="c">${T("progress")}</span></div></div>`;
+  const foot = blank? "T0 ____ &nbsp;→&nbsp; T__ ____" : isStart? `${T("start")}${S.dates[0]?" · "+fmtD(S.dates[0]):""}` :
+    `T0 ${fmt(ovr0)} &nbsp;→&nbsp; T${R_} ${fmt(ovr)}${S.dates[R_]?" · "+fmtD(S.dates[R_]):""}`;
+  const sp = [sportName(), S.cat].filter(Boolean).join(" · ");
+  return `<div class="card">${shieldSVG()}
+    <div class="c-ovr"><div class="num">${blank?"&nbsp;":fmt(ovr)}</div><div class="pos">${blank?"":esc(S.pos)}</div><div class="hr"></div>
+      <div class="c-club">${blank?"":(esc(S.club)||`<span style="opacity:.5;letter-spacing:1px">${T("club")}</span>`)}</div><div class="c-season">${blank?"":esc(S.season)}</div></div>
+    <div class="c-photo">${S.photo && !blank? `<img src="${S.photo}" alt="">` : SIL}</div>
+    <div class="c-name">${blank?"&nbsp;":(esc(S.name)||T("yourName"))}</div>
+    <div class="c-sport">${blank?"":esc(sp)}</div>
+    <div class="c-stats">${stats}${prog}</div>
+    <div class="c-foot">${foot}</div><div class="c-brand">ENTRENAMENT</div></div>`;
+}
+function renderTabs(){ const m=maxR(), cur=view==="now"? m : Math.min(+view,m);
+  $("tabs").innerHTML = Array.from({length:m+1},(_,r)=>`<button class="tab ${r===cur?"on":""}" data-r="${r}">T${r}${r===0?" · "+T("tabBefore"):r===m?" · "+T("tabNow"):""}</button>`).join(""); }
+function areaHead(a){ const s0=areaScore(a,"start"), s1=areaScore(a,"now");
+  return `<span class="code">${aCode(a)}</span><span class="nm">${aName(a)}</span><span class="sc">${s0===null&&s1===null?"":(s0===null?"":fmt(s0)+" → ")+fmt(s1)}</span>`; }
+function renderAreaHeads(){ AREA_KEYS.forEach(a=>{ const h=document.querySelector(`[data-ah="${a}"]`); if(h) h.innerHTML=areaHead(a) }) }
+function renderCard(){ renderTabs(); $("cardScreen").innerHTML = cardHTML(view,false); renderAreaHeads(); renderPrint(); }
+
+// ---------- skills ----------
+function phFor(k,j){ const s=findSug(k.area,k.name); return s? T("ex")+s[2+li(L())][j] : (j===0? T("phFirst") : ""); }
+function renderSkills(){
+  const who = [["Jo",T("whoMe")],["Entrenador/a",T("whoCoach")]];
+  $("rate").innerHTML = AREA_KEYS.map(a=>{
+    const idx = S.skills.map((k,i)=>[k,i]).filter(([k])=>k.area===a);
+    return `<div class="area"><div class="area-h" data-ah="${a}">${areaHead(a)}</div><div class="area-b">
+      <datalist id="dl-${a}">${sugList(a).map(x=>`<option value="${esc(x[li(L())])}">`).join("")}</datalist>
+      ${idx.map(([k,i])=>`<div class="skill">
+        <div class="rrow">
+          <input class="rn" list="dl-${a}" data-k="${i}" data-f="name" value="${esc(k.name)}" placeholder="${T("skillPh")}">
+          <button class="x rx" data-del="${i}">×</button>
+          <input class="detail rd" data-k="${i}" data-f="detail" value="${esc(k.detail)}" placeholder="${T("detailPh")}">
+          <div class="rnum r0"><label>${T("before")}</label><input class="t0" inputmode="numeric" data-k="${i}" data-r="0" value="${esc(k.vals[0])}" placeholder="·"></div>
+          <div class="rnum r1"><label><b>${T("now")}</b></label><input class="t1" inputmode="numeric" data-k="${i}" data-r="1" value="${esc(k.vals[1])}" placeholder="?"></div>
+        </div>
+        <div class="anch">${[0,1,2].map(j=>`
+          <div><label>${T("socUn")} <input class="lvl" inputmode="numeric" data-k="${i}" data-lv="${j}" value="${esc(k.lv[j])}"> ${T("quan")}</label><textarea rows="2" data-k="${i}" data-f="a${j+1}" data-ph="${j}" placeholder="${esc(phFor(k,j))}">${esc(k["a"+(j+1)])}</textarea></div>`).join("")}
+        </div>
+        <div class="grid2" style="margin-top:8px;grid-template-columns:2fr 1fr">
+          <div><label>${T("evidence")}</label><input data-k="${i}" data-f="evidence" value="${esc(k.evidence)}" placeholder="${T("evidencePh")}"></div>
+          <div><label>${T("who")}</label><select data-k="${i}" data-f="by">${who.map(w=>`<option ${k.by===w[0]?"selected":""} value="${w[0]}">${w[1]}</option>`).join("")}</select></div>
+        </div>
+        <details class="revs"><summary>${T("revs")}</summary>
+        <div class="scores2"><span></span>${k.vals.map((_,r)=>`<span class="hd">T${r}${r===0?"<br><small style='font-weight:500'>"+T("tabBefore")+"</small>":r===1?"<br><small style='font-weight:500'>"+T("tabNow")+"</small>":""}</span>`).join("")}
+          <span class="lb">${T("mine")}</span>${k.vals.map((v,r)=>`<input inputmode="numeric" data-k="${i}" data-r="${r}" value="${esc(v)}" placeholder="·">`).join("")}
+          <span class="lb">${T("coachNote")}</span>${k.coach.map((v,r)=>`<input class="co" inputmode="numeric" data-k="${i}" data-c="${r}" value="${esc(v)}" placeholder="·">`).join("")}
+        </div></details>
+      </div>`).join("")}
+      <button class="btn ghost" data-add="${a}">${T("addSkill")}</button>
+    </div></div>`;
+  }).join("");
+}
+function syncInputs(i,r){ document.querySelectorAll(`input[data-k="${i}"][data-r="${r}"]`).forEach(x=>{ if(x!==document.activeElement) x.value=S.skills[i].vals[r] }); }
+function updatePh(i){ const k=S.skills[i]; document.querySelectorAll(`textarea[data-k="${i}"][data-ph]`).forEach(t=>t.placeholder=phFor(k,+t.dataset.ph)); }
+function renderDates(){
+  $("dates").innerHTML = S.dates.map((d,i)=>`<div><label style="text-align:center">T${i}</label><input type="date" data-date="${i}" value="${esc(d)}">
+    <select class="rv" data-rv="${i}">${T("rev").map((w,j)=>`<option ${(+S.revw[i]||0)===j?"selected":""} value="${j}">${j===0?T("revWith"):w}</option>`).join("")}</select></div>`).join("");
+}
+
+// ---------- static texts ----------
+function applyTexts(){
+  document.documentElement.lang = L();
+  document.title = T("title");
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.innerHTML = T(el.dataset.t); });
+  $("f-name").placeholder=T("f_name_ph"); $("f-cat").placeholder=T("f_cat_ph"); $("importBox").placeholder=T("importPh");
+  const sp=SPORTS[S.sportKey]||SPORTS.tennis; $("roleLbl").textContent=T("role_"+sp.role); $("f-pos").placeholder=sp.ph;
+  $("f-sportKey").innerHTML=Object.entries(SPORTS).map(([k,v])=>`<option value="${k}" ${S.sportKey===k?"selected":""}>${v[L()]}</option>`).join("");
+  document.querySelectorAll("#langSw button").forEach(b=>b.classList.toggle("on", b.dataset.lang===L()));
+  $("startSport").innerHTML=Object.entries(SPORTS).map(([k,v])=>`<button data-sport="${k}">${v[L()]}</button>`).join("");
+  document.querySelectorAll("#startLang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===L()));
+  $("guideLink").value = guideURL();
+}
+function bindTopValues(){ ["name","cat","pos","club","season"].forEach(f=>{ $("f-"+f).value=S[f]||"" }); $("f-coach").checked=S.showCoach!==false; $("f-blank").checked=!!S.blank; }
+function renderAll(){ applyTexts(); bindTopValues(); renderDates(); renderSkills(); renderCard(); if(GUIDE) renderGuide(); queueCode(); }
+
+// ---------- print sheets ----------
+function fitBack(){
+  const el=$("sheetBack"); if(!el) return; el.style.zoom=1; const prev=el.getAttribute("style")||"";
+  el.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:210mm;height:auto;padding:9mm 12mm 6mm;font-size:9pt;zoom:1";
+  const h=el.scrollHeight, page=297*96/25.4; el.style.cssText=prev; el.style.zoom = h>page*0.95? (page*0.95/h).toFixed(3) : 1;
+}
+function renderPrint(){
+  const b=S.blank;
+  $("sheetFront").innerHTML = `<h1 class="sh-title">${T("pTitle")}</h1><p class="sh-sub">${T("pSub")}</p>
+    <div class="front-card">${cardHTML("now", b)}</div>
+    <div class="areas-legend">${AREA_KEYS.map(a=>`<span><b>${aCode(a)}</b> ${aName(a)}</span>`).join("")}${S.showCoach?'<span><b style="color:#8a2f1a">▼</b> '+T("whoCoach").toLowerCase()+'</span>':""}</div>
+    <div class="pstep">${T("pSteps").map(x=>`<div>${x}</div>`).join("")}</div>
+    <div class="sig"><div>${T("pSig")[0]}</div><div>${T("pSig")[1]}</div></div>`;
+  $("sheetBack").classList.toggle("blank", !!b);
+  $("sheetBack").innerHTML = `<h1 class="sh-title" style="font-size:15pt">${T("pBack")}</h1><p class="sh-sub">${T("pBackSub")}</p>
+    <div class="pdates">${S.dates.map((d,i)=>`<div><b>T${i}</b> ${b||!d?"__/__/__":fmtD(d)}<br>${T("pWith")}: ${b||!(+S.revw[i])?"__________":esc(T("rev")[+S.revw[i]])}</div>`).join("")}</div>
+    ${AREA_KEYS.map(a=>{
+      const ks = b? [] : skillsOf(a); const boxes=[...ks, ...Array(Math.max(0,3-ks.length)).fill(null)];
+      const s0=areaScore(a,"start"), s1=areaScore(a,"now");
+      return `<div class="parea"><div class="parea-h">${aCode(a)} · ${aName(a)}<small>${T("pAvg")}: ${b||s0===null?"T0 ____ → ____":`T0 ${fmt(s0)} → ${fmt(s1)}`}</small></div>
+        <div class="parea-g">${boxes.map(k=>`<div class="pk">
+          <div class="nm"><span>${k?esc(k.name):`<span style="color:#bbb;font-weight:400">${T("pSkill")}</span>`}</span><small>${k? T("pChose")+": "+esc(k.by==="Jo"?T("whoMe"):T("whoCoach")) : T("pWho")}</small></div>
+          <div class="dt">${k&&k.detail?esc(k.detail):`<span style="color:#ccc">${T("pDetail")}</span>`}</div>
+          <div class="an">${[0,1,2].map(j=>`<b>${k?esc(k.lv[j]):""}</b><span>${k?esc(k["a"+(j+1)]):""}</span>`).join("")}</div>
+          <div class="ev">${T("pCheck")}<span>${k?esc(k.evidence):""}</span></div>
+          <div class="sc"><div class="lbx">${T("pMe")}</div>${Array.from({length:NREV},(_,r)=>`<div><i>T${r}</i>${k?esc(k.vals[r]):""}</div>`).join("")}<div class="lbx r2">${T("pCo")}</div>${Array.from({length:NREV},(_,r)=>`<div class="r2">${k?esc(k.coach[r]):""}</div>`).join("")}</div>
+        </div>`).join("")}</div></div>`;
+    }).join("")}`;
+  fitBack();
+}
+
+// ---------- guide ----------
+let GUIDE=false;
+const BASE = location.href.split("#")[0];
+const guideURL = () => `${BASE}#guia-${L()}-${S.sportKey||"tennis"}`;
+function demoCard(){
+  const keep=S; S=Object.assign(blankState(),{lang:keep.lang,sportKey:keep.sportKey||"tennis",name:"Àlex",season:"26-27",showCoach:false});
+  const v=[[52,58],[47,55],[60,63],[45,54],[50,57]];
+  S.skills=AREA_KEYS.map((a,i)=>{const k=newSkill(a,"x"); k.vals[0]=String(v[i][0]); k.vals[1]=String(v[i][1]); return k});
+  const h=cardHTML("now",false); S=keep; return h;
+}
+function renderGuide(){
+  const g=L(), sp=S.sportKey||"tennis", li_=li(g), V=T("gV");
+  const tec=SUG[sp].TEC[0], conc=SUG.common.PSI[0], conf=SUG.common.PSI[1], mob=SUG.common.HAB[0], hid=SUG.common.HAB[2];
+  const rows=[[SPORTS[sp][g], V.tec(tec[li_]), tec[2+li_][1]],[aName("PSI"), V.conc, conc[2+li_][1]],[aName("PSI"), V.conf, conf[2+li_][2]],[T("gHabits"), V.mob, mob[2+li_][2]],[T("gHabits"), V.hid, hid[2+li_][2]]];
+  $("guide").innerHTML = `<div class="gbar noprint"><button class="btn ghost sm" id="gBack">${T("gBack")}</button><button class="btn sm" id="gPrint">${T("gPrint")}</button></div>
+  <div class="gpage">
+    <h1 class="gh1">${T("gTitle")}</h1><div class="gsub">${T("gSub")} · ${SPORTS[sp][g]}</div><div class="gband"></div>
+    <div class="gtop"><div class="gcard">${demoCard()}</div><div>
+      <h2 class="gh2">${T("gWhat")}</h2><p>${T("gWhat1")}</p>
+      <div class="gchips">${AREA_KEYS.map(a=>`<span class="gchip">${aCode(a)}<span>${aName(a)}</span></span>`).join("")}</div>
+      <p>${T("gWhat2")}</p><p>${T("gWhat3")}</p></div></div>
+    <div class="gsteps">${T("gSteps").map((s,i)=>`<div class="gst"><div class="gn">${i+1}</div><div><b>${s[0]}</b>${s[1]}</div></div>`).join("")}</div>
+    <div class="gask"><div><b>${T("gAskT")}</b><br><small>${T("gAsk")}</small></div><small>${T("gSign")}</small></div>
+  </div>
+  <div class="gpage">
+    <h2 class="gh2" style="font-size:22px">${T("gCrit")}</h2><p>${T("gCritSub")}</p>
+    <table class="gtab"><tr><td></td><td class="th">${T("gVague")}</td><td class="th">${T("gBetter")}</td></tr>
+      ${rows.map(r=>`<tr><td class="sp">${esc(r[0])}</td><td class="bad">${esc(r[1])}</td><td class="good">${esc(r[2])}</td></tr>`).join("")}</table>
+    <h2 class="gh2">${T("gIdeas")} ${SPORTS[sp][g].toLowerCase()}</h2>
+    <div class="gideas">${AREA_KEYS.map(a=>`<div class="gidea ${a==="HAB"?"wide":""}"><h3><span class="gchip">${aCode(a)}</span>${aName(a)}</h3><p>${(a==="PSI"||a==="HAB"?SUG.common[a]:SUG[sp][a]).map(s=>esc(s[li_])).join(" · ")}</p></div>`).join("")}</div>
+    <h2 class="gh2">${T("gRules")}</h2>
+    <div class="grules">${T("gR").map(r=>`<div class="grule"><b>${r[0]}</b>${r[1]}</div>`).join("")}</div>
+    <div class="gask"><div><b>${T("gAskT")}</b><br><small>${T("gAsk")}</small></div><small>${T("gSign")}</small></div>
+  </div>`;
+  $("gBack").onclick=()=>showGuide(false);
+  $("gPrint").onclick=()=>doPrint("guide");
+}
+function showGuide(on){
+  GUIDE=on; $("guide").style.display=on?"block":"none"; $("mainWrap").style.display=on?"none":""; $("topHeader").style.display=on?"none":"";
+  if(on){ renderGuide(); window.scrollTo(0,0); }
+  else if(/^#guia/.test(location.hash)){ try{ history.replaceState(null,"",CARD_ID? "#"+CARD_ID : BASE) }catch(e){} }
+}
+function doPrint(kind){
+  let framed=false; try{ framed = window.self!==window.top }catch(e){ framed=true }
+  if(framed){ $("printMsg").textContent=T("printFail"); const g=document.querySelector("#guide .gbar"); if(g && GUIDE){ let m=$("gPrintMsg"); if(!m){ m=document.createElement("span"); m.id="gPrintMsg"; m.className="ok"; g.appendChild(m);} m.textContent=T("printFail"); } return; }
+  document.body.classList.add("pm-"+kind);
+  const clear=()=>document.body.classList.remove("pm-"+kind);
+  try{ window.print(); setTimeout(clear,800); }catch(e){ clear(); $("printMsg").textContent=T("printFail"); }
+}
+
+// ---------- links ----------
+const b64e = u8 => { let s=""; u8.forEach(b=>s+=String.fromCharCode(b)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"") };
+const b64d = t => { t=t.replace(/[­\s]/g,"").replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; return Uint8Array.from(atob(t), c=>c.charCodeAt(0)) };
+async function pack(obj){ const raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){ try{ const st=new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw")); return "Z"+b64e(new Uint8Array(await new Response(st).arrayBuffer())); }catch(e){} }
+  return "J"+b64e(raw); }
+async function unpack(code){ const u8=b64d(code.slice(1));
+  if(code[0]==="Z"){ const st=new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw")); return JSON.parse(await new Response(st).text()); }
+  return JSON.parse(new TextDecoder().decode(u8)); }
+function remoteCard(){ const o=Object.assign({},S); delete o.photo; delete o.blank; return o; }
+const shortLink = id => BASE+"#"+id;
+async function longLink(kind, c){ return BASE+"#"+kind+"="+await pack({v:1,t:new Date().toISOString().slice(0,10),c}); }
+async function readAny(txt){
+  const m=String(txt).replace(/[­\s]/g,"").match(/#([pr])=([A-Za-z0-9_\-]+)/);
+  if(m){ const d=await unpack(m[2]); d.k=m[1]; return d; }
+  const s=String(txt).match(/#([a-z0-9]{6,12})\b/); if(s && API){ const c=await fetchRemote(s[1]); if(c) return {k:"id", id:s[1], c}; }
+  throw 0;
+}
+async function fetchRemote(id){ try{ const r=await fetch(API+"?id="+id); const j=await r.json(); return j.ok? j.card : null; }catch(e){ return null } }
+async function postRemote(id, card, keep){ try{ const r=await fetch(API,{method:"POST",body:JSON.stringify({id,card,link:shortLink(id)}),keepalive:!!keep}); if(keep) return true; const j=await r.json(); return !!j.ok; }catch(e){ return false } }
+const PENDING=newId();
+function ensureId(){ if(!CARD_ID){ CARD_ID=PENDING; S.id=CARD_ID; SKEY=KEY+"-"+CARD_ID; try{ history.replaceState(null,"","#"+CARD_ID) }catch(e){} } }
+async function pushRemote(keep, force){ if(!API) return false; ensureId(); if(IS_COACH && !force) return false; return postRemote(CARD_ID, remoteCard(), keep); }
+let remT=null; function queueRemote(){ if(!API || !CARD_ID || IS_COACH || MODE==="view") return; clearTimeout(remT); remT=setTimeout(()=>pushRemote(false),2500); }
+function setCard(c){ const photo=S.photo; S=Object.assign(blankState(), c); if(photo && !S.photo) S.photo=photo; try{ localStorage.setItem(SKEY, JSON.stringify(S)) }catch(e){} renderAll(); }
+async function presetLink(){ markCoach(); const c=remoteCard(); c.id=newId(); c.upd=Date.now();
+  if(API && await postRemote(c.id,c,false)) return shortLink(c.id);
+  return longLink("p", c); }
+let codeT=null;
+function queueCode(){ clearTimeout(codeT); codeT=setTimeout(async()=>{
+  const u = API? shortLink(CARD_ID||PENDING) : await longLink("r", remoteCard());
+  $("waLink").href="https://wa.me/?text="+encodeURIComponent(T("waToCoach", S.name, u));
+},400); }
+function openData(d){
+  const c=Object.assign(blankState(), d.c);
+  if(d.k==="p"){ MODE="athlete"; CARD_ID=""; SKEY=KEY+"-p-"+(c.id||"x"); const loc=loadLocal(SKEY); S=(loc&&loc.skills)? loc : c; }
+  else { MODE="view"; SKEY=KEY+"-view-"+(c.id||"x"); S=c; }
+  try{ localStorage.setItem(SKEY, JSON.stringify(S)) }catch(e){}
+  renderAll();
+  if(MODE==="view"){ const b=$("viewBanner"); b.style.display="block"; b.innerHTML=T("bannerView", esc(S.name||"–"), fmtD(d.t)); document.querySelector(".send").style.display="none"; }
+}
+
+// ---------- events ----------
+function bind(){
+  ["name","cat","pos","club","season"].forEach(f=>{ const el=$("f-"+f); el.addEventListener("input",()=>{S[f]=el.value;save();renderCard()}) });
+  $("f-sportKey").addEventListener("change",e=>{ S.sportKey=e.target.value; save(); renderAll(); });
+  $("f-coach").addEventListener("change",e=>{S.showCoach=e.target.checked;save();renderCard()});
+  $("f-blank").addEventListener("change",e=>{S.blank=e.target.checked;save();renderPrint()});
+  $("f-photo").addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
+    rd.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement("canvas"), sc=Math.min(1,400/img.width);
+      c.width=img.width*sc; c.height=img.height*sc; c.getContext("2d").drawImage(img,0,0,c.width,c.height); S.photo=c.toDataURL("image/jpeg",.82); save(); renderCard(); }; img.src=rd.result; };
+    rd.readAsDataURL(f); });
+  $("rmPhoto").onclick=()=>{S.photo="";save();renderCard()};
+  $("dates").addEventListener("input",e=>{ const i=e.target.dataset.date; if(i===undefined) return; S.dates[i]=e.target.value; save(); renderCard(); });
+  $("dates").addEventListener("change",e=>{ const i=e.target.dataset.rv; if(i===undefined) return; S.revw[i]=+e.target.value; save(); renderPrint(); });
+  $("rate").addEventListener("input",e=>{ const el=e.target, i=el.dataset.k; if(i===undefined) return;
+    if(el.dataset.r!==undefined){ S.skills[i].vals[el.dataset.r]=el.value; syncInputs(i,el.dataset.r); }
+    else if(el.dataset.c!==undefined) S.skills[i].coach[el.dataset.c]=el.value;
+    else if(el.dataset.lv!==undefined) S.skills[i].lv[el.dataset.lv]=el.value;
+    else S.skills[i][el.dataset.f]=el.value;
+    save(); renderCard(); });
+  $("rate").addEventListener("change",e=>{ const el=e.target, i=el.dataset.k; if(i===undefined) return;
+    if(el.tagName==="SELECT"){ S.skills[i][el.dataset.f]=el.value; save(); renderCard(); return; }
+    if(el.dataset.f==="name"){ updatePh(i); return; }
+    if(el.dataset.r==="1"){ const k=S.skills[i], v=num(k.vals[1]);
+      if(v!==null && String(k.vals[0]).trim()===""){ k.vals[0]=String(Math.max(1,Math.round(v*0.9))); syncInputs(i,0); }
+      if(v!==null && !S.dates[1]){ S.dates[1]=new Date().toISOString().slice(0,10); renderDates(); }
+      save(); renderCard(); } });
+  $("rate").addEventListener("click",e=>{ const add=e.target.dataset.add, del=e.target.dataset.del;
+    if(add){ const at=S.skills.map(k=>k.area).lastIndexOf(add), pos= at<0? S.skills.length : at+1; S.skills.splice(pos,0,newSkill(add)); save(); renderSkills(); renderCard();
+      const t=document.querySelector(`#rate input[data-f="name"][data-k="${pos}"]`); if(t) t.focus(); }
+    if(del!==undefined){ S.skills.splice(+del,1); save(); renderSkills(); renderCard(); } });
+  $("tabs").addEventListener("click",e=>{ const r=e.target.dataset.r; if(r===undefined) return; view=(+r===maxR())? "now" : +r; renderCard(); });
+  $("langSw").addEventListener("click",e=>{ const l=e.target.dataset.lang; if(!l) return; S.lang=l; save(); renderAll(); });
+  $("startLang").addEventListener("click",e=>{ const l=e.target.dataset.lang; if(!l) return; S.lang=l; applyTexts(); });
+  $("startSport").addEventListener("click",e=>{ const k=e.target.dataset.sport; if(!k) return; S.sportKey=k; if(!S.skills.length) seedSkills(); $("start").style.display="none"; save(); renderAll(); });
+  $("btnGuide").onclick=()=>showGuide(true);
+  $("btnPrint").onclick=()=>doPrint("card");
+  $("waLink").addEventListener("click",()=>{ pushRemote(true); $("sendMsg").textContent=T("sent"); });
+  $("saveRemote").onclick=async()=>{ $("remoteMsg").textContent= await pushRemote(false,true)? T("saved") : T("notSaved"); };
+  $("reloadRemote").onclick=async()=>{ if(CARD_ID && API){ const c=await fetchRemote(CARD_ID); if(c){ setCard(c); $("remoteMsg").textContent=T("reloaded"); } } };
+  $("presetBtn").onclick=async()=>{ const u=await presetLink(); const t=T("waToAthlete", S.name, u);
+    $("presetMsg").innerHTML=`<a href="${esc(u)}">${esc(u.length>60?u.slice(0,60)+"…":u)}</a> · <a href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${T("openWa")}</a>`; };
+  $("copyGuide").onclick=async()=>{ try{ await navigator.clipboard.writeText($("guideLink").value); $("copyGuide").textContent=T("copied"); }catch(e){ $("guideLink").select(); } };
+  $("importBtn").onclick=async()=>{ try{ const d=await readAny($("importBox").value); if(d.k==="id"){ location.hash=d.id; location.reload(); return; } openData(d); $("importMsg").textContent=T("opened"); window.scrollTo(0,0); }catch(e){ $("importMsg").textContent=T("importFail"); } };
+  let armed=false; $("reset").onclick=e=>{ if(!armed){armed=true;e.target.textContent=T("sure");setTimeout(()=>{armed=false;e.target.textContent=T("reset")},3000);return}
+    const l=S.lang, sp=S.sportKey; S=blankState(); S.lang=l; S.sportKey=sp; if(sp) seedSkills(); armed=false; save(); renderAll(); };
+  window.addEventListener("afterprint",()=>document.body.classList.remove("pm-card","pm-guide"));
+}
+
+// ---------- start ----------
+bind();
+(async()=>{
+  const g = H.match(/^#guia(?:-(ca|es))?(?:-([a-z]+))?/);
+  if(/^#[pr]=/.test(H)){ try{ openData(await readAny(H)); return; }catch(e){} }
+  if(g){ if(g[1]) S.lang=g[1]; if(g[2] && SPORTS[g[2]]) S.sportKey=S.sportKey||g[2]; renderAll(); showGuide(true); return; }
+  if(CARD_ID && API){
+    const loc=loadLocal(SKEY); const c=await fetchRemote(CARD_ID);
+    if(c && (!loc || !loc.upd || (c.upd||0) > (loc.upd||0) || IS_COACH)) S=Object.assign(blankState(), c, {photo:(loc&&loc.photo)||""});
+    if(IS_COACH){ MODE="coach"; const b=$("viewBanner"); b.style.display="block"; b.innerHTML=T("bannerCoach", esc(S.name||"–"), S.upd? new Date(S.upd).toLocaleString(L()==="es"?"es-ES":"ca-ES",{dateStyle:"short",timeStyle:"short"}) : "–"); }
+  }
+  renderAll();
+  if(!S.sportKey) $("start").style.display="flex";
+})();
+
+</script>
+</body>
+</html>
