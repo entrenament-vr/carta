@@ -109,6 +109,34 @@
   .pair{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .center{text-align:center}
   .gap-hi{color:var(--warn);font-weight:700}
+  .repctl{display:grid;gap:8px}
+  .checks{display:flex;flex-wrap:wrap;gap:6px}
+  .checks label{font-size:13px;border:1px solid var(--line);border-radius:18px;padding:6px 10px;background:#fdfcf9;display:flex;gap:6px;align-items:center;cursor:pointer}
+  .checks input{margin:0}
+  #report{width:720px;max-width:100%;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);color:#222}
+  .rp-h{background:linear-gradient(135deg,#2a2312,#4a3c1c);color:#f6e7b0;padding:18px 20px;display:flex;gap:14px;align-items:center}
+  .rp-h img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #d4b061;background:#fff}
+  .rp-h h2{font-family:Oswald;font-size:26px;margin:0;color:#f6e7b0;font-weight:600}
+  .rp-h .pd{font-size:13px;color:#e9dcae;margin-top:3px}
+  .rp-b{padding:16px 20px 20px}
+  .rp-s{margin-top:16px}
+  .rp-s h3{margin:0 0 8px;font-family:Oswald;font-weight:500;font-size:17px;color:#2a2312;text-transform:none;letter-spacing:0}
+  .rp-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rp-k div{background:#fbf8ef;border:1px solid #e3ddcf;border-radius:10px;padding:8px 10px}
+  .rp-k b{font-family:Oswald;font-size:24px;display:block;line-height:1}
+  .rp-k span{font-size:11.5px;color:#777}
+  .rp-k i{font-style:normal;font-size:12px;font-weight:700}
+  .up{color:#1f6f4a}.dn{color:#b04a2f}
+  .ins{margin:0;padding-left:18px}.ins li{margin-bottom:6px;line-height:1.4;font-size:14px}
+  .pb{display:grid;grid-template-columns:minmax(120px,38%) 1fr 34px;gap:6px 10px;align-items:center;font-size:13px;margin-bottom:8px}
+  .pb .bars{display:grid;gap:3px}
+  .pb .bar{height:9px;border-radius:5px}
+  .pb .n{font-size:11.5px;color:#888;text-align:right}
+  .note{background:#fbf6e6;border-left:5px solid #d4b061;border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap;line-height:1.45}
+  .rp-f{font-size:11px;color:#999;text-align:center;padding:8px 0 12px}
+  .shotimg{max-width:100%;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+  body.pm-rep .wrap>*:not(#tabBody){display:none!important}
+  @media print{body.pm-rep #tabBody>*:not(#repWrap){display:none!important} body.pm-rep #repWrap>*:not(#report){display:none!important} #report{border:0;width:100%}}
   @media print{.noprint{display:none!important}body{background:#fff}.panel{break-inside:avoid;border-color:#ccc}}
 </style>
 </head>
@@ -152,7 +180,16 @@ ca:{
   thDate:"Data", thRes:"Resultat", thScen:"Partit", thPlan:"Pla", thRut:"Rutina",
   wordsSum:"Actitud segons l'entrenador/a", attAvg:"Mitjana d'actitud", takes:"Què s'emporta", coachNotes:"Comentaris de l'entrenador/a", noData:"Encara no hi ha dades en aquest període.",
   print:"Imprimir", seeAll:"Veure-ho tot", copySum:"Copiar resum", copied:"Copiat ✓",
-  instT:"📲 Desa-ho com una app", instIos:"iPhone: botó Compartir (quadre amb fletxa) → «Afegeix a la pantalla d'inici».", instAnd:"Android: menú ⋮ → «Afegeix a la pantalla d'inici».", cfgIcon:"Nom sota la icona del mòbil", cfgName:"Nom del deportista", cfgImg:"Imatge del deportista (surt al seu enllaç i al de l'entrenador/a)", cfgMotto:"Frase seva (surt a dalt del seu registre)", imgDel:"Treure", cfgCoach:"Nom de l'entrenador/a", cfgLang:"Idioma per defecte", cfgPrio:"Prioritats (objectius per triar)", cfgPrioHint:"Les marcades amb ★ surten primer. Es poden canviar quan vulguis: els registres antics es queden amb el text que tenien.",
+  instT:"📲 Desa-ho com una app", instIos:"iPhone: botó Compartir (quadre amb fletxa) → «Afegeix a la pantalla d'inici».", instAnd:"Android: menú ⋮ → «Afegeix a la pantalla d'inici».", cfgIcon:"Nom sota la icona del mòbil", tabRep:"Informe", repTitle:n=>`Informe · ${n}`, repFor:n=>`per a ${n}`, repPeriod:"Període", repAud:"Per a qui és", repSecs:"Què hi surt",
+  secNames:{kpis:"Xifres",ins:"Punts clau",well:"Wellness",act:"Activació",obj:"Objectius",eff:"Esforç",match:"Partits",att:"Actitud",takes:"Frases"},
+  repGood:"Punts forts", repWork:"Què treballem", repKey:"Punts clau", repObj:"Objectius treballats", repObjNote:"Barra: valoració mitjana de 1 a 10 de cada objectiu en el període.", repAvg:"mitjana",
+  rkObj:n=>`objectiu · ${n}`, rkZone:"activació en zona òptima", repShare:"Compartir com a imatge", repMaking:"Preparant la imatge…", repSave:"Mantén premuda la imatge per desar-la o compartir-la, o descarrega-la:", repDownload:"Descarregar", repFail:"No s'ha pogut fer la imatge. Fes servir Imprimir o una captura de pantalla.", repMade:"fet el",
+  iObj:(a,d,c,cn)=>`Valoració mitjana de l'objectiu: <b>${a}</b>${d!==null?` (${d.startsWith("-")?"":"+"}${d} respecte al període anterior)`:""}${c!==null?`; segons ${cn}, <b>${c}</b>`:""}.`,
+  iZone:z=>`Activació real dins la zona òptima (4–6) en el <b>${z}%</b> de les sessions.`, iMost:(p,n)=>`Objectiu més treballat: <b>${p}</b> (${n} sessions).`,
+  iBest:(p,v)=>`Millor valorat: <b>${p}</b> (${v}).`, iLow:(p,v)=>`Amb més marge: <b>${p}</b> (${v}).`,
+  iDiff:(d,hi,cn)=>`De mitjana, l'esportista es valora <b>${d} punts ${hi?"per sobre":"per sota"}</b> de ${cn}.`, iWell:(w,v)=>`Wellness més baix: <b>${w}</b> (${v} de 5).`,
+  iRut:(r,n,pl)=>`Rutina feta en <b>${r} de ${n}</b> partits${pl!==null?`; pla aplicat, ${pl}/10 de mitjana`:""}.`, iWords:(cn,w)=>`Paraules que més repeteix ${cn}: <b>${w}</b>.`,
+  cfgName:"Nom del deportista", cfgImg:"Imatge del deportista (surt al seu enllaç i al de l'entrenador/a)", cfgMotto:"Frase seva (surt a dalt del seu registre)", imgDel:"Treure", cfgCoach:"Nom de l'entrenador/a", cfgLang:"Idioma per defecte", cfgPrio:"Prioritats (objectius per triar)", cfgPrioHint:"Les marcades amb ★ surten primer. Es poden canviar quan vulguis: els registres antics es queden amb el text que tenien.",
   addPrio:"+ Afegir prioritat", cfgWords:"Paraules d'actitud (separades per comes)", cfgRut:"Rutina de partit (la veu al desplegable)", cfgSave:"Desar configuració", cfgSaved:"Configuració desada ✓",
   lnkAth:n=>`Enllaç de ${n} (deportista)`, lnkCoach:n=>`Enllaç de ${n} (entrenador/a)`, lnkMe:"El teu enllaç (resum i configuració)", lnkMeHint:"Desa'l: és l'únic que permet veure les dades. No el comparteixis.",
   sendWa:"Enviar per WhatsApp", copy:"Copiar", waAth:(n,u)=>`Hola ${n}! Aquí tens el teu registre d'entrenaments i partits. Abans i després de cada sessió, menys d'un minut. Desa'l a la pantalla d'inici del mòbil. ${u}`,
@@ -186,7 +223,16 @@ es:{
   thDate:"Fecha", thRes:"Resultado", thScen:"Partido", thPlan:"Plan", thRut:"Rutina",
   wordsSum:"Actitud según el entrenador/a", attAvg:"Media de actitud", takes:"Qué se lleva", coachNotes:"Comentarios del entrenador/a", noData:"Todavía no hay datos en este período.",
   print:"Imprimir", seeAll:"Verlo todo", copySum:"Copiar resumen", copied:"Copiado ✓",
-  instT:"📲 Guárdalo como una app", instIos:"iPhone: botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».", instAnd:"Android: menú ⋮ → «Añadir a pantalla de inicio».", cfgIcon:"Nombre bajo el icono del móvil", cfgName:"Nombre del deportista", cfgImg:"Imagen del deportista (sale en su enlace y en el del entrenador/a)", cfgMotto:"Frase suya (sale arriba de su registro)", imgDel:"Quitar", cfgCoach:"Nombre del entrenador/a", cfgLang:"Idioma por defecto", cfgPrio:"Prioridades (objetivos para elegir)", cfgPrioHint:"Las marcadas con ★ salen primero. Se pueden cambiar cuando quieras: los registros antiguos se quedan con el texto que tenían.",
+  instT:"📲 Guárdalo como una app", instIos:"iPhone: botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».", instAnd:"Android: menú ⋮ → «Añadir a pantalla de inicio».", cfgIcon:"Nombre bajo el icono del móvil", tabRep:"Informe", repTitle:n=>`Informe · ${n}`, repFor:n=>`para ${n}`, repPeriod:"Período", repAud:"Para quién es", repSecs:"Qué sale",
+  secNames:{kpis:"Cifras",ins:"Puntos clave",well:"Wellness",act:"Activación",obj:"Objetivos",eff:"Esfuerzo",match:"Partidos",att:"Actitud",takes:"Frases"},
+  repGood:"Puntos fuertes", repWork:"Qué trabajamos", repKey:"Puntos clave", repObj:"Objetivos trabajados", repObjNote:"Barra: valoración media de 1 a 10 de cada objetivo en el período.", repAvg:"media",
+  rkObj:n=>`objetivo · ${n}`, rkZone:"activación en zona óptima", repShare:"Compartir como imagen", repMaking:"Preparando la imagen…", repSave:"Mantén pulsada la imagen para guardarla o compartirla, o descárgala:", repDownload:"Descargar", repFail:"No se ha podido hacer la imagen. Usa Imprimir o una captura de pantalla.", repMade:"hecho el",
+  iObj:(a,d,c,cn)=>`Valoración media del objetivo: <b>${a}</b>${d!==null?` (${d.startsWith("-")?"":"+"}${d} respecto al período anterior)`:""}${c!==null?`; según ${cn}, <b>${c}</b>`:""}.`,
+  iZone:z=>`Activación real dentro de la zona óptima (4–6) en el <b>${z}%</b> de las sesiones.`, iMost:(p,n)=>`Objetivo más trabajado: <b>${p}</b> (${n} sesiones).`,
+  iBest:(p,v)=>`Mejor valorado: <b>${p}</b> (${v}).`, iLow:(p,v)=>`Con más margen: <b>${p}</b> (${v}).`,
+  iDiff:(d,hi,cn)=>`De media, el deportista se valora <b>${d} puntos ${hi?"por encima":"por debajo"}</b> de ${cn}.`, iWell:(w,v)=>`Wellness más bajo: <b>${w}</b> (${v} de 5).`,
+  iRut:(r,n,pl)=>`Rutina hecha en <b>${r} de ${n}</b> partidos${pl!==null?`; plan aplicado, ${pl}/10 de media`:""}.`, iWords:(cn,w)=>`Palabras que más repite ${cn}: <b>${w}</b>.`,
+  cfgName:"Nombre del deportista", cfgImg:"Imagen del deportista (sale en su enlace y en el del entrenador/a)", cfgMotto:"Frase suya (sale arriba de su registro)", imgDel:"Quitar", cfgCoach:"Nombre del entrenador/a", cfgLang:"Idioma por defecto", cfgPrio:"Prioridades (objetivos para elegir)", cfgPrioHint:"Las marcadas con ★ salen primero. Se pueden cambiar cuando quieras: los registros antiguos se quedan con el texto que tenían.",
   addPrio:"+ Añadir prioridad", cfgWords:"Palabras de actitud (separadas por comas)", cfgRut:"Rutina de partido (la ve en el desplegable)", cfgSave:"Guardar configuración", cfgSaved:"Configuración guardada ✓",
   lnkAth:n=>`Enlace de ${n} (deportista)`, lnkCoach:n=>`Enlace de ${n} (entrenador/a)`, lnkMe:"Tu enlace (resumen y configuración)", lnkMeHint:"Guárdalo: es el único que permite ver los datos. No lo compartas.",
   sendWa:"Enviar por WhatsApp", copy:"Copiar", waAth:(n,u)=>`¡Hola ${n}! Aquí tienes tu registro de entrenamientos y partidos. Antes y después de cada sesión, menos de un minuto. Guárdalo en la pantalla de inicio del móvil. ${u}`,
@@ -418,11 +464,11 @@ async function vView(){
 }
 function vRender(){
   $("app").innerHTML = `<header><div><h1>${esc(T("sumTitle", CFG.name))}</h1><div class="sub">${CFG.coach? (LANG==="es"?"Entrenador/a: ":"Entrenador/a: ")+esc(CFG.coach):""}</div></div>${langSw()}</header>
-    <div class="tabs noprint" id="tabs">${[["sum",T("tabSum")],["cfg",T("tabCfg")],["links",T("tabLinks")]].map(([k,l])=>`<button data-t="${k}" class="${TAB===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="tabs noprint" id="tabs">${[["sum",T("tabSum")],["rep",T("tabRep")],["cfg",T("tabCfg")],["links",T("tabLinks")]].map(([k,l])=>`<button data-t="${k}" class="${TAB===k?"on":""}">${l}</button>`).join("")}</div>
     <div id="tabBody"></div>`;
   bindLang(vRender);
   $("tabs").addEventListener("click",e=>{ const t=e.target.dataset.t; if(!t) return; TAB=t; vRender(); });
-  if(TAB==="sum") renderSum(); else if(TAB==="cfg") renderCfg(); else renderLinks();
+  if(TAB==="sum") renderSum(); else if(TAB==="rep") renderRep(); else if(TAB==="cfg") renderCfg(); else renderLinks();
 }
 function sessions(){
   const by={};
@@ -443,8 +489,8 @@ function lineChart({series, xs, yMin, yMax, band, h=200, yTicks}){
   const W=680, L=30, R=12, Tp=12, B=26, n=xs.length; if(!n) return "";
   const X=i=> n===1? (L+(W-L-R)/2) : L + i*(W-L-R)/(n-1), Y=v=> Tp + (yMax-v)*(h-Tp-B)/(yMax-yMin);
   let s=`<svg viewBox="0 0 ${W} ${h}" width="100%" role="img">`;
-  if(band) s+=`<rect x="${L}" y="${Y(band[1])}" width="${W-L-R}" height="${Y(band[0])-Y(band[1])}" fill="var(--band)"/>`;
-  (yTicks||[yMin,(yMin+yMax)/2,yMax]).forEach(t=>{ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${Y(t)+4}" font-size="11" fill="#888" text-anchor="end">${t}</text>`; });
+  if(band) s+=`<rect x="${L}" y="${Y(band[1])}" width="${W-L-R}" height="${Y(band[0])-Y(band[1])}" fill="#e3f1e8"/>`;
+  (yTicks||[yMin,(yMin+yMax)/2,yMax]).forEach(t=>{ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e8e4da"/><text x="${L-6}" y="${Y(t)+4}" font-size="11" fill="#888" text-anchor="end">${t}</text>`; });
   const step=Math.max(1,Math.ceil(n/8)); xs.forEach((x,i)=>{ if(i%step===0||i===n-1) s+=`<text x="${X(i)}" y="${h-8}" font-size="11" fill="#888" text-anchor="middle">${esc(x)}</text>`; });
   series.forEach(se=>{
     const pts=se.vals.map((v,i)=>v===null||v===undefined? null : [X(i),Y(v),v,i]);
@@ -550,6 +596,118 @@ function renderLinks(msg){
     <div class="panel"><h2>${T("lnkMe")}</h2><p class="hint">${T("lnkMeHint")}</p><div class="linkbox">${esc(lm)}</div>
       <div class="pair"><button class="btn sm ghost" data-cp="${esc(lm)}">${T("copy")}</button></div></div>`;
   $("tabBody").addEventListener("click",async e=>{ const u=e.target.dataset.cp; if(!u) return; try{ await navigator.clipboard.writeText(u); e.target.textContent=T("copied"); }catch(err){} });
+}
+
+// ================= INFORME =================
+let REP = {range:"30", aud:"c", from:"", to:"", good:"", work:"", sec:null};
+const SECS = ["kpis","ins","well","act","obj","eff","match","att","takes"];
+const SEC_DEF = {c:["kpis","ins","well","act","obj","eff","match","att","takes"], e:["kpis","ins","act","obj","match","att"]};
+const dkey = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function repWindow(){
+  if(REP.range==="all") return {f:"0000-00-00", t:"9999-99-99", prev:null};
+  if(REP.range==="custom") return {f:REP.from||"0000-00-00", t:REP.to||"9999-99-99", prev:null};
+  const n=+REP.range, end=new Date(), start=new Date(Date.now()-(n-1)*864e5), pEnd=new Date(start.getTime()-864e5), pStart=new Date(start.getTime()-n*864e5);
+  return {f:dkey(start), t:dkey(end), prev:{f:dkey(pStart), t:dkey(pEnd)}};
+}
+function repStats(ss){
+  const post=ss.filter(s=>s.post), coach=ss.filter(s=>s.coach), pre=ss.filter(s=>s.pre);
+  const inZone=post.filter(s=>s.post.act>=4&&s.post.act<=6).length;
+  const byP={}; ss.forEach(s=>{ const k=objName(s.obj)||"–"; const o=byP[k]||(byP[k]={n:0,a:[],c:[]}); o.n++; if(s.post) o.a.push(s.post.objV); if(s.coach) o.c.push(s.coach.objV); });
+  const wk=["energia","molesties","estres","son","anim"], w={}; wk.forEach(k=>w[k]=avg(pre.map(s=>s.pre.wellness&&s.pre.wellness[k])));
+  const both=ss.filter(s=>s.post&&s.coach), diff=avg(both.map(s=>s.post.objV-s.coach.objV));
+  const words={}; coach.forEach(s=>(s.coach.words||[]).forEach(x=>words[x]=(words[x]||0)+1));
+  const matches=ss.filter(s=>s.tipus==="partit"), mp=matches.filter(s=>s.post);
+  return {n:ss.filter(s=>s.pre||s.post).length, post, coach, pre, objA:avg(post.map(s=>s.post.objV)), objC:avg(coach.map(s=>s.coach.objV)),
+    actR:avg(post.map(s=>s.post.act)), actC:avg(coach.map(s=>s.coach.act)), zone: post.length? Math.round(inZone*100/post.length) : null,
+    eff:avg(post.map(s=>s.post.eff)), att:avg(coach.map(s=>s.coach.att)), byP, w, diff, both, gaps: both.filter(s=>Math.abs(s.post.objV-s.coach.objV)>=2).length,
+    words, matches, mp, rut: mp.filter(s=>s.post.rutDone==="si").length, plan:avg(mp.map(s=>s.post.plan))};
+}
+function deltaTag(cur, prev, dec){ if(cur===null||prev===null||prev===undefined) return ""; const d=cur-prev; if(Math.abs(d)<(dec?0.05:0.5)) return ""; return `<i class="${d>0?"up":"dn"}">${d>0?"▲":"▼"}${f1(Math.abs(d))}</i>`; }
+function insights(st, pv, aud){
+  const L=[], wN=T("wTitles").map(x=>x[0]);
+  if(st.objA!==null) L.push(T("iObj", f1(st.objA), pv&&pv.objA!==null? f1(st.objA-pv.objA) : null, st.objC!==null? f1(st.objC) : null, CFG.coach||""));
+  if(st.zone!==null) L.push(T("iZone", st.zone));
+  const pr=Object.entries(st.byP).sort((a,b)=>b[1].n-a[1].n);
+  if(pr.length) L.push(T("iMost", pr[0][0], pr[0][1].n));
+  const rated=pr.filter(([k,o])=>o.a.length>=2).map(([k,o])=>[k,avg(o.a)]).sort((a,b)=>b[1]-a[1]);
+  if(rated.length>=2){ L.push(T("iBest", rated[0][0], f1(rated[0][1]))); L.push(T("iLow", rated[rated.length-1][0], f1(rated[rated.length-1][1]))); }
+  if(st.both.length>=3 && st.diff!==null && Math.abs(st.diff)>=0.5) L.push(T("iDiff", f1(Math.abs(st.diff)), st.diff>0, CFG.coach||""));
+  if(aud==="c" && REP.sec.includes("well")){ const wv=Object.values(st.w); const mi=wv.reduce((m,v,i)=>v!==null&&(m<0||v<wv[m])?i:m,-1); if(mi>=0) L.push(T("iWell", wN[mi], f1(wv[mi]))); }
+  if(st.mp.length) L.push(T("iRut", st.rut, st.mp.length, st.plan!==null? f1(st.plan) : null));
+  const tw=Object.entries(st.words).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  if(tw.length) L.push(T("iWords", CFG.coach||"", tw.join(", ")));
+  return L;
+}
+function reportHTML(){
+  const w=repWindow(), all=sessions();
+  const ss=all.filter(s=>s.date>=w.f&&s.date<=w.t), prv=w.prev? all.filter(s=>s.date>=w.prev.f&&s.date<=w.prev.t) : null;
+  const st=repStats(ss), pv=prv&&prv.length? repStats(prv) : null, on=k=>REP.sec.includes(k);
+  const C1="#257de0", C2="#f47230", xs=ss.map(s=>fmtD(s.date));
+  const per = ss.length? `${fmtD(ss[0].date)} – ${fmtD(ss[ss.length-1].date)}` : "–";
+  const who = REP.aud==="c"? CFG.name : (CFG.coach||"");
+  const an=esc(CFG.name), cn=esc(CFG.coach||"");
+  const wk=["energia","molesties","estres","son","anim"];
+  const pr=Object.entries(st.byP).sort((a,b)=>b[1].n-a[1].n);
+  let h=`<div id="report"><div class="rp-h">${CFG.img?`<img src="${CFG.img}" alt="">`:""}<div><h2>${esc(T("repTitle", CFG.name))}</h2><div class="pd">${per} · ${esc(T("repFor", who))}</div></div></div><div class="rp-b">`;
+  if(!ss.length) return h+`<p class="hint">${T("noData")}</p></div></div>`;
+  if(on("kpis")) h+=`<div class="rp-k">
+      <div><b>${st.n} ${pv? deltaTag(st.n,pv.n):""}</b><span>${T("kSess")}</span></div>
+      <div><b>${f1(st.objA)} ${pv? deltaTag(st.objA,pv.objA,1):""}</b><span>${T("rkObj", CFG.name)}</span></div>
+      <div><b>${f1(st.objC)} ${pv? deltaTag(st.objC,pv.objC,1):""}</b><span>${T("rkObj", CFG.coach||"")}</span></div>
+      <div><b>${st.zone===null?"–":st.zone+"%"}</b><span>${T("rkZone")}</span></div></div>`;
+  if(on("ins")){ const L=insights(st,pv,REP.aud); if(L.length) h+=`<div class="rp-s"><h3>${T("repKey")}</h3><ul class="ins">${L.map(x=>`<li>${x}</li>`).join("")}</ul></div>`; }
+  if(REP.good.trim()) h+=`<div class="rp-s"><h3>${T("repGood")}</h3><div class="note">${esc(REP.good)}</div></div>`;
+  if(REP.work.trim()) h+=`<div class="rp-s"><h3>${T("repWork")}</h3><div class="note">${esc(REP.work)}</div></div>`;
+  if(on("obj")&&pr.length) h+=`<div class="rp-s"><h3>${T("repObj")}</h3><div class="legend"><span><i style="background:${C1}"></i>${an}</span>${cn?`<span><i style="background:${C2}"></i>${cn}</span>`:""}</div>
+      ${pr.slice(0,8).map(([k,o])=>{ const a=avg(o.a), c=avg(o.c); return `<div class="pb"><div>${esc(k)}</div><div class="bars"><div class="bar" style="width:${a===null?0:a*10}%;background:${C1}" title="${f1(a)}"></div><div class="bar" style="width:${c===null?0:c*10}%;background:${C2}" title="${f1(c)}"></div></div><div class="n">${f1(a)}${c!==null?"<br>"+f1(c):""}</div></div>`; }).join("")}
+      <p class="hint" style="font-size:11.5px">${T("repObjNote")}</p></div>`;
+  if(on("act")) h+=`<div class="rp-s"><h3>${T("cAct")}</h3><div class="legend"><span><i style="background:${C1}"></i>${an} · ${T("lReal")}</span>${cn?`<span><i style="background:${C2}"></i>${cn} · ${T("lAp")}</span>`:""}<span><i class="band"></i>${T("lZone")}</span></div>
+      ${lineChart({series:[{name:CFG.name,color:C1,vals:ss.map(s=>s.post?s.post.act:null)},{name:CFG.coach||"",color:C2,vals:ss.map(s=>s.coach?s.coach.act:null)}],xs,yMin:1,yMax:10,band:[4,6],yTicks:[1,4,6,10],h:180})}</div>`;
+  if(on("well")&&st.pre.length) h+=`<div class="rp-s"><h3>${T("cWell")}</h3><div class="rp-k" style="grid-template-columns:repeat(5,1fr)">${wk.map((k,i)=>`<div><b>${f1(st.w[k])} ${pv? deltaTag(st.w[k],pv.w[k],1):""}</b><span>${T("wTitles")[i][0]}</span></div>`).join("")}</div></div>`;
+  if(on("eff")) h+=`<div class="rp-s"><h3>${T("cEff")} · ${T("repAvg")} ${f1(st.eff)}</h3>${lineChart({series:[{name:T("effort"),color:C1,vals:ss.map(s=>s.post?s.post.eff:null)}],xs,yMin:1,yMax:10,yTicks:[1,5,10],h:140})}</div>`;
+  if(on("match")&&st.matches.length) h+=`<div class="rp-s"><h3>${T("matches")}</h3><table class="t"><tr><th>${T("thDate")}</th><th>${T("thRes")}</th><th>${T("thScen")}</th><th>${T("thPlan")}</th><th>${T("thRut")}</th></tr>
+      ${st.matches.filter(s=>s.post).map(s=>`<tr><td>${fmtD(s.date)}</td><td>${esc(s.post.result||"")}</td><td>${esc(s.post.scen? T("scens")[s.post.scen]:"")}</td><td>${s.post.plan? s.post.plan+"/10":""}</td><td>${esc(s.post.rutDone? T("rutOpts")[s.post.rutDone]:"")}</td></tr>`).join("")}</table></div>`;
+  if(on("att")&&st.coach.length) h+=`<div class="rp-s"><h3>${T("wordsSum")} · ${f1(st.att)}/5</h3><div class="wchips">${Object.entries(st.words).sort((a,b)=>b[1]-a[1]).map(([x,c])=>`<span>${esc(x)}<b>${c}</b></span>`).join("")}</div></div>`;
+  if(on("takes")&&st.post.length) h+=`<div class="rp-s"><h3>${T("takes")}</h3><ul class="notes">${st.post.slice().reverse().slice(0,6).map(s=>`<li><small>${fmtD(s.date)} · ${esc(objName(s.obj))}</small><br>${esc(s.post.take)}</li>`).join("")}</ul></div>`;
+  return h+`</div><div class="rp-f">EntrenaMent · Vicenç Raluy Dorca · ${T("repMade")} ${fmtD(today())}</div></div>`;
+}
+function renderRep(){
+  if(!REP.sec) REP.sec=[...SEC_DEF[REP.aud]];
+  const secNames=T("secNames");
+  $("tabBody").innerHTML=`<div id="repWrap"><div class="panel noprint repctl">
+      <div><label class="lb" style="margin-top:0">${T("repPeriod")}</label><div class="seg" id="repRange">${[["7",T("r7")],["30",T("r30")],["all",T("rAll")],["custom","…"]].map(([k,l])=>`<button data-v="${k}" class="${REP.range===k?"on":""}">${l}</button>`).join("")}</div>
+        ${REP.range==="custom"? `<div class="pair"><label>${T("from")} <input type="date" id="repFrom" value="${REP.from}"></label><label>${T("to")} <input type="date" id="repTo" value="${REP.to}"></label></div>`:""}</div>
+      <div><label class="lb">${T("repAud")}</label><div class="seg" id="repAud"><button data-v="c" class="${REP.aud==="c"?"on":""}">${esc(CFG.name)}</button><button data-v="e" class="${REP.aud==="e"?"on":""}">${esc(CFG.coach||T("whoCoach"))}</button></div></div>
+      <div><label class="lb">${T("repSecs")}</label><div class="checks" id="repSecs">${SECS.map(k=>`<label><input type="checkbox" data-k="${k}" ${REP.sec.includes(k)?"checked":""}>${secNames[k]}</label>`).join("")}</div></div>
+      <div><label class="lb">${T("repGood")} <small>(${T("opt")})</small></label><textarea id="repGood">${esc(REP.good)}</textarea></div>
+      <div><label class="lb">${T("repWork")} <small>(${T("opt")})</small></label><textarea id="repWork">${esc(REP.work)}</textarea></div>
+      <div class="pair"><button class="btn" id="repShare">${T("repShare")}</button><button class="btn ghost" id="repPrint">${T("print")}</button><span id="repMsg" class="hint" style="margin:0"></span></div>
+      <div id="shotOut"></div>
+    </div>
+    <div id="repView">${reportHTML()}</div></div>`;
+  const redraw=()=>{ $("repView").innerHTML=reportHTML(); };
+  $("repRange").addEventListener("click",e=>{ const v=e.target.dataset.v; if(!v) return; REP.range=v; renderRep(); });
+  if($("repFrom")) [$("repFrom"),$("repTo")].forEach(x=>x.addEventListener("change",()=>{ REP.from=$("repFrom").value; REP.to=$("repTo").value; redraw(); }));
+  $("repAud").addEventListener("click",e=>{ const v=e.target.dataset.v; if(!v) return; REP.aud=v; REP.sec=[...SEC_DEF[v]]; renderRep(); });
+  $("repSecs").addEventListener("change",e=>{ const k=e.target.dataset.k; if(!k) return; REP.sec = e.target.checked? [...REP.sec,k] : REP.sec.filter(x=>x!==k); redraw(); });
+  $("repGood").addEventListener("input",e=>{ REP.good=e.target.value; redraw(); });
+  $("repWork").addEventListener("input",e=>{ REP.work=e.target.value; redraw(); });
+  $("repPrint").onclick=()=>{ document.body.classList.add("pm-rep"); try{ window.print(); }catch(e){} setTimeout(()=>document.body.classList.remove("pm-rep"),1500); };
+  $("repShare").onclick=shareReport;
+}
+function loadH2C(){ return new Promise((ok,ko)=>{ if(window.html2canvas) return ok(); const sc=document.createElement("script"); sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; sc.onload=ok; sc.onerror=ko; document.head.appendChild(sc); }); }
+async function shareReport(){
+  const msg=$("repMsg"); msg.textContent=T("repMaking");
+  try{
+    await loadH2C();
+    const el=$("report"), cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+    const name=`Informe_${(CFG.name||"").replace(/\s+/g,"_")}_${today()}.png`, file=new File([blob],name,{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], title:T("repTitle",CFG.name)}); msg.textContent=""; return; }catch(e){ if(e&&e.name==="AbortError"){ msg.textContent=""; return; } } }
+    const url=URL.createObjectURL(blob);
+    $("shotOut").innerHTML=`<p class="hint">${T("repSave")}</p><a href="${url}" download="${name}" class="btn sm ghost">${T("repDownload")}</a><img class="shotimg" src="${url}" alt="">`;
+    msg.textContent="";
+  }catch(e){ msg.textContent=T("repFail"); }
 }
 
 // ================= CREAR =================
