@@ -83,6 +83,8 @@
   .wchips span{display:inline-block;background:#f3eedf;border-radius:16px;padding:4px 10px;margin:0 6px 6px 0;font-size:13px}
   .wchips span b{font-family:Oswald;margin-left:4px}
   .notes li{margin-bottom:8px;line-height:1.4}
+  ul.clip:not(.all) li:nth-child(n+7){display:none}
+  @media print{ul.clip li{display:list-item!important}}
   .notes small{color:var(--muted)}
   .prow{display:grid;grid-template-columns:70px 1fr 1fr 44px 34px;gap:6px;margin-bottom:6px;align-items:center}
   .prow input[type=text]{font-size:13.5px;padding:7px 8px}
@@ -135,7 +137,7 @@ ca:{
   gaps:"Diferències de 2 punts o més", noGaps:"Cap diferència gran en aquest període.", matches:"Partits", noMatches:"Cap partit en aquest període.",
   thDate:"Data", thRes:"Resultat", thScen:"Partit", thPlan:"Pla", thRut:"Rutina",
   wordsSum:"Actitud segons l'entrenador/a", attAvg:"Mitjana d'actitud", takes:"Què s'emporta", coachNotes:"Comentaris de l'entrenador/a", noData:"Encara no hi ha dades en aquest període.",
-  print:"Imprimir", copySum:"Copiar resum", copied:"Copiat ✓",
+  print:"Imprimir", seeAll:"Veure-ho tot", copySum:"Copiar resum", copied:"Copiat ✓",
   cfgName:"Nom del deportista", cfgCoach:"Nom de l'entrenador/a", cfgLang:"Idioma per defecte", cfgPrio:"Prioritats (objectius per triar)", cfgPrioHint:"Les marcades amb ★ surten primer. Es poden canviar quan vulguis: els registres antics es queden amb el text que tenien.",
   addPrio:"+ Afegir prioritat", cfgWords:"Paraules d'actitud (separades per comes)", cfgRut:"Rutina de partit (la veu al desplegable)", cfgSave:"Desar configuració", cfgSaved:"Configuració desada ✓",
   lnkAth:n=>`Enllaç de ${n} (deportista)`, lnkCoach:n=>`Enllaç de ${n} (entrenador/a)`, lnkMe:"El teu enllaç (resum i configuració)", lnkMeHint:"Desa'l: és l'únic que permet veure les dades. No el comparteixis.",
@@ -169,7 +171,7 @@ es:{
   gaps:"Diferencias de 2 puntos o más", noGaps:"Ninguna diferencia grande en este período.", matches:"Partidos", noMatches:"Ningún partido en este período.",
   thDate:"Fecha", thRes:"Resultado", thScen:"Partido", thPlan:"Plan", thRut:"Rutina",
   wordsSum:"Actitud según el entrenador/a", attAvg:"Media de actitud", takes:"Qué se lleva", coachNotes:"Comentarios del entrenador/a", noData:"Todavía no hay datos en este período.",
-  print:"Imprimir", copySum:"Copiar resumen", copied:"Copiado ✓",
+  print:"Imprimir", seeAll:"Verlo todo", copySum:"Copiar resumen", copied:"Copiado ✓",
   cfgName:"Nombre del deportista", cfgCoach:"Nombre del entrenador/a", cfgLang:"Idioma por defecto", cfgPrio:"Prioridades (objetivos para elegir)", cfgPrioHint:"Las marcadas con ★ salen primero. Se pueden cambiar cuando quieras: los registros antiguos se quedan con el texto que tenían.",
   addPrio:"+ Añadir prioridad", cfgWords:"Palabras de actitud (separadas por comas)", cfgRut:"Rutina de partido (la ve en el desplegable)", cfgSave:"Guardar configuración", cfgSaved:"Configuración guardada ✓",
   lnkAth:n=>`Enlace de ${n} (deportista)`, lnkCoach:n=>`Enlace de ${n} (entrenador/a)`, lnkMe:"Tu enlace (resumen y configuración)", lnkMeHint:"Guárdalo: es el único que permite ver los datos. No lo compartas.",
@@ -457,8 +459,9 @@ function renderSum(){
       ${matches.map(s=>`<tr><td>${fmtD(s.date)}</td><td>${esc(s.post?s.post.result:"")}</td><td>${esc(s.post&&s.post.scen? T("scens")[s.post.scen]:"")}</td><td>${s.post&&s.post.plan? s.post.plan+"/10":""}</td><td>${esc(s.post&&s.post.rutDone? T("rutOpts")[s.post.rutDone]:"")}${s.pre&&s.pre.rutRep? " · ✓":""}</td></tr>`).join("")}</table>` : `<p class="hint">${T("noMatches")}</p>`}</div>
     <div class="panel"><h2>${T("wordsSum")}</h2><p class="hint">${T("attAvg")}: <b>${f1(avg(coach.map(s=>s.coach.att)))}</b> / 5</p>
       <div class="wchips">${Object.entries(wc).sort((a,b)=>b[1]-a[1]).map(([w,c])=>`<span>${esc(w)}<b>${c}</b></span>`).join("")||`<span class="hint">–</span>`}</div></div>
-    <div class="panel"><h2>${T("takes")}</h2><ul class="notes">${post.slice().reverse().map(s=>`<li><small>${fmtD(s.date)} · ${esc(objName(s.obj))}</small><br>${esc(s.post.take)}${s.post.obs? `<br><small>${esc(s.post.obs)}</small>`:""}</li>`).join("")}</ul>
-      <h3>${T("coachNotes")}</h3><ul class="notes">${coach.filter(s=>s.coach.comment).reverse().map(s=>`<li><small>${fmtD(s.date)} · ${esc(objName(s.obj))}</small><br>${esc(s.coach.comment)}</li>`).join("")||`<li class="hint">–</li>`}</ul></div>`}`;
+    <div class="panel"><h2>${T("takes")}</h2><ul class="notes clip">${post.slice().reverse().map(s=>`<li><small>${fmtD(s.date)} · ${esc(objName(s.obj))}</small><br>${esc(s.post.take)}${s.post.obs? `<br><small>${esc(s.post.obs)}</small>`:""}</li>`).join("")}</ul>
+      ${post.length>6? `<button class="btn sm ghost noprint" data-more="1">${T("seeAll")}</button>`:""}<h3>${T("coachNotes")}</h3><ul class="notes clip">${coach.filter(s=>s.coach.comment).reverse().map(s=>`<li><small>${fmtD(s.date)} · ${esc(objName(s.obj))}</small><br>${esc(s.coach.comment)}</li>`).join("")||`<li class="hint">–</li>`}</ul></div>`}`;
+  $("tabBody").querySelectorAll("[data-more]").forEach(bt=>bt.onclick=()=>{ $("tabBody").querySelectorAll("ul.clip").forEach(u=>u.classList.add("all")); bt.remove(); });
   $("range").addEventListener("click",e=>{ const v=e.target.dataset.v; if(!v) return; RANGE=v; renderSum(); });
   if($("rFrom")){ [$("rFrom"),$("rTo")].forEach(x=>x.addEventListener("change",()=>{ const f=$("rFrom").value,t=$("rTo").value; renderSum(); $("rFrom").value=f; $("rTo").value=t; })); }
   $("pr").onclick=()=>{ try{ window.print() }catch(e){} };
