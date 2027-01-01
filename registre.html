@@ -2,7 +2,11 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2a2312">
 <title>El meu registre · EntrenaMent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,7 +15,10 @@
     --s1:#257de0;--s2:#f47230;--s3:#00b894;--grid:#e8e4da;--band:#e3f1e8}
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#222;font-size:15px}
-  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+  .wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(60px + env(safe-area-inset-bottom))}
+  .install{position:relative;background:#fff;border:1px dashed var(--gold2);border-radius:12px;padding:12px 40px 12px 14px;margin-bottom:12px;font-size:13.5px;line-height:1.45}
+  .install b{font-family:Oswald;font-weight:500;font-size:16px;display:block;margin-bottom:2px}
+  .install .x{position:absolute;right:8px;top:8px;width:30px;height:30px}
   header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
   h1{font-family:Oswald;font-weight:600;font-size:24px;margin:0;line-height:1.1}
   .sub{color:var(--muted);font-size:13px;margin-top:3px}
@@ -145,7 +152,7 @@ ca:{
   thDate:"Data", thRes:"Resultat", thScen:"Partit", thPlan:"Pla", thRut:"Rutina",
   wordsSum:"Actitud segons l'entrenador/a", attAvg:"Mitjana d'actitud", takes:"Què s'emporta", coachNotes:"Comentaris de l'entrenador/a", noData:"Encara no hi ha dades en aquest període.",
   print:"Imprimir", seeAll:"Veure-ho tot", copySum:"Copiar resum", copied:"Copiat ✓",
-  cfgName:"Nom del deportista", cfgImg:"Imatge del deportista (surt al seu enllaç i al de l'entrenador/a)", cfgMotto:"Frase seva (surt a dalt del seu registre)", imgDel:"Treure", cfgCoach:"Nom de l'entrenador/a", cfgLang:"Idioma per defecte", cfgPrio:"Prioritats (objectius per triar)", cfgPrioHint:"Les marcades amb ★ surten primer. Es poden canviar quan vulguis: els registres antics es queden amb el text que tenien.",
+  instT:"📲 Desa-ho com una app", instIos:"iPhone: botó Compartir (quadre amb fletxa) → «Afegeix a la pantalla d'inici».", instAnd:"Android: menú ⋮ → «Afegeix a la pantalla d'inici».", cfgIcon:"Nom sota la icona del mòbil", cfgName:"Nom del deportista", cfgImg:"Imatge del deportista (surt al seu enllaç i al de l'entrenador/a)", cfgMotto:"Frase seva (surt a dalt del seu registre)", imgDel:"Treure", cfgCoach:"Nom de l'entrenador/a", cfgLang:"Idioma per defecte", cfgPrio:"Prioritats (objectius per triar)", cfgPrioHint:"Les marcades amb ★ surten primer. Es poden canviar quan vulguis: els registres antics es queden amb el text que tenien.",
   addPrio:"+ Afegir prioritat", cfgWords:"Paraules d'actitud (separades per comes)", cfgRut:"Rutina de partit (la veu al desplegable)", cfgSave:"Desar configuració", cfgSaved:"Configuració desada ✓",
   lnkAth:n=>`Enllaç de ${n} (deportista)`, lnkCoach:n=>`Enllaç de ${n} (entrenador/a)`, lnkMe:"El teu enllaç (resum i configuració)", lnkMeHint:"Desa'l: és l'únic que permet veure les dades. No el comparteixis.",
   sendWa:"Enviar per WhatsApp", copy:"Copiar", waAth:(n,u)=>`Hola ${n}! Aquí tens el teu registre d'entrenaments i partits. Abans i després de cada sessió, menys d'un minut. Desa'l a la pantalla d'inici del mòbil. ${u}`,
@@ -179,7 +186,7 @@ es:{
   thDate:"Fecha", thRes:"Resultado", thScen:"Partido", thPlan:"Plan", thRut:"Rutina",
   wordsSum:"Actitud según el entrenador/a", attAvg:"Media de actitud", takes:"Qué se lleva", coachNotes:"Comentarios del entrenador/a", noData:"Todavía no hay datos en este período.",
   print:"Imprimir", seeAll:"Verlo todo", copySum:"Copiar resumen", copied:"Copiado ✓",
-  cfgName:"Nombre del deportista", cfgImg:"Imagen del deportista (sale en su enlace y en el del entrenador/a)", cfgMotto:"Frase suya (sale arriba de su registro)", imgDel:"Quitar", cfgCoach:"Nombre del entrenador/a", cfgLang:"Idioma por defecto", cfgPrio:"Prioridades (objetivos para elegir)", cfgPrioHint:"Las marcadas con ★ salen primero. Se pueden cambiar cuando quieras: los registros antiguos se quedan con el texto que tenían.",
+  instT:"📲 Guárdalo como una app", instIos:"iPhone: botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».", instAnd:"Android: menú ⋮ → «Añadir a pantalla de inicio».", cfgIcon:"Nombre bajo el icono del móvil", cfgName:"Nombre del deportista", cfgImg:"Imagen del deportista (sale en su enlace y en el del entrenador/a)", cfgMotto:"Frase suya (sale arriba de su registro)", imgDel:"Quitar", cfgCoach:"Nombre del entrenador/a", cfgLang:"Idioma por defecto", cfgPrio:"Prioridades (objetivos para elegir)", cfgPrioHint:"Las marcadas con ★ salen primero. Se pueden cambiar cuando quieras: los registros antiguos se quedan con el texto que tenían.",
   addPrio:"+ Añadir prioridad", cfgWords:"Palabras de actitud (separadas por comas)", cfgRut:"Rutina de partido (la ve en el desplegable)", cfgSave:"Guardar configuración", cfgSaved:"Configuración guardada ✓",
   lnkAth:n=>`Enlace de ${n} (deportista)`, lnkCoach:n=>`Enlace de ${n} (entrenador/a)`, lnkMe:"Tu enlace (resumen y configuración)", lnkMeHint:"Guárdalo: es el único que permite ver los datos. No lo compartas.",
   sendWa:"Enviar por WhatsApp", copy:"Copiar", waAth:(n,u)=>`¡Hola ${n}! Aquí tienes tu registro de entrenamientos y partidos. Antes y después de cada sesión, menos de un minuto. Guárdalo en la pantalla de inicio del móvil. ${u}`,
@@ -236,6 +243,18 @@ function objFrom(state, root){
 function langSw(){ return `<div class="langsw noprint" id="langSw"><button data-l="ca" class="${LANG==="ca"?"on":""}">CA</button><button data-l="es" class="${LANG==="es"?"on":""}">ES</button></div>`; }
 function bindLang(rerender){ $("langSw").addEventListener("click",e=>{ const l=e.target.dataset.l; if(!l) return; LANG=l; lsSet("reg-lang-"+AID+ROLE,l); document.documentElement.lang=l; rerender(); }); }
 
+function isStandalone(){ try{ return window.navigator.standalone===true || matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }
+function installHint(){ if(isStandalone() || lsGet("reg-inst-"+AID+ROLE,false)) return "";
+  return `<div class="install noprint" id="inst"><b>${T("instT")}</b>${T("instIos")}<br>${T("instAnd")}<button class="x" id="instX" aria-label="×">×</button></div>`; }
+function bindInstall(rerender){ const x=$("instX"); if(x) x.onclick=()=>{ lsSet("reg-inst-"+AID+ROLE,true); const el=$("inst"); if(el) el.remove(); }; }
+function setupApp(){
+  const title = CFG.iconName || CFG.name;
+  const m=document.createElement("meta"); m.name="apple-mobile-web-app-title"; m.content= ROLE==="e"? (CFG.name+" · "+(CFG.coach||"")) : title; document.head.appendChild(m);
+  try{ const man={name:(ROLE==="e"? T("coachTitle",CFG.name) : T("athTitle",CFG.name)), short_name:(ROLE==="e"? CFG.name : title), start_url:location.href, scope:BASE, display:"standalone", background_color:"#f4f2ed", theme_color:"#2a2312",
+      icons: CFG.img? [{src:CFG.img, sizes:"320x320", type:"image/jpeg", purpose:"any"}] : []};
+    const l=document.createElement("link"); l.rel="manifest"; l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(man)); document.head.appendChild(l); }catch(e){}
+}
+
 // ================= DEPORTISTA =================
 const openKey = () => "reg-open-"+AID, histKey = () => "reg-hist-"+AID;
 function athHome(msg){
@@ -243,6 +262,7 @@ function athHome(msg){
   const days = Array.from({length:14},(_,i)=>{ const d=new Date(Date.now()-(13-i)*864e5); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return [k,hist[k]||0,d.getDate()]; });
   $("app").innerHTML = `<header><div><h1>${esc(T("athTitle", CFG.name))}</h1><div class="sub">${T("athSub")}</div></div>${langSw()}</header>
     ${CFG.img||CFG.motto? `<div class="hero">${CFG.img? `<img src="${CFG.img}" alt="">`:""}<div><div class="motto">${esc(CFG.motto||CFG.name)}</div><div class="who">${esc(CFG.name)}</div></div></div>`:""}
+    ${installHint()}
     ${msg? `<div class="panel ok">${msg}</div>`:""}
     <div class="panel">
       ${open? `<div class="open"><div class="sub">${T("open")} · ${fmtD(open.date)} ${open.time}</div><b>${esc(T("types")[open.tipus])} · ${esc(open.obj? open.obj.label : "")}</b></div>
@@ -250,7 +270,7 @@ function athHome(msg){
       : `<button class="btn big" id="goPre">${T("before")}</button><button class="btn big ghost" id="goOnlyPost">${T("onlyAfter")}</button>`}
     </div>
     <div class="panel"><h3 style="margin-top:0">${T("streak")}</h3><div class="dots">${days.map(([k,v,d])=>`<div class="dot ${v>=2?"d2":v===1?"d1":""}" title="${k}">${d}</div>`).join("")}</div></div>`;
-  bindLang(()=>athHome());
+  bindLang(()=>athHome()); bindInstall(()=>athHome());
   $("goPre").onclick=()=>athPre();
   if($("goPost")) $("goPost").onclick=()=>athPost(open);
   if($("goOnlyPost")) $("goOnlyPost").onclick=()=>athPost(null);
@@ -346,6 +366,7 @@ async function coachView(msg){
   const render = () => {
     const other = st.sel==="other";
     $("app").innerHTML = `<header><div style="display:flex;gap:10px;align-items:flex-start">${CFG.img? `<img class="av" src="${CFG.img}" alt="">`:""}<div><h1>${esc(T("coachTitle", CFG.name))}</h1><div class="sub">${esc(T("coachSub", CFG.name))}</div></div></div>${langSw()}</header>
+    ${installHint()}
     ${msg? `<div class="panel ok">${msg}</div>`:""}
     <div class="panel">
       <label class="lb" style="margin-top:0">${T("pickSession")}</label>
@@ -366,7 +387,7 @@ async function coachView(msg){
       <p class="err" id="miss"></p>
       <button class="btn big" id="save">${T("savePost")}</button>
     </div>`;
-    bindLang(render); bindPickers($("app"), st); if(other) bindPrio($("app"), st);
+    bindLang(render); bindInstall(render); bindPickers($("app"), st); if(other) bindPrio($("app"), st);
     $("sess").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; keep(); st.sel=b.dataset.v; render(); });
     $("words").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; const w=b.dataset.w; b.classList.toggle("on"); st.words = b.classList.contains("on")? [...st.words,w] : st.words.filter(x=>x!==w); });
     $("save").onclick=save;
@@ -493,6 +514,7 @@ function renderCfg(){
     <div class="imgprev" id="imgPrev">${c.img? `<img src="${c.img}" alt=""><button class="btn sm ghost" id="imgDel">${T("imgDel")}</button>`:""}</div>
     <input type="file" id="cImg" accept="image/*">
     <label class="lb">${T("cfgMotto")} <small>(${T("opt")})</small></label><input type="text" id="cMotto" value="${esc(c.motto||"")}" placeholder="Vamos Búfalo">
+    <label class="lb">${T("cfgIcon")} <small>(${T("opt")})</small></label><input type="text" id="cIcon" value="${esc(c.iconName||"")}" placeholder="${esc(c.name||"")}">
     <label class="lb">${T("cfgLang")}</label><select id="cLang"><option value="ca" ${c.lang!=="es"?"selected":""}>Català</option><option value="es" ${c.lang==="es"?"selected":""}>Castellano</option></select>
     <label class="lb">${T("cfgPrio")}</label><p class="hint">${T("cfgPrioHint")}</p><div id="prows">${rows()}</div><button class="btn sm ghost" id="addP">${T("addPrio")}</button>
     <label class="lb">${T("cfgWords")}</label><input type="text" id="cWords" value="${esc(c.words||DEFAULT_WORDS[c.lang==="es"?"es":"ca"])}">
@@ -511,7 +533,7 @@ function renderCfg(){
       c.img=cv.toDataURL("image/jpeg",.8); $("imgPrev").innerHTML=`<img src="${c.img}" alt=""><button class="btn sm ghost" id="imgDel">${T("imgDel")}</button>`; bindDel(); }; im.src=rd.result; };
     rd.readAsDataURL(f); });
   $("addP").onclick=()=>{ c.priorities.push({area:"TEC",ca:"",es:"",star:false}); pr.innerHTML=rows(); };
-  $("cSave").onclick=async()=>{ c.name=$("cName").value.trim()||c.name; c.coach=$("cCoach").value.trim(); c.lang=$("cLang").value; c.words=$("cWords").value; c.rutina=$("cRut").value; c.motto=$("cMotto").value.trim();
+  $("cSave").onclick=async()=>{ c.name=$("cName").value.trim()||c.name; c.coach=$("cCoach").value.trim(); c.lang=$("cLang").value; c.words=$("cWords").value; c.rutina=$("cRut").value; c.motto=$("cMotto").value.trim(); c.iconName=$("cIcon").value.trim();
     c.priorities=c.priorities.filter(p=>(p.ca||p.es||"").trim()); c.viewKey=KEY; c.upd=Date.now();
     $("cMsg").textContent=T("saving"); $("cMsg").className="";
     try{ const j=await saveCfg(c); if(!j.ok) throw 0; CFG=c; $("cMsg").textContent=T("cfgSaved"); $("cMsg").className="ok"; }
@@ -569,6 +591,7 @@ function newForm(){
     LANG=lsGet("reg-lang-"+AID+ROLE, CFG.lang||"ca"); document.documentElement.lang=LANG;
     document.title = (ROLE==="e"? (CFG.coach||"")+" · " : "")+CFG.name+" · EntrenaMent";
     if(CFG.img){ ["apple-touch-icon","icon"].forEach(r=>{ const l=document.createElement("link"); l.rel=r; l.href=CFG.img; document.head.appendChild(l); }); }
+    if(ROLE!=="v") setupApp();
     if(ROLE==="c") athHome(); else if(ROLE==="e") coachView(); else vView();
     return;
   }
