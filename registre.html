@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El meu registre · EntrenaMent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2a2312;--ink2:#5b4f2e;--gold1:#f6e7b0;--gold2:#d4b061;--bg:#f4f2ed;--panel:#fff;--line:#e3ddcf;--muted:#7a7466;--ok:#1f6f4a;--warn:#b04a2f;
+    --s1:#257de0;--s2:#f47230;--s3:#00b894;--grid:#e8e4da;--band:#e3f1e8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#222;font-size:15px}
+  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+  h1{font-family:Oswald;font-weight:600;font-size:24px;margin:0;line-height:1.1}
+  .sub{color:var(--muted);font-size:13px;margin-top:3px}
+  .langsw{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+  .langsw button{font:inherit;font-size:12px;font-weight:700;border:0;background:#fff;color:var(--ink2);padding:6px 10px;cursor:pointer}
+  .langsw button.on{background:var(--ink);color:var(--gold1)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  h2{font-family:Oswald;font-weight:500;font-size:18px;margin:0 0 8px}
+  h3{font-size:13px;font-weight:700;color:var(--ink2);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 8px;line-height:1.45}
+  label.lb{display:block;font-size:13px;font-weight:600;color:#333;margin:12px 0 6px}
+  label.lb small{font-weight:500;color:var(--muted)}
+  input[type=text],input[type=date],textarea,select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;background:#fdfcf9;color:#222}
+  textarea{min-height:60px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);border-color:transparent}
+  .btn{font:inherit;font-size:15px;font-weight:700;border:1px solid var(--ink);background:var(--ink);color:var(--gold1);border-radius:12px;padding:12px 16px;cursor:pointer;display:inline-block;text-decoration:none;text-align:center}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .btn.big{display:block;width:100%;font-size:17px;padding:16px;margin-top:8px}
+  .btn.sm{font-size:13px;padding:7px 11px;border-radius:9px}
+  .btn.wa{background:#1f7a4a;border-color:#1f7a4a;color:#fff}
+  .btn:disabled{opacity:.4}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button,.chip{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fdfcf9;color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
+  .seg button.on,.chip.on{background:var(--ink);color:var(--gold1);border-color:var(--ink)}
+  .chip{font-size:13.5px;padding:8px 11px;border-radius:20px;margin:0 6px 6px 0}
+  .chip .star{color:#c9a13b;margin-right:3px}
+  .chip.on .star{color:var(--gold1)}
+  .scale{display:grid;gap:5px}
+  .scale button{font:inherit;font-family:Oswald;font-size:17px;border:1px solid var(--line);background:#fdfcf9;border-radius:9px;padding:9px 0;cursor:pointer;color:var(--ink)}
+  .scale button.zone{background:var(--band)}
+  .scale button.on{background:var(--ink);color:var(--gold1);border-color:var(--ink)}
+  .scale-lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:3px}
+  .well{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;margin:6px 0}
+  .well .nm{font-size:13.5px;font-weight:600;line-height:1.15}
+  .well .nm small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+  .faces{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .faces button{font-size:22px;border:1px solid var(--line);background:#fdfcf9;border-radius:10px;padding:6px 0;cursor:pointer;filter:grayscale(1);opacity:.55}
+  .faces button.on{filter:none;opacity:1;background:#fff7dc;border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2) inset}
+  .area-t{font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 4px;letter-spacing:.5px}
+  .open{background:#fbf6e6;border:1px solid #e6d9b0;border-radius:12px;padding:12px 14px}
+  .open b{font-family:Oswald;font-weight:500;font-size:17px}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .dot{width:22px;height:22px;border-radius:6px;background:#ece8de;font-size:10px;display:flex;align-items:center;justify-content:center;color:#999}
+  .dot.d1{background:#cfe3d7;color:#2d5a42}.dot.d2{background:#1f6f4a;color:#fff}
+  .ok{color:var(--ok);font-weight:600;font-size:14px}
+  .err{color:var(--warn);font-weight:600;font-size:14px}
+  .req{color:var(--warn)}
+  details summary{cursor:pointer;font-weight:600;color:var(--ink2);font-size:14px}
+  .rut{white-space:pre-wrap;background:#fbf6e6;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-weight:600;font-size:14px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink2)}
+  .tabs button.on{background:var(--ink);color:var(--gold1);border-color:var(--ink)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:#fbf8ef;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .kpi .v{font-family:Oswald;font-size:26px;font-weight:600;line-height:1}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#444;margin:4px 0 6px}
+  .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+  .legend i.band{height:10px;background:var(--band);border:1px solid #cfe3d7}
+  svg text{font-family:Inter,sans-serif}
+  .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  @media (max-width:560px){.mini{grid-template-columns:repeat(2,1fr)}}
+  .mini .box{border:1px solid var(--line);border-radius:10px;padding:8px}
+  .mini .box b{font-size:12.5px}.mini .box span{float:right;font-family:Oswald;font-size:15px}
+  table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  table.t th{font-size:12px;color:var(--muted);font-weight:600}
+  .wchips span{display:inline-block;background:#f3eedf;border-radius:16px;padding:4px 10px;margin:0 6px 6px 0;font-size:13px}
+  .wchips span b{font-family:Oswald;margin-left:4px}
+  .notes li{margin-bottom:8px;line-height:1.4}
+  .notes small{color:var(--muted)}
+  .prow{display:grid;grid-template-columns:70px 1fr 1fr 44px 34px;gap:6px;margin-bottom:6px;align-items:center}
+  .prow input[type=text]{font-size:13.5px;padding:7px 8px}
+  .prow select{font-size:13px;padding:7px 4px}
+  @media (max-width:560px){.prow{grid-template-columns:62px 1fr 40px 30px}.prow .es{grid-column:2/3}}
+  .x{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted);font-size:16px;height:34px}
+  .linkbox{background:#f8f6f0;border:1px solid var(--line);border-radius:10px;padding:10px;word-break:break-all;font-size:13px;margin:6px 0}
+  .pair{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .center{text-align:center}
+  .gap-hi{color:var(--warn);font-weight:700}
+  @media print{.noprint{display:none!important}body{background:#fff}.panel{break-inside:avoid;border-color:#ccc}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="hint">…</p></div>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbxUN5mGMRVDQAOXzPMb_6Vy3ie4aS40O4AAk5IoP_EKPEqBPYjb7J44SKldR7qKANP2Dg/exec";
+const BASE = location.href.split("#")[0];
+const $ = id => document.getElementById(id);
+const esc = t => String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const newId = (n=8) => Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghijklmnopqrstuvwxyz0123456789"[b%36]).join("");
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const nowTime = () => new Date().toTimeString().slice(0,5);
+const fmtD = d => d? d.split("-").reverse().slice(0,2).join("/") : "";
+
+// ---------- textos ----------
+const I = {
+ca:{
+  athTitle:n=>`El meu registre · ${n}`, athSub:"Abans i després de cada entrenament o partit. Menys d'un minut.",
+  before:"Abans de la sessió", after:"Després de la sessió", newSession:"Nova sessió", onlyAfter:"Només registrar el després",
+  open:"Sessió oberta", streak:"Últims 14 dies", saved:"Desat ✓", saving:"Desant…", saveErr:"No s'ha pogut desar. Revisa la connexió i torna-ho a provar.",
+  type:"Tipus de sessió", types:{pista:"Pista",fisic:"Físic",partit:"Partit"},
+  wellness:"Com estic", wTitles:[["Energia","1 baixa · 5 alta"],["Molèsties","1 moltes · 5 cap"],["Estrès","1 molt · 5 gens"],["Son","1 malament · 5 molt bé"],["Ànim","1 baix · 5 alt"]],
+  act:"Activació ara", actReal:"Activació real", zone:"zona 4–6", low:"1 apagat", high:"10 passat de voltes",
+  obj:"Objectiu del dia", other:"Altre (escriu-lo)", objDone:"Com ha anat l'objectiu", effort:"Esforç de la sessió", effLo:"1 molt suau", effHi:"10 màxim",
+  keys:"Claus estratègiques", planA:"Pla A", planB:"Pla B · si hi ha dificultats", rutCheck:"He repassat la rutina", seeRut:"Veure la meva rutina", noRut:"Encara no hi ha la rutina escrita.",
+  result:"Resultat", resultPh:"Ex.: 6-4 3-6 10-7 (guanyat)", scen:"Com ha anat el partit", scens:{fluid:"Fluid",igualat:"Igualat",incomode:"Incòmode"},
+  planApplied:"He aplicat el pla", rutDone:"Rutina feta", rutOpts:{si:"Sí",mitges:"A mitges",no:"No"},
+  take:"Què m'emporto", takePh:"Una frase: el que em quedo d'avui", obs:"Observació addicional", opt:"opcional",
+  savePre:"Desar i a entrenar!", savePreMatch:"Desar i a jugar!", savePost:"Desar", missing:"Falta:", back:"← Tornar",
+  coachTitle:n=>`Valoració de l'entrenador · ${n}`, coachSub:n=>`Valora la sessió d'avui de ${n}. 30 segons.`,
+  pickSession:"Quina sessió valores?", otherSession:"Una altra sessió", noSessions:n=>`${n} encara no ha registrat cap sessió aquests dies. Pots valorar-la igualment.`,
+  date:"Data", actAp:"Activació aparent", conc:"Concentració", objCoach:"Objectiu del dia", attitude:"Actitud",
+  attLbl:["Desconnectat / queixós","Irregular","Correcte","Bona","Intens i resolutiu"], words:"Paraules que el descriuen avui", wordsMore:"Una altra paraula", comment:"Comentari", rated:"valorada",
+  sumTitle:n=>`Registre de ${n}`, tabSum:"Resum", tabCfg:"Configuració", tabLinks:"Enllaços",
+  r7:"7 dies", r30:"30 dies", rAll:"Tot", from:"Des de", to:"Fins a", loading:"Carregant…", denied:"Aquest enllaç no té permís per veure el resum.",
+  kSess:"sessions registrades", kPost:"amb el després fet", kCoach:"valorades per l'entrenador/a", kRut:"partits amb rutina feta",
+  cWell:"Wellness (1–5, mitjana del període)", cAct:"Activació", cObj:"Objectiu del dia: deportista vs entrenador/a", cEff:"Esforç de la sessió",
+  lAth:n=>n, lCoach:n=>n, lZone:"zona òptima 4–6", lPre:"abans", lReal:"real", lAp:"aparent",
+  gaps:"Diferències de 2 punts o més", noGaps:"Cap diferència gran en aquest període.", matches:"Partits", noMatches:"Cap partit en aquest període.",
+  thDate:"Data", thRes:"Resultat", thScen:"Partit", thPlan:"Pla", thRut:"Rutina",
+  wordsSum:"Actitud segons l'entrenador/a", attAvg:"Mitjana d'actitud", takes:"Què s'emporta", coachNotes:"Comentaris de l'entrenador/a", noData:"Encara no hi ha dades en aquest període.",
+  print:"Imprimir", copySum:"Copiar resum", copied:"Copiat ✓",
+  cfgName:"Nom del deportista", cfgCoach:"Nom de l'entrenador/a", cfgLang:"Idioma per defecte", cfgPrio:"Prioritats (objectius per triar)", cfgPrioHint:"Les marcades amb ★ surten primer. Es poden canviar quan vulguis: els registres antics es queden amb el text que tenien.",
+  addPrio:"+ Afegir prioritat", cfgWords:"Paraules d'actitud (separades per comes)", cfgRut:"Rutina de partit (la veu al desplegable)", cfgSave:"Desar configuració", cfgSaved:"Configuració desada ✓",
+  lnkAth:n=>`Enllaç de ${n} (deportista)`, lnkCoach:n=>`Enllaç de ${n} (entrenador/a)`, lnkMe:"El teu enllaç (resum i configuració)", lnkMeHint:"Desa'l: és l'únic que permet veure les dades. No el comparteixis.",
+  sendWa:"Enviar per WhatsApp", copy:"Copiar", waAth:(n,u)=>`Hola ${n}! Aquí tens el teu registre d'entrenaments i partits. Abans i després de cada sessió, menys d'un minut. Desa'l a la pantalla d'inici del mòbil. ${u}`,
+  waCoach:(n,a,u)=>`Hola ${n}! Aquí tens l'enllaç per valorar les sessions de ${a}. Després de cada entrenament o partit, 30 segons. ${u}`,
+  newTitle:"Nou registre de sessions", newHint:"Crea un registre per a un deportista. Rebràs tres enllaços: el seu, el de l'entrenador/a i el teu.", create:"Crear registre", created:"Registre creat. Desa el teu enllaç.",
+  areas:{TEC:"TÈCNICA",TAC:"TÀCTICA",FIS:"FÍSICA",MEN:"MENTAL",ALT:"ALTRES"}, yes:"Sí", no:"No"
+},
+es:{
+  athTitle:n=>`Mi registro · ${n}`, athSub:"Antes y después de cada entrenamiento o partido. Menos de un minuto.",
+  before:"Antes de la sesión", after:"Después de la sesión", newSession:"Nueva sesión", onlyAfter:"Solo registrar el después",
+  open:"Sesión abierta", streak:"Últimos 14 días", saved:"Guardado ✓", saving:"Guardando…", saveErr:"No se ha podido guardar. Revisa la conexión y vuelve a intentarlo.",
+  type:"Tipo de sesión", types:{pista:"Pista",fisic:"Físico",partit:"Partido"},
+  wellness:"Cómo estoy", wTitles:[["Energía","1 baja · 5 alta"],["Molestias","1 muchas · 5 ninguna"],["Estrés","1 mucho · 5 nada"],["Sueño","1 mal · 5 muy bien"],["Ánimo","1 bajo · 5 alto"]],
+  act:"Activación ahora", actReal:"Activación real", zone:"zona 4–6", low:"1 apagado", high:"10 pasado de vueltas",
+  obj:"Objetivo del día", other:"Otro (escríbelo)", objDone:"Cómo ha ido el objetivo", effort:"Esfuerzo de la sesión", effLo:"1 muy suave", effHi:"10 máximo",
+  keys:"Claves estratégicas", planA:"Plan A", planB:"Plan B · si hay dificultades", rutCheck:"He repasado la rutina", seeRut:"Ver mi rutina", noRut:"Todavía no está escrita la rutina.",
+  result:"Resultado", resultPh:"Ej.: 6-4 3-6 10-7 (ganado)", scen:"Cómo ha ido el partido", scens:{fluid:"Fluido",igualat:"Igualado",incomode:"Incómodo"},
+  planApplied:"He aplicado el plan", rutDone:"Rutina hecha", rutOpts:{si:"Sí",mitges:"A medias",no:"No"},
+  take:"Qué me llevo", takePh:"Una frase: lo que me quedo de hoy", obs:"Observación adicional", opt:"opcional",
+  savePre:"¡Guardar y a entrenar!", savePreMatch:"¡Guardar y a jugar!", savePost:"Guardar", missing:"Falta:", back:"← Volver",
+  coachTitle:n=>`Valoración del entrenador · ${n}`, coachSub:n=>`Valora la sesión de hoy de ${n}. 30 segundos.`,
+  pickSession:"¿Qué sesión valoras?", otherSession:"Otra sesión", noSessions:n=>`${n} todavía no ha registrado ninguna sesión estos días. Puedes valorarla igualmente.`,
+  date:"Fecha", actAp:"Activación aparente", conc:"Concentración", objCoach:"Objetivo del día", attitude:"Actitud",
+  attLbl:["Desconectado / quejoso","Irregular","Correcta","Buena","Intenso y resolutivo"], words:"Palabras que le describen hoy", wordsMore:"Otra palabra", comment:"Comentario", rated:"valorada",
+  sumTitle:n=>`Registro de ${n}`, tabSum:"Resumen", tabCfg:"Configuración", tabLinks:"Enlaces",
+  r7:"7 días", r30:"30 días", rAll:"Todo", from:"Desde", to:"Hasta", loading:"Cargando…", denied:"Este enlace no tiene permiso para ver el resumen.",
+  kSess:"sesiones registradas", kPost:"con el después hecho", kCoach:"valoradas por el entrenador/a", kRut:"partidos con rutina hecha",
+  cWell:"Wellness (1–5, media del período)", cAct:"Activación", cObj:"Objetivo del día: deportista vs entrenador/a", cEff:"Esfuerzo de la sesión",
+  lAth:n=>n, lCoach:n=>n, lZone:"zona óptima 4–6", lPre:"antes", lReal:"real", lAp:"aparente",
+  gaps:"Diferencias de 2 puntos o más", noGaps:"Ninguna diferencia grande en este período.", matches:"Partidos", noMatches:"Ningún partido en este período.",
+  thDate:"Fecha", thRes:"Resultado", thScen:"Partido", thPlan:"Plan", thRut:"Rutina",
+  wordsSum:"Actitud según el entrenador/a", attAvg:"Media de actitud", takes:"Qué se lleva", coachNotes:"Comentarios del entrenador/a", noData:"Todavía no hay datos en este período.",
+  print:"Imprimir", copySum:"Copiar resumen", copied:"Copiado ✓",
+  cfgName:"Nombre del deportista", cfgCoach:"Nombre del entrenador/a", cfgLang:"Idioma por defecto", cfgPrio:"Prioridades (objetivos para elegir)", cfgPrioHint:"Las marcadas con ★ salen primero. Se pueden cambiar cuando quieras: los registros antiguos se quedan con el texto que tenían.",
+  addPrio:"+ Añadir prioridad", cfgWords:"Palabras de actitud (separadas por comas)", cfgRut:"Rutina de partido (la ve en el desplegable)", cfgSave:"Guardar configuración", cfgSaved:"Configuración guardada ✓",
+  lnkAth:n=>`Enlace de ${n} (deportista)`, lnkCoach:n=>`Enlace de ${n} (entrenador/a)`, lnkMe:"Tu enlace (resumen y configuración)", lnkMeHint:"Guárdalo: es el único que permite ver los datos. No lo compartas.",
+  sendWa:"Enviar por WhatsApp", copy:"Copiar", waAth:(n,u)=>`¡Hola ${n}! Aquí tienes tu registro de entrenamientos y partidos. Antes y después de cada sesión, menos de un minuto. Guárdalo en la pantalla de inicio del móvil. ${u}`,
+  waCoach:(n,a,u)=>`¡Hola ${n}! Aquí tienes el enlace para valorar las sesiones de ${a}. Después de cada entrenamiento o partido, 30 segundos. ${u}`,
+  newTitle:"Nuevo registro de sesiones", newHint:"Crea un registro para un deportista. Recibirás tres enlaces: el suyo, el del entrenador/a y el tuyo.", create:"Crear registro", created:"Registro creado. Guarda tu enlace.",
+  areas:{TEC:"TÉCNICA",TAC:"TÁCTICA",FIS:"FÍSICA",MEN:"MENTAL",ALT:"OTROS"}, yes:"Sí", no:"No"
+}};
+const DEFAULT_WORDS = {ca:"Intens, Pacient, Valent, Positiu, Ordenat, Precipitat, Tens, Queixós, Desconnectat", es:"Intenso, Paciente, Valiente, Positivo, Ordenado, Precipitado, Tenso, Quejoso, Desconectado"};
+let LANG = "ca", CFG = null, ROLE = "", AID = "", KEY = "";
+const T = (k,...a) => { const v = I[LANG][k] ?? I.ca[k]; return typeof v==="function"? v(...a) : v; };
+const pLabel = p => (LANG==="es" ? (p.es||p.ca) : (p.ca||p.es)) || "";
+
+// ---------- API ----------
+async function apiGet(params){ const r = await fetch(API+"?"+new URLSearchParams(params)); return r.json(); }
+async function apiPost(body){ const r = await fetch(API,{method:"POST",body:JSON.stringify(body)}); return r.json(); }
+const getCfg = id => apiGet({id}).then(j=> j.ok? j.card : null);
+const saveCfg = cfg => apiPost({id:cfg.id, card:cfg, link:BASE+"#c-"+cfg.id});
+const postLog = entry => apiPost({action:"log", a:AID, entry});
+
+// ---------- local ----------
+const lsGet = (k,d) => { try{ const v=localStorage.getItem(k); return v? JSON.parse(v) : d }catch(e){ return d } };
+const lsSet = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} };
+
+// ---------- controls ----------
+function scaleHTML(name, n, zone){ return `<div class="scale" style="grid-template-columns:repeat(${n},1fr)" data-scale="${name}">${Array.from({length:n},(_,i)=>`<button type="button" data-v="${i+1}" class="${zone&&i+1>=4&&i+1<=6?"zone":""}">${i+1}</button>`).join("")}</div>`; }
+function segHTML(name, opts){ return `<div class="seg" data-seg="${name}">${Object.entries(opts).map(([k,v])=>`<button type="button" data-v="${k}">${esc(v)}</button>`).join("")}</div>`; }
+const FACES = ["😣","🙁","😐","🙂","😄"];
+function facesHTML(name){ return `<div class="faces" data-scale="${name}">${FACES.map((f,i)=>`<button type="button" data-v="${i+1}" aria-label="${i+1}">${f}</button>`).join("")}</div>`; }
+function bindPickers(root, state){
+  root.querySelectorAll("[data-scale],[data-seg]").forEach(g=>{
+    const name=g.dataset.scale||g.dataset.seg;
+    g.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+      g.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      state[name] = g.dataset.scale? +b.dataset.v : b.dataset.v; g.dispatchEvent(new Event("pick",{bubbles:true})); });
+    if(state[name]!==undefined){ const b=g.querySelector(`button[data-v="${state[name]}"]`); if(b) b.classList.add("on"); }
+  });
+}
+function prioChips(selected){
+  const pr = (CFG.priorities||[]).map((p,i)=>({...p,i}));
+  const order=["TEC","TAC","FIS","MEN","ALT"];
+  return order.map(a=>{ const items=pr.filter(p=>(p.area||"ALT")===a).sort((x,y)=>(y.star?1:0)-(x.star?1:0)); if(!items.length) return "";
+    return `<div class="area-t">${T("areas")[a]}</div>${items.map(p=>`<button type="button" class="chip ${selected===String(p.i)?"on":""}" data-p="${p.i}">${p.star?'<span class="star">★</span>':""}${esc(pLabel(p))}</button>`).join("")}`; }).join("")
+    + `<div class="area-t">&nbsp;</div><button type="button" class="chip ${selected==="other"?"on":""}" data-p="other">${T("other")}</button>`;
+}
+function bindPrio(root, state){
+  root.querySelector("#prio").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return;
+    root.querySelectorAll("#prio .chip").forEach(x=>x.classList.remove("on")); b.classList.add("on"); state.p=b.dataset.p;
+    root.querySelector("#otherBox").style.display = state.p==="other"? "block":"none"; if(state.p==="other") root.querySelector("#otherTxt").focus(); });
+}
+function objFrom(state, root){
+  if(state.p==="other"){ const t=root.querySelector("#otherTxt").value.trim(); return t? {label:t, area:"ALT", other:true} : null; }
+  if(state.p===undefined) return null; const p=CFG.priorities[+state.p]; return p? {label:pLabel(p), ca:p.ca, es:p.es, area:p.area} : null;
+}
+function langSw(){ return `<div class="langsw noprint" id="langSw"><button data-l="ca" class="${LANG==="ca"?"on":""}">CA</button><button data-l="es" class="${LANG==="es"?"on":""}">ES</button></div>`; }
+function bindLang(rerender){ $("langSw").addEventListener("click",e=>{ const l=e.target.dataset.l; if(!l) return; LANG=l; lsSet("reg-lang-"+AID+ROLE,l); document.documentElement.lang=l; rerender(); }); }
+
+// ================= DEPORTISTA =================
+const openKey = () => "reg-open-"+AID, histKey = () => "reg-hist-"+AID;
+function athHome(msg){
+  const open = lsGet(openKey(), null), hist = lsGet(histKey(), {});
+  const days = Array.from({length:14},(_,i)=>{ const d=new Date(Date.now()-(13-i)*864e5); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return [k,hist[k]||0,d.getDate()]; });
+  $("app").innerHTML = `<header><div><h1>${esc(T("athTitle", CFG.name))}</h1><div class="sub">${T("athSub")}</div></div>${langSw()}</header>
+    ${msg? `<div class="panel ok">${msg}</div>`:""}
+    <div class="panel">
+      ${open? `<div class="open"><div class="sub">${T("open")} · ${fmtD(open.date)} ${open.time}</div><b>${esc(T("types")[open.tipus])} · ${esc(open.obj? open.obj.label : "")}</b></div>
+        <button class="btn big" id="goPost">${T("after")} →</button><button class="btn big ghost" id="goPre">${T("newSession")}</button>`
+      : `<button class="btn big" id="goPre">${T("before")}</button><button class="btn big ghost" id="goOnlyPost">${T("onlyAfter")}</button>`}
+    </div>
+    <div class="panel"><h3 style="margin-top:0">${T("streak")}</h3><div class="dots">${days.map(([k,v,d])=>`<div class="dot ${v>=2?"d2":v===1?"d1":""}" title="${k}">${d}</div>`).join("")}</div></div>`;
+  bindLang(()=>athHome());
+  $("goPre").onclick=()=>athPre();
+  if($("goPost")) $("goPost").onclick=()=>athPost(open);
+  if($("goOnlyPost")) $("goOnlyPost").onclick=()=>athPost(null);
+}
+function athPre(){
+  const st = {tipus:"pista"};
+  const render = () => {
+    const match = st.tipus==="partit";
+    $("app").innerHTML = `<header><div><button class="btn sm ghost" id="back">${T("back")}</button></div>${langSw()}</header>
+    <div class="panel"><h2>${T("before")}</h2>
+      <label class="lb">${T("type")}</label>${segHTML("tipus", T("types"))}
+      <label class="lb">${T("wellness")}</label>
+      ${T("wTitles").map((w,i)=>`<div class="well"><div class="nm">${w[0]}<small>${w[1]}</small></div>${facesHTML("w"+i)}</div>`).join("")}
+      <label class="lb">${T("act")} <small>· ${T("zone")}</small></label>${scaleHTML("act",10,true)}<div class="scale-lbl"><span>${T("low")}</span><span>${T("high")}</span></div>
+      <label class="lb">${T("obj")}</label><div id="prio">${prioChips(st.p)}</div>
+      <div id="otherBox" style="display:${st.p==="other"?"block":"none"}"><input type="text" id="otherTxt" value="${esc(st.other||"")}"></div>
+      ${match? `<label class="lb">${T("keys")}</label><textarea id="keys">${esc(st.keys||"")}</textarea>
+        <label class="lb">${T("planA")}</label><textarea id="planA">${esc(st.planA||"")}</textarea>
+        <label class="lb">${T("planB")}</label><textarea id="planB">${esc(st.planB||"")}</textarea>
+        <label class="lb" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rut" ${st.rut?"checked":""} style="width:22px;height:22px"> ${T("rutCheck")}</label>
+        <details><summary>${T("seeRut")}</summary><div class="rut">${esc(CFG.rutina||T("noRut"))}</div></details>` : ""}
+      <p class="err" id="miss"></p>
+      <button class="btn big" id="save">${match? T("savePreMatch") : T("savePre")}</button>
+    </div>`;
+    bindLang(render); bindPickers($("app"), st); bindPrio($("app"), st);
+    $("app").querySelector('[data-seg="tipus"]').addEventListener("pick",()=>{ keep(); render(); });
+    $("back").onclick=()=>athHome();
+    $("save").onclick=savePre;
+  };
+  const keep = () => { ["keys","planA","planB"].forEach(f=>{ if($(f)) st[f]=$(f).value; }); if($("otherTxt")) st.other=$("otherTxt").value; if($("rut")) st.rut=$("rut").checked; };
+  async function savePre(){
+    keep(); const obj=objFrom(st,$("app")); const miss=[];
+    if([0,1,2,3,4].some(i=>!st["w"+i])) miss.push(T("wellness")); if(!st.act) miss.push(T("act")); if(!obj) miss.push(T("obj"));
+    if(miss.length){ $("miss").textContent=T("missing")+" "+miss.join(", "); return; }
+    const sid=newId(10), e={role:"atleta",phase:"pre",sid,ts:Date.now(),date:today(),time:nowTime(),name:CFG.name,lang:LANG,tipus:st.tipus,
+      wellness:{energia:st.w0,molesties:st.w1,estres:st.w2,son:st.w3,anim:st.w4},act:st.act,obj};
+    if(st.tipus==="partit") Object.assign(e,{keys:st.keys||"",planA:st.planA||"",planB:st.planB||"",rutRep:!!st.rut});
+    $("save").disabled=true; $("save").textContent=T("saving");
+    try{ const j=await postLog(e); if(!j.ok) throw 0;
+      lsSet(openKey(), {sid,date:e.date,time:e.time,tipus:e.tipus,obj}); bump(); athHome(T("saved")); }
+    catch(err){ $("save").disabled=false; $("save").textContent=T("savePre"); $("miss").textContent=T("saveErr"); }
+  }
+  render();
+}
+function bump(){ const h=lsGet(histKey(),{}); h[today()]=(h[today()]||0)+1; lsSet(histKey(),h); }
+function athPost(open){
+  const st = {tipus: open? open.tipus : "pista"};
+  const render = () => {
+    const match = st.tipus==="partit";
+    $("app").innerHTML = `<header><div><button class="btn sm ghost" id="back">${T("back")}</button></div>${langSw()}</header>
+    <div class="panel"><h2>${T("after")}</h2>
+      ${open? `<div class="open"><b>${esc(T("types")[open.tipus])} · ${esc(open.obj? open.obj.label:"")}</b></div>`
+        : `<label class="lb">${T("type")}</label>${segHTML("tipus", T("types"))}<label class="lb">${T("obj")}</label><div id="prio">${prioChips(st.p)}</div>
+           <div id="otherBox" style="display:${st.p==="other"?"block":"none"}"><input type="text" id="otherTxt" value="${esc(st.other||"")}"></div>`}
+      <label class="lb">${T("objDone")}</label>${scaleHTML("objV",10)}
+      <label class="lb">${T("actReal")} <small>· ${T("zone")}</small></label>${scaleHTML("act",10,true)}
+      <label class="lb">${T("effort")}</label>${scaleHTML("eff",10)}<div class="scale-lbl"><span>${T("effLo")}</span><span>${T("effHi")}</span></div>
+      ${match? `<label class="lb">${T("result")}</label><input type="text" id="result" placeholder="${T("resultPh")}" value="${esc(st.result||"")}">
+        <label class="lb">${T("scen")}</label>${segHTML("scen", T("scens"))}
+        <label class="lb">${T("planApplied")}</label>${scaleHTML("plan",10)}
+        <label class="lb">${T("rutDone")}</label>${segHTML("rutDone", T("rutOpts"))}` : ""}
+      <label class="lb">${T("take")} <span class="req">*</span></label><textarea id="take" placeholder="${T("takePh")}">${esc(st.take||"")}</textarea>
+      <label class="lb">${T("obs")} <small>(${T("opt")})</small></label><textarea id="obs">${esc(st.obs||"")}</textarea>
+      <p class="err" id="miss"></p>
+      <button class="btn big" id="save">${T("savePost")}</button>
+    </div>`;
+    bindLang(render); bindPickers($("app"), st); if(!open) bindPrio($("app"), st);
+    const seg=$("app").querySelector('[data-seg="tipus"]'); if(seg) seg.addEventListener("pick",()=>{ keep(); render(); });
+    $("back").onclick=()=>athHome(); $("save").onclick=savePost;
+  };
+  const keep = () => { ["result","take","obs"].forEach(f=>{ if($(f)) st[f]=$(f).value; }); if($("otherTxt")) st.other=$("otherTxt").value; };
+  async function savePost(){
+    keep(); const obj = open? open.obj : objFrom(st,$("app")); const miss=[];
+    if(!obj) miss.push(T("obj")); if(!st.objV) miss.push(T("objDone")); if(!st.act) miss.push(T("actReal")); if(!st.eff) miss.push(T("effort"));
+    if(!String(st.take||"").trim()) miss.push(T("take"));
+    if(miss.length){ $("miss").textContent=T("missing")+" "+miss.join(", "); return; }
+    const e={role:"atleta",phase:"post",sid: open? open.sid : newId(10),ts:Date.now(),date: open? open.date : today(),time:nowTime(),name:CFG.name,lang:LANG,tipus:st.tipus,
+      obj,objV:st.objV,act:st.act,eff:st.eff,take:st.take.trim(),obs:(st.obs||"").trim()};
+    if(st.tipus==="partit") Object.assign(e,{result:st.result||"",scen:st.scen||"",plan:st.plan||null,rutDone:st.rutDone||""});
+    $("save").disabled=true; $("save").textContent=T("saving");
+    try{ const j=await postLog(e); if(!j.ok) throw 0; if(open) localStorage.removeItem(openKey()); if(!open) bump(); athHome(T("saved")); }
+    catch(err){ $("save").disabled=false; $("save").textContent=T("savePost"); $("miss").textContent=T("saveErr"); }
+  }
+  render();
+}
+
+// ================= ENTRENADOR =================
+async function coachView(msg){
+  $("app").innerHTML = `<p class="hint">${T("loading")}</p>`;
+  let items=[]; try{ const j=await apiGet({action:"today",a:AID}); items=(j.items||[]).sort((a,b)=>b.date.localeCompare(a.date)||String(b.time).localeCompare(String(a.time))); }catch(e){}
+  const st = {sel: (items.find(i=>!i.rated)||{}).sid || (items.length? "" : "other"), words:[]};
+  const words = (CFG.words || DEFAULT_WORDS[LANG]).split(",").map(s=>s.trim()).filter(Boolean);
+  const render = () => {
+    const other = st.sel==="other";
+    $("app").innerHTML = `<header><div><h1>${esc(T("coachTitle", CFG.name))}</h1><div class="sub">${esc(T("coachSub", CFG.name))}</div></div>${langSw()}</header>
+    ${msg? `<div class="panel ok">${msg}</div>`:""}
+    <div class="panel">
+      <label class="lb" style="margin-top:0">${T("pickSession")}</label>
+      ${items.length? "" : `<p class="hint">${esc(T("noSessions", CFG.name))}</p>`}
+      <div class="seg" id="sess" style="flex-direction:column">${items.map(i=>`<button type="button" data-v="${i.sid}" class="${st.sel===i.sid?"on":""}" style="text-align:left">${fmtD(i.date)} ${esc(i.time||"")} · ${esc(T("types")[i.tipus]||i.tipus)} · ${esc(i.obj? (LANG==="es"?(i.obj.es||i.obj.label):(i.obj.ca||i.obj.label)) : "")}${i.rated?` <small>(${T("rated")})</small>`:""}</button>`).join("")}
+        <button type="button" data-v="other" class="${other?"on":""}" style="text-align:left">${T("otherSession")}</button></div>
+      ${other? `<label class="lb">${T("date")}</label><input type="date" id="cdate" value="${st.cdate||today()}">
+        <label class="lb">${T("type")}</label>${segHTML("tipus", T("types"))}
+        <label class="lb">${T("obj")}</label><div id="prio">${prioChips(st.p)}</div><div id="otherBox" style="display:${st.p==="other"?"block":"none"}"><input type="text" id="otherTxt" value="${esc(st.other||"")}"></div>` : ""}
+      <label class="lb">${T("actAp")} <small>· ${T("zone")}</small></label>${scaleHTML("act",10,true)}
+      <label class="lb">${T("conc")}</label>${scaleHTML("conc",10)}
+      <label class="lb">${T("objCoach")}</label>${scaleHTML("objV",10)}
+      <label class="lb">${T("attitude")}</label>${scaleHTML("att",5)}<div class="scale-lbl"><span>1 ${T("attLbl")[0]}</span><span>5 ${T("attLbl")[4]}</span></div>
+      <label class="lb">${T("words")} <small>(${T("opt")})</small></label>
+      <div id="words">${words.map(w=>`<button type="button" class="chip ${st.words.includes(w)?"on":""}" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+      <input type="text" id="wordMore" placeholder="${T("wordsMore")}" value="${esc(st.wordMore||"")}">
+      <label class="lb">${T("comment")} <small>(${T("opt")})</small></label><textarea id="comment">${esc(st.comment||"")}</textarea>
+      <p class="err" id="miss"></p>
+      <button class="btn big" id="save">${T("savePost")}</button>
+    </div>`;
+    bindLang(render); bindPickers($("app"), st); if(other) bindPrio($("app"), st);
+    $("sess").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; keep(); st.sel=b.dataset.v; render(); });
+    $("words").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; const w=b.dataset.w; b.classList.toggle("on"); st.words = b.classList.contains("on")? [...st.words,w] : st.words.filter(x=>x!==w); });
+    $("save").onclick=save;
+  };
+  const keep = () => { ["comment","wordMore"].forEach(f=>{ if($(f)) st[f]=$(f).value; }); if($("cdate")) st.cdate=$("cdate").value; if($("otherTxt")) st.other=$("otherTxt").value; };
+  async function save(){
+    keep(); const miss=[]; const other=st.sel==="other"; const it=items.find(i=>i.sid===st.sel);
+    const obj = other? objFrom(st,$("app")) : (it? it.obj : null);
+    if(!st.sel) miss.push(T("pickSession")); if(other && !obj) miss.push(T("obj")); if(!st.act) miss.push(T("actAp")); if(!st.conc) miss.push(T("conc")); if(!st.objV) miss.push(T("objCoach")); if(!st.att) miss.push(T("attitude"));
+    if(miss.length){ $("miss").textContent=T("missing")+" "+miss.join(", "); return; }
+    const words=[...st.words]; if((st.wordMore||"").trim()) words.push(st.wordMore.trim());
+    const e={role:"entrenador",phase:"coach",sid: other? newId(10) : st.sel, ts:Date.now(), date: other? (st.cdate||today()) : it.date, time:nowTime(), name:CFG.name, coach:CFG.coach||"", lang:LANG,
+      tipus: other? (st.tipus||"pista") : it.tipus, obj, act:st.act, conc:st.conc, objV:st.objV, att:st.att, words, comment:(st.comment||"").trim()};
+    $("save").disabled=true; $("save").textContent=T("saving");
+    try{ const j=await postLog(e); if(!j.ok) throw 0; coachView(T("saved")); }
+    catch(err){ $("save").disabled=false; $("save").textContent=T("savePost"); $("miss").textContent=T("saveErr"); }
+  }
+  render();
+}
+
+// ================= VICENÇ =================
+let LOGS=[], TAB="sum", RANGE="30";
+async function vView(){
+  $("app").innerHTML = `<p class="hint">${T("loading")}</p>`;
+  try{ const j=await apiGet({action:"logs",a:AID,k:KEY}); if(!j.ok){ $("app").innerHTML=`<div class="panel err">${T("denied")}</div>`; return; } LOGS=j.logs||[]; }
+  catch(e){ $("app").innerHTML=`<div class="panel err">${T("saveErr")}</div>`; return; }
+  vRender();
+}
+function vRender(){
+  $("app").innerHTML = `<header><div><h1>${esc(T("sumTitle", CFG.name))}</h1><div class="sub">${CFG.coach? (LANG==="es"?"Entrenador/a: ":"Entrenador/a: ")+esc(CFG.coach):""}</div></div>${langSw()}</header>
+    <div class="tabs noprint" id="tabs">${[["sum",T("tabSum")],["cfg",T("tabCfg")],["links",T("tabLinks")]].map(([k,l])=>`<button data-t="${k}" class="${TAB===k?"on":""}">${l}</button>`).join("")}</div>
+    <div id="tabBody"></div>`;
+  bindLang(vRender);
+  $("tabs").addEventListener("click",e=>{ const t=e.target.dataset.t; if(!t) return; TAB=t; vRender(); });
+  if(TAB==="sum") renderSum(); else if(TAB==="cfg") renderCfg(); else renderLinks();
+}
+function sessions(){
+  const by={};
+  LOGS.forEach(l=>{ const s=by[l.sid]||(by[l.sid]={sid:l.sid,date:l.date,tipus:l.tipus,obj:l.obj}); s[l.phase]=l; if(!s.obj&&l.obj) s.obj=l.obj; if(l.date<s.date) s.date=l.date; });
+  return Object.values(by).sort((a,b)=>a.date.localeCompare(b.date)||String((a.pre||a.post||a.coach||{}).time).localeCompare(String((b.pre||b.post||b.coach||{}).time)));
+}
+function inRange(ss){
+  if(RANGE==="all") return ss;
+  if(RANGE==="custom"){ const f=$("rFrom")?.value||"0000", t=$("rTo")?.value||"9999"; return ss.filter(s=>s.date>=f && s.date<=t); }
+  const d=new Date(Date.now()-(+RANGE-1)*864e5); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  return ss.filter(s=>s.date>=k);
+}
+const avg = a => { a=a.filter(v=>typeof v==="number"); return a.length? a.reduce((p,c)=>p+c,0)/a.length : null; };
+const f1 = v => v===null? "–" : (Math.round(v*10)/10).toString().replace(".", LANG==="ca"||LANG==="es"? ",":".");
+const objName = o => o? (LANG==="es"? (o.es||o.label) : (o.ca||o.label)) : "";
+
+function lineChart({series, xs, yMin, yMax, band, h=200, yTicks}){
+  const W=680, L=30, R=12, Tp=12, B=26, n=xs.length; if(!n) return "";
+  const X=i=> n===1? (L+(W-L-R)/2) : L + i*(W-L-R)/(n-1), Y=v=> Tp + (yMax-v)*(h-Tp-B)/(yMax-yMin);
+  let s=`<svg viewBox="0 0 ${W} ${h}" width="100%" role="img">`;
+  if(band) s+=`<rect x="${L}" y="${Y(band[1])}" width="${W-L-R}" height="${Y(band[0])-Y(band[1])}" fill="var(--band)"/>`;
+  (yTicks||[yMin,(yMin+yMax)/2,yMax]).forEach(t=>{ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${Y(t)+4}" font-size="11" fill="#888" text-anchor="end">${t}</text>`; });
+  const step=Math.max(1,Math.ceil(n/8)); xs.forEach((x,i)=>{ if(i%step===0||i===n-1) s+=`<text x="${X(i)}" y="${h-8}" font-size="11" fill="#888" text-anchor="middle">${esc(x)}</text>`; });
+  series.forEach(se=>{
+    const pts=se.vals.map((v,i)=>v===null||v===undefined? null : [X(i),Y(v),v,i]);
+    let d="", pen=false; pts.forEach(p=>{ if(!p){ pen=false; return; } d+=(pen?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1); pen=true; });
+    if(se.line!==false) s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2" ${se.dash?'stroke-dasharray="4 4"':""}/>`;
+    pts.forEach(p=>{ if(p) s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${se.r||4}" fill="${se.hollow?"#fff":se.color}" stroke="${se.color}" stroke-width="2"><title>${esc(se.name)} · ${esc(xs[p[3]])}: ${p[2]}</title></circle>`; });
+  });
+  return s+`</svg>`;
+}
+function renderSum(){
+  const all=sessions(); const ss=inRange(all);
+  const pre=ss.filter(s=>s.pre), post=ss.filter(s=>s.post), coach=ss.filter(s=>s.coach), matches=ss.filter(s=>s.tipus==="partit");
+  const rutOk=matches.filter(s=>s.post&&s.post.rutDone==="si").length, matchPost=matches.filter(s=>s.post).length;
+  const xs=ss.map(s=>fmtD(s.date));
+  const wKeys=["energia","molesties","estres","son","anim"];
+  const wAvg=wKeys.map(k=>avg(pre.map(s=>s.pre.wellness&&s.pre.wellness[k])));
+  const gaps=ss.filter(s=>s.post&&s.coach&&Math.abs(s.post.objV-s.coach.objV)>=2);
+  const wc={}; coach.forEach(s=>(s.coach.words||[]).forEach(w=>wc[w]=(wc[w]||0)+1));
+  const an=esc(CFG.name), cn=esc(CFG.coach||T("lAp"));
+  $("tabBody").innerHTML = `
+    <div class="panel noprint"><div class="seg" id="range">${[["7",T("r7")],["30",T("r30")],["all",T("rAll")],["custom","…"]].map(([k,l])=>`<button data-v="${k}" class="${RANGE===k?"on":""}">${l}</button>`).join("")}</div>
+      ${RANGE==="custom"? `<div class="pair"><label>${T("from")} <input type="date" id="rFrom"></label><label>${T("to")} <input type="date" id="rTo"></label></div>`:""}
+      <div class="pair"><button class="btn sm ghost" id="pr">${T("print")}</button><button class="btn sm ghost" id="cp">${T("copySum")}</button><span class="ok" id="cpMsg"></span></div></div>
+    ${!ss.length? `<div class="panel hint">${T("noData")}</div>` : `
+    <div class="panel"><div class="kpis">
+      <div class="kpi"><div class="v">${ss.filter(s=>s.pre||s.post).length}</div><div class="l">${T("kSess")}</div></div>
+      <div class="kpi"><div class="v">${post.length}</div><div class="l">${T("kPost")}</div></div>
+      <div class="kpi"><div class="v">${coach.length}</div><div class="l">${T("kCoach")}</div></div>
+      <div class="kpi"><div class="v">${matchPost? rutOk+"/"+matchPost : "–"}</div><div class="l">${T("kRut")}</div></div></div></div>
+    <div class="panel"><h2>${T("cWell")}</h2><div class="mini">${wKeys.map((k,i)=>`<div class="box"><b>${T("wTitles")[i][0]}</b><span>${f1(wAvg[i])}</span>
+      ${lineChart({series:[{name:T("wTitles")[i][0],color:"var(--s1)",vals:ss.map(s=>s.pre&&s.pre.wellness? s.pre.wellness[k]:null),r:2.5}],xs:ss.map(()=>"") ,yMin:1,yMax:5,h:70,yTicks:[1,5]})}</div>`).join("")}</div></div>
+    <div class="panel"><h2>${T("cAct")}</h2>
+      <div class="legend"><span><i style="background:var(--s1)"></i>${an} · ${T("lReal")}</span><span><i style="background:var(--s1);opacity:.45"></i>${an} · ${T("lPre")}</span><span><i style="background:var(--s2)"></i>${cn} · ${T("lAp")}</span><span><i class="band"></i>${T("lZone")}</span></div>
+      ${lineChart({series:[{name:CFG.name+" · "+T("lPre"),color:"var(--s1)",vals:ss.map(s=>s.pre?s.pre.act:null),line:false,hollow:true,r:3.5},{name:CFG.name+" · "+T("lReal"),color:"var(--s1)",vals:ss.map(s=>s.post?s.post.act:null)},{name:(CFG.coach||"")+" · "+T("lAp"),color:"var(--s2)",vals:ss.map(s=>s.coach?s.coach.act:null)}],xs,yMin:1,yMax:10,band:[4,6],yTicks:[1,4,6,10]})}</div>
+    <div class="panel"><h2>${T("cObj")}</h2>
+      <div class="legend"><span><i style="background:var(--s1)"></i>${an}</span><span><i style="background:var(--s2)"></i>${cn}</span></div>
+      ${lineChart({series:[{name:CFG.name,color:"var(--s1)",vals:ss.map(s=>s.post?s.post.objV:null)},{name:CFG.coach||"",color:"var(--s2)",vals:ss.map(s=>s.coach?s.coach.objV:null)}],xs,yMin:1,yMax:10,yTicks:[1,5,10]})}
+      <h3>${T("gaps")}</h3>${gaps.length? `<table class="t"><tr><th>${T("thDate")}</th><th>${T("obj")}</th><th>${an}</th><th>${cn}</th></tr>${gaps.map(s=>`<tr><td>${fmtD(s.date)}</td><td>${esc(objName(s.obj))}</td><td>${s.post.objV}</td><td class="gap-hi">${s.coach.objV}</td></tr>`).join("")}</table>` : `<p class="hint">${T("noGaps")}</p>`}</div>
+    <div class="panel"><h2>${T("cEff")}</h2>${lineChart({series:[{name:T("effort"),color:"var(--s1)",vals:ss.map(s=>s.post?s.post.eff:null)}],xs,yMin:1,yMax:10,yTicks:[1,5,10]})}</div>
+    <div class="panel"><h2>${T("matches")}</h2>${matches.length? `<table class="t"><tr><th>${T("thDate")}</th><th>${T("thRes")}</th><th>${T("thScen")}</th><th>${T("thPlan")}</th><th>${T("thRut")}</th></tr>
+      ${matches.map(s=>`<tr><td>${fmtD(s.date)}</td><td>${esc(s.post?s.post.result:"")}</td><td>${esc(s.post&&s.post.scen? T("scens")[s.post.scen]:"")}</td><td>${s.post&&s.post.plan? s.post.plan+"/10":""}</td><td>${esc(s.post&&s.post.rutDone? T("rutOpts")[s.post.rutDone]:"")}${s.pre&&s.pre.rutRep? " · ✓":""}</td></tr>`).join("")}</table>` : `<p class="hint">${T("noMatches")}</p>`}</div>
+    <div class="panel"><h2>${T("wordsSum")}</h2><p class="hint">${T("attAvg")}: <b>${f1(avg(coach.map(s=>s.coach.att)))}</b> / 5</p>
+      <div class="wchips">${Object.entries(wc).sort((a,b)=>b[1]-a[1]).map(([w,c])=>`<span>${esc(w)}<b>${c}</b></span>`).join("")||`<span class="hint">–</span>`}</div></div>
+    <div class="panel"><h2>${T("takes")}</h2><ul class="notes">${post.slice().reverse().map(s=>`<li><small>${fmtD(s.date)} · ${esc(objName(s.obj))}</small><br>${esc(s.post.take)}${s.post.obs? `<br><small>${esc(s.post.obs)}</small>`:""}</li>`).join("")}</ul>
+      <h3>${T("coachNotes")}</h3><ul class="notes">${coach.filter(s=>s.coach.comment).reverse().map(s=>`<li><small>${fmtD(s.date)} · ${esc(objName(s.obj))}</small><br>${esc(s.coach.comment)}</li>`).join("")||`<li class="hint">–</li>`}</ul></div>`}`;
+  $("range").addEventListener("click",e=>{ const v=e.target.dataset.v; if(!v) return; RANGE=v; renderSum(); });
+  if($("rFrom")){ [$("rFrom"),$("rTo")].forEach(x=>x.addEventListener("change",()=>{ const f=$("rFrom").value,t=$("rTo").value; renderSum(); $("rFrom").value=f; $("rTo").value=t; })); }
+  $("pr").onclick=()=>{ try{ window.print() }catch(e){} };
+  $("cp").onclick=async()=>{ const txt=`${T("sumTitle",CFG.name)} (${ss.length? fmtD(ss[0].date)+"–"+fmtD(ss[ss.length-1].date):""})
+· ${ss.filter(s=>s.pre||s.post).length} ${T("kSess")} · ${coach.length} ${T("kCoach")}
+· ${T("wellness")}: ${wKeys.map((k,i)=>T("wTitles")[i][0]+" "+f1(wAvg[i])).join(", ")}
+· ${T("actReal")}: ${f1(avg(post.map(s=>s.post.act)))} · ${T("lAp")}: ${f1(avg(coach.map(s=>s.coach.act)))}
+· ${T("objDone")}: ${f1(avg(post.map(s=>s.post.objV)))} (${CFG.name}) / ${f1(avg(coach.map(s=>s.coach.objV)))} (${CFG.coach||""})
+· ${T("effort")}: ${f1(avg(post.map(s=>s.post.eff)))} · ${T("attAvg")}: ${f1(avg(coach.map(s=>s.coach.att)))}/5`;
+    try{ await navigator.clipboard.writeText(txt); $("cpMsg").textContent=T("copied"); }catch(e){} };
+}
+function renderCfg(){
+  const c=JSON.parse(JSON.stringify(CFG)); c.priorities=c.priorities||[];
+  const rows=()=>c.priorities.map((p,i)=>`<div class="prow"><select data-i="${i}" data-f="area">${["TEC","TAC","FIS","MEN","ALT"].map(a=>`<option value="${a}" ${p.area===a?"selected":""}>${a}</option>`).join("")}</select>
+    <input type="text" data-i="${i}" data-f="ca" value="${esc(p.ca||"")}" placeholder="català"><input type="text" class="es" data-i="${i}" data-f="es" value="${esc(p.es||"")}" placeholder="castellano">
+    <button type="button" class="x" data-star="${i}" title="★" style="color:${p.star?"#c9a13b":"#bbb"}">★</button><button type="button" class="x" data-del="${i}">×</button></div>`).join("");
+  $("tabBody").innerHTML = `<div class="panel">
+    <label class="lb" style="margin-top:0">${T("cfgName")}</label><input type="text" id="cName" value="${esc(c.name||"")}">
+    <label class="lb">${T("cfgCoach")}</label><input type="text" id="cCoach" value="${esc(c.coach||"")}">
+    <label class="lb">${T("cfgLang")}</label><select id="cLang"><option value="ca" ${c.lang!=="es"?"selected":""}>Català</option><option value="es" ${c.lang==="es"?"selected":""}>Castellano</option></select>
+    <label class="lb">${T("cfgPrio")}</label><p class="hint">${T("cfgPrioHint")}</p><div id="prows">${rows()}</div><button class="btn sm ghost" id="addP">${T("addPrio")}</button>
+    <label class="lb">${T("cfgWords")}</label><input type="text" id="cWords" value="${esc(c.words||DEFAULT_WORDS[c.lang==="es"?"es":"ca"])}">
+    <label class="lb">${T("cfgRut")}</label><textarea id="cRut" style="min-height:110px">${esc(c.rutina||"")}</textarea>
+    <p></p><button class="btn" id="cSave">${T("cfgSave")}</button> <span id="cMsg"></span></div>`;
+  const pr=$("prows");
+  pr.addEventListener("input",e=>{ const i=e.target.dataset.i, f=e.target.dataset.f; if(i===undefined) return; c.priorities[i][f]=e.target.value; });
+  pr.addEventListener("change",e=>{ const i=e.target.dataset.i, f=e.target.dataset.f; if(i===undefined) return; c.priorities[i][f]=e.target.value; });
+  pr.addEventListener("click",e=>{ const s=e.target.dataset.star, d=e.target.dataset.del;
+    if(s!==undefined){ c.priorities[s].star=!c.priorities[s].star; pr.innerHTML=rows(); }
+    if(d!==undefined){ c.priorities.splice(+d,1); pr.innerHTML=rows(); } });
+  $("addP").onclick=()=>{ c.priorities.push({area:"TEC",ca:"",es:"",star:false}); pr.innerHTML=rows(); };
+  $("cSave").onclick=async()=>{ c.name=$("cName").value.trim()||c.name; c.coach=$("cCoach").value.trim(); c.lang=$("cLang").value; c.words=$("cWords").value; c.rutina=$("cRut").value;
+    c.priorities=c.priorities.filter(p=>(p.ca||p.es||"").trim()); c.viewKey=KEY; c.upd=Date.now();
+    $("cMsg").textContent=T("saving"); $("cMsg").className="";
+    try{ const j=await saveCfg(c); if(!j.ok) throw 0; CFG=c; $("cMsg").textContent=T("cfgSaved"); $("cMsg").className="ok"; }
+    catch(e){ $("cMsg").textContent=T("saveErr"); $("cMsg").className="err"; } };
+}
+function renderLinks(msg){
+  const la=BASE+"#c-"+AID, lc=BASE+"#e-"+AID, lm=BASE+"#v-"+AID+"-"+KEY;
+  const wa=t=>"https://wa.me/?text="+encodeURIComponent(t);
+  $("tabBody").innerHTML = `${msg? `<div class="panel ok">${msg}</div>`:""}
+    <div class="panel"><h2>${esc(T("lnkAth", CFG.name))}</h2><div class="linkbox">${esc(la)}</div>
+      <div class="pair"><a class="btn sm wa" target="_blank" rel="noopener" href="${wa(T("waAth",CFG.name,la))}">${T("sendWa")}</a><button class="btn sm ghost" data-cp="${esc(la)}">${T("copy")}</button></div></div>
+    <div class="panel"><h2>${esc(T("lnkCoach", CFG.coach||"…"))}</h2><div class="linkbox">${esc(lc)}</div>
+      <div class="pair"><a class="btn sm wa" target="_blank" rel="noopener" href="${wa(T("waCoach",CFG.coach||"",CFG.name,lc))}">${T("sendWa")}</a><button class="btn sm ghost" data-cp="${esc(lc)}">${T("copy")}</button></div></div>
+    <div class="panel"><h2>${T("lnkMe")}</h2><p class="hint">${T("lnkMeHint")}</p><div class="linkbox">${esc(lm)}</div>
+      <div class="pair"><button class="btn sm ghost" data-cp="${esc(lm)}">${T("copy")}</button></div></div>`;
+  $("tabBody").addEventListener("click",async e=>{ const u=e.target.dataset.cp; if(!u) return; try{ await navigator.clipboard.writeText(u); e.target.textContent=T("copied"); }catch(err){} });
+}
+
+// ================= CREAR =================
+async function createFrom(base){
+  const id=newId(8), key=newId(12);
+  const cfg=Object.assign({type:"registre",name:"",coach:"",lang:"ca",priorities:[],words:"",rutina:""}, base, {id, viewKey:key, upd:Date.now()});
+  const j=await saveCfg(cfg); if(!j.ok) throw 0;
+  CFG=cfg; AID=id; KEY=key; ROLE="v"; LANG=cfg.lang||"ca";
+  history.replaceState(null,"","#v-"+id+"-"+key);
+  TAB="links"; vRender(); renderLinks(T("created"));
+}
+function newForm(){
+  $("app").innerHTML = `<header><div><h1>${T("newTitle")}</h1><div class="sub">${T("newHint")}</div></div>${langSw()}</header>
+    <div class="panel"><label class="lb" style="margin-top:0">${T("cfgName")}</label><input type="text" id="nName">
+    <label class="lb">${T("cfgCoach")}</label><input type="text" id="nCoach">
+    <label class="lb">${T("cfgLang")}</label><select id="nLang"><option value="ca">Català</option><option value="es">Castellano</option></select>
+    <p></p><button class="btn" id="nGo">${T("create")}</button> <span id="nMsg"></span></div>`;
+  bindLang(newForm);
+  $("nGo").onclick=async()=>{ const name=$("nName").value.trim(); if(!name) return; $("nMsg").textContent=T("saving");
+    try{ await createFrom({name, coach:$("nCoach").value.trim(), lang:$("nLang").value}); }catch(e){ $("nMsg").textContent=T("saveErr"); $("nMsg").className="err"; } };
+}
+
+// ================= INICI =================
+(async()=>{
+  const h=location.hash||"";
+  let m;
+  if((m=h.match(/^#setup=([A-Za-z0-9_\-]+)$/))){
+    $("app").innerHTML=`<p class="hint">…</p>`;
+    try{ let t=m[1].replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; const base=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0))));
+      LANG=base.lang||"ca"; await createFrom(base); }
+    catch(e){ $("app").innerHTML=`<div class="panel err">${I.ca.saveErr}</div>`; }
+    return;
+  }
+  if((m=h.match(/^#([cev])-([a-z0-9]{6,12})(?:-([a-z0-9]{12}))?$/))){
+    ROLE=m[1]; AID=m[2]; KEY=m[3]||"";
+    $("app").innerHTML=`<p class="hint">…</p>`;
+    try{ CFG=await getCfg(AID); }catch(e){ CFG=null; }
+    if(!CFG){ $("app").innerHTML=`<div class="panel err">${I.ca.saveErr}</div>`; return; }
+    LANG=lsGet("reg-lang-"+AID+ROLE, CFG.lang||"ca"); document.documentElement.lang=LANG;
+    if(ROLE==="c") athHome(); else if(ROLE==="e") coachView(); else vView();
+    return;
+  }
+  LANG=lsGet("reg-lang-new","ca"); newForm();
+})();
+</script>
+</body>
+</html>
